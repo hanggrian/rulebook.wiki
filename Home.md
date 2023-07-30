@@ -2,17 +2,17 @@
 
 | Rules | Checkstyle | KtLint |
 | --- | :--: | :--: |
-| [Class body starting whitespace](ClassBodyStartingWhitespace.md) | &cross; | &check; |
-| [Functions return type](FunctionsReturnType.md) | &cross; | &check; |
-| [Names acronym](NamesAcronym.md) | `AbbreviationAsWordInName` | &check; |
-| [Switch entry whitespace](SwitchEntryWhitespace.md) | &cross; | &check; |
-| [Throw exception ambiguity](ThrowExceptionAmbiguity.md) | &check; | &check; |
-| [Types Kotlin API](TypesKotlinApi.md) | &cross; | &check; |
+| [Class body starting whitespace](ClassBodyStartingWhitespace) | &cross; | &check; |
+| [Functions return type](FunctionsReturnType) | &cross; | &check; |
+| [Names acronym](NamesAcronym) | `AbbreviationAsWordInName` | &check; |
+| [Switch entry whitespace](SwitchEntryWhitespace) | &cross; | &check; |
+| [Throw exception ambiguity](ThrowExceptionAmbiguity) | &check; | &check; |
+| [Types Kotlin API](TypesKotlinApi) | &cross; | &check; |
 
 ## Documentation rules
 
 | Rules | Checkstyle | KtLint |
 | --- | :-: | :-: |
-| [Summary continuation](SummaryContinuation.md) | &check; | &check; |
-| [Tag description sentence](TagDescriptionSentence.md) | &check; | &check; |
-| [Tags starting whitespace](TagsStartingWhitespace.md) | `RequireEmptyLineBeforeBlockTagGroup` | &check; |
+| [Summary continuation](SummaryContinuation) | &check; | &check; |
+| [Tag description sentence](TagDescriptionSentence) | &check; | &check; |
+| [Tags starting whitespace](TagsStartingWhitespace) | `RequireEmptyLineBeforeBlockTagGroup` | &check; |
