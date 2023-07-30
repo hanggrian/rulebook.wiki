@@ -1,0 +1,12 @@
+- [[Index|Home]]
+- Rules
+  - [[Class body starting whitespace|ClassBodyStartingWhitespace]]
+  - [[Functions return type|FunctionsReturnType]]
+  - [[Names acronym|NamesAcronym]]
+  - [[Switch entry whitespace|SwitchEntryWhitespace]]
+  - [[Throw exception ambiguity|ThrowExceptionAmbiguity]]
+  - [[Types Kotlin API|TypesKotlinApi]]
+- Documentation rules
+  - [[Summary continuation|SummaryContinuation]]
+  - [[Tag description sentence|TagDescriptionSentence]]
+  - [[Tags starting whitespace|TagsStartingWhitespace]]
