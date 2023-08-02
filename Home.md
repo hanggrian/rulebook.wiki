@@ -1,7 +1,7 @@
 # Rules
 
 | Rules | Checkstyle | KtLint |
-| --- | :--: | :--: |
+| --- | :---: | :---: |
 | [Class body starting whitespace](ClassBodyStartingWhitespace) | &cross; | &check; |
 | [Functions return type](FunctionsReturnType) | &cross; | &check; |
 | [Names acronym](NamesAcronym) | `AbbreviationAsWordInName` | &check; |
@@ -12,7 +12,7 @@
 ## Documentation rules
 
 | Rules | Checkstyle | KtLint |
-| --- | :-: | :-: |
+| --- | :---: | :---: |
 | [Summary continuation](SummaryContinuation) | &check; | &check; |
 | [Tag description sentence](TagDescriptionSentence) | &check; | &check; |
 | [Tags starting whitespace](TagsStartingWhitespace) | `RequireEmptyLineBeforeBlockTagGroup` | &check; |

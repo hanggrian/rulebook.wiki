@@ -8,10 +8,10 @@ as they are explicit enough.
 
 ```kotlin
 fun register(student: Student) {
-  if (student in studentDb) {
-    throw Exception()
-  }
-  studentDb += student
+    if (student in studentDb) {
+        throw Exception()
+    }
+    studentDb += student
 }
 ```
 
@@ -19,10 +19,10 @@ fun register(student: Student) {
 
 ```kotlin
 fun register(student: Student) {
-  if (student in studentDb) {
-    throw Exception("Already exist.")
-    // or throw IllegalStateException()
-  }
-  studentDb += student
+    if (student in studentDb) {
+        throw Exception("Already exist.")
+        // or throw IllegalStateException()
+    }
+    studentDb += student
 }
 ```
