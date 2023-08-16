@@ -1,4 +1,4 @@
-# Throw exception ambiguity
+# Throw Ambiguity
 
 Throwing `Exception`, `Error`, and `Throwable` require a detail message. Does
 not apply to their subtypes (`IllegalStateExeption`, `StackOverflowError`, etc.)

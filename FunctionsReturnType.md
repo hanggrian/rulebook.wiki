@@ -1,9 +1,9 @@
-# Functions return type
+# Functions Return Type
 
 Prohibits declaration of public **expression function** and
 **property accessor** without return type.
 
-## Expression function
+## Expression Function
 
 **Before**:
 
@@ -17,7 +17,7 @@ fun isAvailable() = !isBusy
 fun isAvailable(): Boolean = !isBusy
 ```
 
-## Property accessor
+## Property Accessor
 
 **Before**:
 

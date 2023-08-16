@@ -1,4 +1,4 @@
-# Summary continuation
+# Summary Continuation
 
 Every new line of continuation paragraph cannot start with **link** or **code**.
 

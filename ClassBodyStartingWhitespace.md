@@ -1,11 +1,11 @@
-# Class body starting whitespace
+# Class Body Starting Whitespace
 
 If a class has a content and its declaration is multiline, the first line of the
 content should be an empty line. Otherwise, do not put empty line on single line
 class declaration. This rule affects all class-like objects
 (`class`, `interface`, etc.).
 
-## Single-line declaration
+## Single-line Declaration
 
 **Before**:
 
@@ -24,7 +24,7 @@ class ListNode(val value: Any) {
 }
 ```
 
-## Multi-line declaration
+## Multi-line Declaration
 
 **Before**:
 
