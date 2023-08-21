@@ -1,4 +1,4 @@
-# Tag Description Sentence
+# Tag Description Punctuation
 
 Description of certain tags, if present, is in form of a sentence. Therefore,
 must have one of end punctuations `.`, `!`, or `?`.

@@ -1,7 +1,7 @@
-# Use Kotlin API
+# Parameter Collections API
 
-Avoid using API from `java.*` and `org.junit.*` where there are Kotlin
-equivalents.
+Avoid using specific collection types like `ArrayList`, `HashSet`, or `TreeMap`.
+Instead, use the abstract types like `List`, `Set`, or `Map`.
 
 ## Imports
 

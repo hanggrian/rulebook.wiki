@@ -1,4 +1,4 @@
-# Class Body Starting Whitespace
+# Class Body Starting Newline
 
 If a class has a content and its declaration is multiline, the first line of the
 content should be an empty line. Otherwise, do not put empty line on single line

@@ -1,4 +1,4 @@
-# Tags Starting Whitespace
+# Tag Group After Newline
 
 Both [Javadoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
 and [Kdoc](https://kotlinlang.org/docs/kotlin-doc.html) recommend putting an

@@ -1,4 +1,4 @@
-# Switch Entry Whitespace
+# Switch Entry No Newline
 
 Prohibits empty line in switch-case statement.
 

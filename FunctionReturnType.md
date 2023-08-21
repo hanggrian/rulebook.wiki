@@ -1,4 +1,4 @@
-# Functions Return Type
+# Function Return Type
 
 Prohibits declaration of public **expression function** and
 **property accessor** without return type.
