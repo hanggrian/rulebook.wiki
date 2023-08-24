@@ -1,6 +1,6 @@
-# Switch Entry No Newline
+# No empty line in switch case
 
-Prohibits empty line in switch-case statement.
+Prohibits empty line between switch-case entries.
 
 **Before**:
 

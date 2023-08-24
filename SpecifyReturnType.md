@@ -1,9 +1,12 @@
-# Function Return Type
+# Specify return type
 
-Prohibits declaration of public **expression function** and
-**property accessor** without return type.
+Declaration of **public** functions must have return type, any other modifiers
+are passed.
 
 ## Expression Function
+
+In Kotlin, return type of expression function is optional. This rule backtracks
+that decision.
 
 **Before**:
 
@@ -18,6 +21,8 @@ fun isAvailable(): Boolean = !isBusy
 ```
 
 ## Property Accessor
+
+Property getter and setter are also functions, but only getter has return type.
 
 **Before**:
 

@@ -1,4 +1,4 @@
-# All Kotlin API
+# Use Kotlin API
 
 Avoid using API from `java.*` and `org.junit.*` where there are Kotlin
 equivalents.

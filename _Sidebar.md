@@ -1,12 +1,14 @@
-- [[Index|Home]]
-- Rules
-  - [[All Kotlin API|AllKotlinAPI]]
-  - [[All name acronym|AllNameAcronym]]
-  - [[Class body starting newline|ClassBodyStartingNewline]]
-  - [[Function return type|FunctionReturnType]]
-  - [[Parameter collections API|ParameterCollectionsAPI]]
-  - [[Switch entry no newline|SwitchEntryNoNewline]]
-  - [[Throw ambiguity|ThrowAmbiguity]]
-- Documentation rules
-  - [[Tag description punctuation|TagDescriptionPunctuation]]
-  - [[Tag group after newline|TagGroupAfterNewline]]
+- [[Compatibility Table|Home]]
+- Empty Line
+  - [[Add empty line before tags|AddEmptyLineBeforeTags]]
+  - [[Add empty line in class|AddEmptyLineInClass]]
+  - [[Remove empty line in switch|RemoveEmptyLineInSwitch]]
+- Type
+  - [[Specify return type|SpecifyReturnType]]
+  - [[Use abstract collection|UseAbstractCollection]]
+  - [[Use Kotlin API|UseKotlinApi]]
+- Other
+  - [[Describe throw|DescribeThrow]]
+  - [[Lowercase acronym name|LowercaseAcronymName]]
+  - [[Punctuate tag|PunctuateTag]]
+  - [[Uncommon string literal|UncommonStringLiteral]]

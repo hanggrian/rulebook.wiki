@@ -1,4 +1,4 @@
-# Tag Group After Newline
+# Add empty line before tags
 
 Both [Javadoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
 and [Kdoc](https://kotlinlang.org/docs/kotlin-doc.html) recommend putting an

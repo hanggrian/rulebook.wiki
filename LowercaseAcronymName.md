@@ -1,9 +1,8 @@
-# All Name Acronym
+# Lowercase acronym name
 
 While uppercase acronym does comply with pascal-case naming standards, lowercase
 acronym is easier to read. However, only 3 connecting uppercase letters are
-flagged. This rule affects **property**, **function**, **class-alike** and
-even **file**.
+flagged.
 
 ## Property
 
