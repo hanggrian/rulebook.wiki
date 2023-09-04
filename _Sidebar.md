@@ -1,14 +1,16 @@
 - [[Compatibility Table|Home]]
-- Empty Line
-  - [[Add empty line before tags|AddEmptyLineBeforeTags]]
-  - [[Add empty line in class|AddEmptyLineInClass]]
-  - [[Remove empty line in switch|RemoveEmptyLineInSwitch]]
-- Type
-  - [[Specify return type|SpecifyReturnType]]
+- Correctness
+  - [[Describe throw|DescribeThrow]]
+  - [[Punctuate tag|PunctuateTag]]
+  - [[Standardize string literal|StandardizeStringLiteral]]
   - [[Use abstract collection|UseAbstractCollection]]
   - [[Use Kotlin API|UseKotlinApi]]
-- Other
-  - [[Describe throw|DescribeThrow]]
+- Naming
   - [[Lowercase acronym name|LowercaseAcronymName]]
-  - [[Punctuate tag|PunctuateTag]]
-  - [[Uncommon string literal|UncommonStringLiteral]]
+  - [[No underscore name|NoUnderscoreName]]
+- Readability
+  - [[Add empty line before tags|AddEmptyLineBeforeTags]]
+  - [[Add empty line in class|AddEmptyLineInClass]]
+  - [[Invert if condition|InvertIfCondition]]
+  - [[Remove empty line in switch|RemoveEmptyLineInSwitch]]
+  - [[Specify return type|SpecifyReturnType]]

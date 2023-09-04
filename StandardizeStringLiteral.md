@@ -1,8 +1,8 @@
-# Uncommon string literal
+# Standardize string literal
 
 Checks all string declaration for uncommon literals.
 
-## Encoding
+## Encodings
 
 **Before**:
 
@@ -16,7 +16,7 @@ val utf8 = "utf-8"
 val utf8 = "UTF-8"
 ```
 
-## References
+## Colors
 
 **Before**:
 
