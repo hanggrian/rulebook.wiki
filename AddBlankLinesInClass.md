@@ -1,9 +1,9 @@
-# Add empty line in class
+# Add blank lines in class
 
 If a class has a content and its declaration is multiline, the first line of the
 content should be an empty line.
 
-**Before**:
+**Before**
 
 ```kotlin
 class TreeNode(
@@ -15,7 +15,7 @@ class TreeNode(
 }
 ```
 
-**After**:
+**After**
 
 ```kotlin
 class TreeNode(

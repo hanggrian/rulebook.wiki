@@ -1,9 +1,9 @@
-# Punctuate tag
+# Punctuate documentation tag
 
 Description of certain tags, if present, is in form of a sentence. Therefore,
 must have one of end punctuations `.`, `!`, or `?`.
 
-**Before**:
+**Before**
 
 ```kotlin
 /**
@@ -12,7 +12,7 @@ must have one of end punctuations `.`, `!`, or `?`.
 fun send(message: String)
 ```
 
-**After**:
+**After**
 
 ```kotlin
 /**

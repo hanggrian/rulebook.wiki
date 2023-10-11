@@ -4,13 +4,13 @@ Checks all string declaration for uncommon literals.
 
 ## Encodings
 
-**Before**:
+**Before**
 
 ```kotlin
 val utf8 = "utf-8"
 ```
 
-**After**:
+**After**
 
 ```kotlin
 val utf8 = "UTF-8"
@@ -18,14 +18,14 @@ val utf8 = "UTF-8"
 
 ## Colors
 
-**Before**:
+**Before**
 
 ```kotlin
 val white = "#FFF"
 val purple = "#9C27B0"
 ```
 
-**After**:
+**After**
 
 ```kotlin
 val white = "#fff"

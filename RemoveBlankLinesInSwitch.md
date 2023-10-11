@@ -1,8 +1,8 @@
-# No empty line in switch case
+# Remove blank lines in switch
 
 Prohibits empty line between switch-case entries.
 
-**Before**:
+**Before**
 
 ```kotlin
 when (oldPassword) {
@@ -12,7 +12,7 @@ when (oldPassword) {
 }
 ```
 
-**After**:
+**After**
 
 ```kotlin
 when (oldPassword) {

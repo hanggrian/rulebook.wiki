@@ -4,7 +4,7 @@ Throwing `Exception`, `Error`, and `Throwable` require a detail message. Does
 not apply to their subtypes (`IllegalStateExeption`, `StackOverflowError`, etc.)
 as they are explicit enough.
 
-**Before**:
+**Before**
 
 ```kotlin
 fun register(student: Student) {
@@ -15,7 +15,7 @@ fun register(student: Student) {
 }
 ```
 
-**After**:
+**After**
 
 ```kotlin
 fun register(student: Student) {

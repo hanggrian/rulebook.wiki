@@ -1,10 +1,10 @@
-# Add empty line before tags
+# Add blank lines in documentation
 
 Both [Javadoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
 and [Kdoc](https://kotlinlang.org/docs/kotlin-doc.html) recommend putting an
 empty space separating summary and tag group.
 
-**Before**:
+**Before**
 
 ```kotlin
 /**
@@ -15,7 +15,7 @@ empty space separating summary and tag group.
 fun add(element: E): Boolean
 ```
 
-**After**:
+**After**
 
 ```kotlin
 /**

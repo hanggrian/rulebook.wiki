@@ -1,17 +1,17 @@
-# No underscore name
+# Rename underscore
 
 Prohibits property, function, and parameter name that contains underscore. Skips
 static properties.
 
 ## Property
 
-**Before**:
+**Before**
 
 ```kotlin
 val user_json = "{ name: \"John Doe\" }"
 ```
 
-**After**:
+**After**
 
 ```kotlin
 val userJson = "{ name: \"John Doe\" }"
@@ -19,13 +19,13 @@ val userJson = "{ name: \"John Doe\" }"
 
 ## Function
 
-**Before**:
+**Before**
 
 ```kotlin
 fun get_argb(alpha: Int) = Color(alpha, red, green, blue)
 ```
 
-**After**:
+**After**
 
 ```kotlin
 fun getArgb(alpha: Int) = Color(alpha, red, green, blue)
@@ -33,7 +33,7 @@ fun getArgb(alpha: Int) = Color(alpha, red, green, blue)
 
 ## Parameter
 
-**Before**:
+**Before**
 
 ```kotlin
 fun add(my_item: Item) {
@@ -41,7 +41,7 @@ fun add(my_item: Item) {
 }
 ```
 
-**After**:
+**After**
 
 ```kotlin
 fun add(myItem: Item) {

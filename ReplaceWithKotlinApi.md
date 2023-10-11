@@ -1,17 +1,17 @@
-# Use Kotlin API
+# Replace with Kotlin API
 
 Avoid using API from `java.*` and `org.junit.*` where there are Kotlin
 equivalents.
 
 ## Imports
 
-**Before**:
+**Before**
 
 ```kotlin
 import java.lang.String
 ```
 
-**After**:
+**After**
 
 ```kotlin
 import kotlin.String
@@ -20,13 +20,13 @@ import kotlin.String
 
 ## References
 
-**Before**:
+**Before**
 
 ```kotlin
 val images = java.util.ArrayList<Image>()
 ```
 
-**After**:
+**After**
 
 ```kotlin
 val images = ArrayList<Image>()
