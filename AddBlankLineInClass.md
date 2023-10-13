@@ -1,4 +1,4 @@
-# Add blank lines in class
+# Add blank line in class
 
 If a class has a content and its declaration is multiline, the first line of the
 content should be an empty line.

@@ -1,4 +1,4 @@
-# Remove blank lines in switch
+# Remove blank line in switch
 
 Prohibits empty line between switch-case entries.
 

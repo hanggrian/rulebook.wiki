@@ -1,7 +1,6 @@
 # Replace with Kotlin API
 
-Avoid using API from `java.*` and `org.junit.*` where there are Kotlin
-equivalents.
+Avoid using API from `java.*` where there are Kotlin equivalents.
 
 ## Imports
 

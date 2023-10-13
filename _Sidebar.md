@@ -1,16 +1,15 @@
 - [[Compatibility Table|Home]]
 - Correctness
-  - [[Describe throw|DescribeThrow]]
+  - [[Invert if condition|InvertIfCondition]]
   - [[Punctuate documentation tag|PunctuateDocumentationTag]]
+  - [[Rename abbreviation|RenameAbbreviation]]
+  - [[Rename generics|RenameGenerics]]
+  - [[Rename underscore|RenameUnderscore]]
   - [[Replace with abstract collection|ReplaceWithAbstractCollection]]
   - [[Replace with Kotlin API|ReplaceWithKotlinApi]]
-  - [[Standardize string literal|StandardizeStringLiteral]]
-- Naming
-  - [[Rename abbreviation|RenameAbbreviation]]
-  - [[Rename underscore|RenameUnderscore]]
-- Readability
-  - [[Add blank lines in documentation|AddBlankLinesInDocumentation]]
-  - [[Add blank lines in class|AddBlankLinesInClass]]
-  - [[Invert if condition|InvertIfCondition]]
-  - [[Remove blank lines in switch|RemoveBlankLinesInSwitch]]
   - [[Specify type explicitly|SpecifyTypeExplicitly]]
+  - [[Throw subclass|ThrowSubclass]]
+- Blank Lines
+  - [[Add blank line in class|AddBlankLineInClass]]
+  - [[Add blank line in documentation|AddBlankLineInDocumentation]]
+  - [[Remove blank line in switch|RemoveBlankLineInSwitch]]
