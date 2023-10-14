@@ -1,4 +1,4 @@
-# Throw subclass
+# Throw exception subclass
 
 Prohibits the throwing of `Exception`, `Error`, and `Throwable`. Instead, use
 [subclasses](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html)

@@ -1,4 +1,4 @@
-# Rename underscore
+# Rename underscore in identifier
 
 Prohibits property, function, and parameter name that contains underscore. Skips
 static properties.

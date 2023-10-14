@@ -1,4 +1,4 @@
-# Rename abbreviation
+# Rename abbreviation in identifier
 
 While uppercase acronym does comply with pascal-case naming standards, lowercase
 acronym is easier to read. However, only 3 connecting uppercase letters are
