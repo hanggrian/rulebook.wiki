@@ -1,4 +1,4 @@
-# Remove meaningless word
+# Rename meaningless word
 
 Prohibits vague naming like `Utility`, `Manager`, `Helper`, etc. Only affects
 declaration of classes, interfaces, and objects.
