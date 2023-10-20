@@ -1,4 +1,4 @@
-# Rename generics
+# Rename uncommon generics
 
 Only use common generic type names in single generic declarations. According to
 the [Oracle Generics guide](https://docs.oracle.com/javase/8/docs/technotes/guides/language/generics.html),

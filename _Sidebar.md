@@ -2,15 +2,14 @@
 - Rules
   - [[Invert if condition|InvertIfCondition]]
   - [[Punctuate documentation tag|PunctuateDocumentationTag]]
-  - [[Replace with abstract type|ReplaceWithAbstractType]]
   - [[Replace with Kotlin API|ReplaceWithKotlinApi]]
+  - [[Replace with structural equality|ReplaceWithStructuralEquality]]
   - [[Specify type explicitly|SpecifyTypeExplicitly]]
   - [[Throw exception subclass|ThrowExceptionSubclass]]
   - Naming
-    - [[Rename abbreviation in identifier|RenameAbbreviationInIdentifier]]
-    - [[Rename generics|RenameGenerics]]
-    - [[Rename underscore in identifier|RenameUnderscoreInIdentifier]]
+    - [[Rename abbreviation word|RenameAbbreviationWord]]
+    - [[Rename meaningless word|RenameMeaninglessWord]]
+    - [[Rename uncommon generics|RenameUncommonGenerics]]
   - Spacing
-    - [[Add blank line in class|AddBlankLineInClass]]
     - [[Add blank line in documentation|AddBlankLineInDocumentation]]
     - [[Remove blank line in switch|RemoveBlankLineInSwitch]]
