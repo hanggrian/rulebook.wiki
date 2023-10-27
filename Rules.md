@@ -1,35 +1,6 @@
 # Rules
 
-## Add blank line in documentation
-
-Both [Javadoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
-and [Kdoc](https://kotlinlang.org/docs/kotlin-doc.html) recommend putting an
-empty space separating summary and tag group.
-
-**Before**
-
-```kotlin
-/**
- * Insert an item to this collection.
- * @param element item to add.
- * @return true if element is successfully added.
- */
-fun add(element: E): Boolean
-```
-
-**After**
-
-```kotlin
-/**
- * Insert an item to this collection.
- *
- * @param element item to add.
- * @return true if element is successfully added.
- */
-fun add(element: E): Boolean
-```
-
-## Invert if condition
+### Invert if condition
 
 If a block has only single if statement and the content is at least 2 lines, it
 should be inverted to avoid nesting and unnecessary indentation. This rule
@@ -58,7 +29,7 @@ fun buy(item: Item) {
 }
 ```
 
-## Punctuate documentation tag
+### Punctuate documentation tag
 
 Description of certain tags, if present, is in form of a sentence. Therefore,
 must have one of end punctuations `.`, `!`, or `?`.
@@ -81,30 +52,108 @@ fun send(message: String)
 fun send(message: String)
 ```
 
-## Remove blank line in switch
+### Replace with Kotlin API
 
-Prohibits empty line between switch-case entries.
+Avoid using API from `java.*` where there are Kotlin equivalents.
 
 **Before**
 
 ```kotlin
-when (oldPassword) {
-    newPassword -> resetPassword()
+import java.lang.String
 
-    else -> close()
+val images = java.util.ArrayList<Image>()
+```
+
+**After**
+
+```kotlin
+import kotlin.String // or remove
+
+val images = ArrayList<Image>()
+```
+
+### Replace with structural equality
+
+Kotlin supports referential equality `===` that checks if both objects are the
+same instance. However, the same operator could easily be mistaken as the
+JavaScript strict equality operator.
+
+**Before**
+
+```kotlin
+fun meet(personA: Person, personB: Person) {
+    if (personA === personB) {
+        return
+    }
+    personA.greet(personB)
 }
 ```
 
 **After**
 
 ```kotlin
-when (oldPassword) {
-    newPassword -> resetPassword()
-    else -> close()
+fun meet(personA: Person, personB: Person) {
+    if (personA == personB) {
+        return
+    }
+    personA.greet(personB)
 }
 ```
 
-## Remove meaningless word
+### Specify type explicitly
+
+Declaration of **public** functions must have return type, any other modifiers
+are passed. In Kotlin, return type of expression function is optional. This rule
+backtracks that decision. Property getter and setter are also functions, but
+only getter has return type.
+
+**Before**
+
+```kotlin
+fun isAvailable() = !isBusy
+
+val fileName get() = "$title.$extension"
+```
+
+**After**
+
+```kotlin
+fun isAvailable(): Boolean = !isBusy
+
+val fileName: String get() = "$title.$extension"
+```
+
+### Throw exception subclass
+
+Prohibits the throwing of `Exception`, `Error`, and `Throwable`. Instead, use
+[subclasses](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html)
+like `IllegalStateExeption`, `StackOverflowError`, etc.
+
+**Before**
+
+```kotlin
+fun register(student: Student) {
+    if (student in studentDb) {
+        throw Exception()
+    }
+    studentDb += student
+}
+```
+
+**After**
+
+```kotlin
+fun register(student: Student) {
+    if (student in studentDb) {
+        throw IllegalStateException()
+    }
+    studentDb += student
+}
+```
+
+## Naming
+
+### Remove meaningless word
 
 Prohibits vague naming like `Utility`, `Manager`, `Helper`, etc. Only affects
 declaration of classes, interfaces, and objects.
@@ -123,7 +172,7 @@ class Rocket
 class Spaceship
 ```
 
-## Rename abbreviation word
+### Rename abbreviation word
 
 While uppercase acronym does comply with pascal-case naming standards, lowercase
 acronym is easier to read. However, only 3 connecting uppercase letters are
@@ -145,7 +194,7 @@ fun getArgb(alpha: Int) = Color(alpha, red, green, blue)
 data class RestApi(val endpoint: String)
 ```
 
-## Rename uncommon generics
+### Rename uncommon generics
 
 Only use common generic type names in single generic declarations. According to
 the [Oracle Generics guide](https://docs.oracle.com/javase/8/docs/technotes/guides/language/generics.html),
@@ -175,101 +224,56 @@ data class Point<N>(
 inline fun <reified T> getTypeName(): String = T::class.java.simpleName
 ```
 
-## Replace with Kotlin API
+## Spacing
 
-Avoid using API from `java.*` where there are Kotlin equivalents.
+### Add blank line in documentation
+
+Both [Javadoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
+and [Kdoc](https://kotlinlang.org/docs/kotlin-doc.html) recommend putting an
+empty space separating summary and tag group.
 
 **Before**
 
 ```kotlin
-import java.lang.String
-
-val images = java.util.ArrayList<Image>()
+/**
+ * Insert an item to this collection.
+ * @param element item to add.
+ * @return true if element is successfully added.
+ */
+fun add(element: E): Boolean
 ```
 
 **After**
 
 ```kotlin
-import kotlin.String // or remove
-
-val images = ArrayList<Image>()
+/**
+ * Insert an item to this collection.
+ *
+ * @param element item to add.
+ * @return true if element is successfully added.
+ */
+fun add(element: E): Boolean
 ```
 
-## Replace with structural equality
+### Remove blank line in switch
 
-Kotlin supports referential equality `===` that checks if both objects are the
-same instance. However, the same operator could easily be mistaken as the
-JavaScript strict equality operator.
+Prohibits empty line between switch-case entries.
 
 **Before**
 
 ```kotlin
-fun meet(personA: Person, personB: Person) {
-    if (personA === personB) {
-        return
-    }
-    personA.greet(personB)
+when (oldPassword) {
+    newPassword -> resetPassword()
+
+    else -> close()
 }
 ```
 
 **After**
 
 ```kotlin
-fun meet(personA: Person, personB: Person) {
-    if (personA == personB) {
-        return
-    }
-    personA.greet(personB)
-}
-```
-
-## Specify type explicitly
-
-Declaration of **public** functions must have return type, any other modifiers
-are passed. In Kotlin, return type of expression function is optional. This rule
-backtracks that decision. Property getter and setter are also functions, but
-only getter has return type.
-
-**Before**
-
-```kotlin
-fun isAvailable() = !isBusy
-
-val fileName get() = "$title.$extension"
-```
-
-**After**
-
-```kotlin
-fun isAvailable(): Boolean = !isBusy
-
-val fileName: String get() = "$title.$extension"
-```
-
-## Throw exception subclass
-
-Prohibits the throwing of `Exception`, `Error`, and `Throwable`. Instead, use
-[subclasses](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html)
-like `IllegalStateExeption`, `StackOverflowError`, etc.
-
-**Before**
-
-```kotlin
-fun register(student: Student) {
-    if (student in studentDb) {
-        throw Exception()
-    }
-    studentDb += student
-}
-```
-
-**After**
-
-```kotlin
-fun register(student: Student) {
-    if (student in studentDb) {
-        throw IllegalStateException()
-    }
-    studentDb += student
+when (oldPassword) {
+    newPassword -> resetPassword()
+    else -> close()
 }
 ```
