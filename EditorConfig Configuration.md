@@ -1,5 +1,3 @@
-# EditorConfig Configuration
-
 Configuration starts with standard preset from [EditorConfig Wiki](https://github.com/editorconfig/editorconfig/wiki/EditorConfig-Properties).
 Then, apply code snippets from sub-section according to which lint tools.
 

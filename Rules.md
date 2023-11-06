@@ -1,10 +1,30 @@
-# Rules
+### End tag with period
+
+Description of `@param` and `@return` tags, if present, is in form of a
+sentence instead of phrase.
+
+**Before**
+
+```kotlin
+/**
+ * @param message a simple text
+ */
+fun send(message: String)
+```
+
+**After**
+
+```kotlin
+/**
+ * @param message a simple text.
+ */
+fun send(message: String)
+```
 
 ### Invert if condition
 
 If a block has only single if statement and the content is at least 2 lines, it
-should be inverted to avoid nesting and unnecessary indentation. This rule
-affects function and control flow statements recursively.
+should be inverted to avoid nesting and unnecessary indentation.
 
 **Before**
 
@@ -29,50 +49,68 @@ fun buy(item: Item) {
 }
 ```
 
-### Punctuate documentation tag
+### Specify type explicitly
 
-Description of certain tags, if present, is in form of a sentence. Therefore,
-must have one of end punctuations `.`, `!`, or `?`.
+Declaration of public function and property should have a return type, as
+recommended for Kotlin libraries. Property getter and setter are also functions,
+but only getter has return type.
 
 **Before**
 
 ```kotlin
-/**
- * @param message a simple text
- */
-fun send(message: String)
+fun isAvailable() = !isBusy
 ```
 
 **After**
 
 ```kotlin
-/**
- * @param message a simple text.
- */
-fun send(message: String)
+fun isAvailable(): Boolean = !isBusy
 ```
 
-### Replace with Kotlin API
+### Throw exception subclass
 
-Avoid using API from `java.*` where there are Kotlin equivalents.
+Prohibits the throwing of `Exception`, `Error`, and `Throwable`. Instead, use
+subclasses like `IllegalStateExeption`, `StackOverflowError`, etc.
 
 **Before**
 
 ```kotlin
-import java.lang.String
+fun register(student: Student) {
+    if (student in studentDb) {
+        throw Exception()
+    }
+    studentDb += student
+}
+```
 
+**After**
+
+```kotlin
+fun register(student: Student) {
+    if (student in studentDb) {
+        throw IllegalStateException()
+    }
+    studentDb += student
+}
+```
+
+### Use Kotlin API
+
+Avoid using API from `java.*` when there are Kotlin equivalents.
+
+**Before**
+
+```kotlin
 val images = java.util.ArrayList<Image>()
 ```
 
 **After**
 
 ```kotlin
-import kotlin.String // or remove
-
 val images = ArrayList<Image>()
 ```
 
-### Replace with structural equality
+### Use structural equality
 
 Kotlin supports referential equality `===` that checks if both objects are the
 same instance. However, the same operator could easily be mistaken as the
@@ -100,107 +138,47 @@ fun meet(personA: Person, personB: Person) {
 }
 ```
 
-### Specify type explicitly
-
-Declaration of **public** functions must have return type, any other modifiers
-are passed. In Kotlin, return type of expression function is optional. This rule
-backtracks that decision. Property getter and setter are also functions, but
-only getter has return type.
-
-**Before**
-
-```kotlin
-fun isAvailable() = !isBusy
-
-val fileName get() = "$title.$extension"
-```
-
-**After**
-
-```kotlin
-fun isAvailable(): Boolean = !isBusy
-
-val fileName: String get() = "$title.$extension"
-```
-
-### Throw exception subclass
-
-Prohibits the throwing of `Exception`, `Error`, and `Throwable`. Instead, use
-[subclasses](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html)
-like `IllegalStateExeption`, `StackOverflowError`, etc.
-
-**Before**
-
-```kotlin
-fun register(student: Student) {
-    if (student in studentDb) {
-        throw Exception()
-    }
-    studentDb += student
-}
-```
-
-**After**
-
-```kotlin
-fun register(student: Student) {
-    if (student in studentDb) {
-        throw IllegalStateException()
-    }
-    studentDb += student
-}
-```
-
 ## Naming
 
-### Remove meaningless word
+### Avoid meaningless word
 
-Prohibits vague naming like `Utility`, `Manager`, `Helper`, etc. Only affects
-declaration of classes, interfaces, and objects.
+Prohibits vague source file naming like `Utility`, `Manager`, `Helper`, etc.
 
 **Before**
 
 ```kotlin
-class AbstractRocket
 class SpaceshipManager
 ```
 
 **After**
 
 ```kotlin
-class Rocket
 class Spaceship
 ```
 
-### Rename abbreviation word
+### Capitalize first acronym letter
 
 While uppercase acronym does comply with pascal-case naming standards, lowercase
-acronym is easier to read. However, only 3 connecting uppercase letters are
-flagged.
+acronym is easier to read.
 
 **Before**
 
 ```kotlin
-val userJSON = "{ name: \"John Doe\" }"
-fun getARGB(alpha: Int) = Color(alpha, red, green, blue)
-data class RestAPI(val endpoint: String)
+class RestAPI
 ```
 
 **After**
 
 ```kotlin
-val userJson = "{ name: \"John Doe\" }"
-fun getArgb(alpha: Int) = Color(alpha, red, green, blue)
-data class RestApi(val endpoint: String)
+class RestApi
 ```
 
-### Rename uncommon generics
+### Use common generics
 
 Only use common generic type names in single generic declarations. According to
-the [Oracle Generics guide](https://docs.oracle.com/javase/8/docs/technotes/guides/language/generics.html),
-the most common generic type names are `E`, `K`, `N`, `T`, `V`. Note that `S`,
-`U`, `V` are ignored because they are intended for multiple generics
-declarations.
+the official Java documentation, the most common generic type names are `E`,
+`K`, `N`, `T`, `V`. Note that `S`, `U`, `V` are ignored because they are
+intended for multiple generics declarations.
 
 **Before**
 
@@ -209,8 +187,6 @@ data class Point<G>(
     var x: G,
     var y: G
 )
-
-inline fun <reified X> getTypeName(): String = X::class.java.simpleName
 ```
 
 **After**
@@ -220,17 +196,14 @@ data class Point<N>(
     var x: N,
     var y: N
 )
-
-inline fun <reified T> getTypeName(): String = T::class.java.simpleName
 ```
 
 ## Spacing
 
-### Add blank line in documentation
+### Add blank line before tags
 
-Both [Javadoc](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
-and [Kdoc](https://kotlinlang.org/docs/kotlin-doc.html) recommend putting an
-empty space separating summary and tag group.
+Both Javadoc and Kdoc recommend putting an empty space separating summary and
+block tag group.
 
 **Before**
 
@@ -255,7 +228,7 @@ fun add(element: E): Boolean
 fun add(element: E): Boolean
 ```
 
-### Remove blank line in switch
+### Remove blank line between cases
 
 Prohibits empty line between switch-case entries.
 
