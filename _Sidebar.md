@@ -3,7 +3,7 @@
 
 **Rules**
 
-- [[End tag with period|Rules#end-tag-with-period]]
+- [[End sentence with period|Rules#end-sentence-with-period]]
 - [[Invert if condition|Rules#invert-if-condition]]
 - [[Specify type explicitly|Rules#specify-type-explicitly]]
 - [[Throw exception subclass|Rules#throw-exception-subclass]]

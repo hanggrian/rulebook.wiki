@@ -5,7 +5,7 @@ Kotlin.
 
 | Rule | Ktlint | Checkstyle | CodeNarc | Rationale |
 | --- | :---: | :---: | :---: | --- |
-| End tag with period | &check; | &check; | &cross; | [Java Javadoc Tool: Tag Conventions](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) |
+| End sentence with period | &check; | &check; | &cross; | [Java Javadoc Tool: Tag Conventions](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) |
 | Invert if condition | &check; | &cross; | &check; | [IntelliJ Code Inspection: Invert 'if' statement to reduce nesting](https://www.jetbrains.com/help/resharper/InvertIf.html) |
 | Specify type explicitly | &check; | &cross; | &cross; | [Kotlin Coding Conventions: Coding conventions for libraries](https://kotlinlang.org/docs/coding-conventions.html#coding-conventions-for-libraries) |
 | Throw exception subclass | &check; | &check; | [&check;](https://codenarc.org/codenarc-rules-exceptions.html) | [Java Exceptions: Throwable Class and Its Subclasses](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html) |

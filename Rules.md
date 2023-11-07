@@ -1,7 +1,7 @@
-### End tag with period
+### End sentence with period
 
-Description of `@param` and `@return` tags, if present, is in form of a
-sentence instead of phrase.
+Block tag descriptions and end-of-file comments are in the form of a sentence
+instead of a phrase. Therefore, they should end with a period.
 
 **Before**
 
@@ -9,7 +9,10 @@ sentence instead of phrase.
 /**
  * @param message a simple text
  */
-fun send(message: String)
+fun send(message: String) {
+    // This line sends the message
+    Messages.send(message)
+}
 ```
 
 **After**
@@ -18,7 +21,10 @@ fun send(message: String)
 /**
  * @param message a simple text.
  */
-fun send(message: String)
+fun send(message: String) {
+    // This line sends the message.
+    Messages.send(message)
+}
 ```
 
 ### Invert if condition
