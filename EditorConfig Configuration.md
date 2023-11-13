@@ -20,7 +20,7 @@ insert_final_newline = true
 **Default**
 
 ```ini
-[*.kt]
+[*.{kt,kts}]
 indent_size = 4
 max_line_length = 100
 ```

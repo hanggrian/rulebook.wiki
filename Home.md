@@ -7,7 +7,7 @@ Kotlin.
 | --- | :---: | :---: | :---: | --- |
 | End sentence with period | &check; | &check; | &cross; | [![Rationale](https://img.shields.io/badge/Oracle-Javadoc_Tool-f80000)](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) |
 | Invert if condition | &check; | &cross; | &check; | [![Rationale](https://img.shields.io/badge/JetBrains-Code_Inspection-000)](https://www.jetbrains.com/help/resharper/InvertIf.html) |
-| Remove redundant qualifier | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/JetBrains-Code_Inspection-000)](https://www.jetbrains.com/help/rider/RedundantNameQualifier.html) |
+| Remove redundant qualifier | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/JetBrains-Code_Inspection-000)](https://www.jetbrains.com/help/rider/RedundantNameQualifier.html) |
 | Specify access explicitly | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Kotlin-Library_Conventions-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#coding-conventions-for-libraries) |
 | Specify type explicitly | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Kotlin-Library_Conventions-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#coding-conventions-for-libraries) |
 | Throw exception subclass | &check; | &check; | [&check;](https://codenarc.org/codenarc-rules-exceptions.html) | [![Rationale](https://img.shields.io/badge/Oracle-Exceptions-f80000)](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html) |
