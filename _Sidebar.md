@@ -5,6 +5,8 @@
 
 - [[End sentence with period|Rules#end-sentence-with-period]]
 - [[Invert if condition|Rules#invert-if-condition]]
+- [[Remove redundant qualifier|Rules#remove-redundant-qualifier]]
+- [[Specify access explicitly|Rules#specify-access-explicitly]]
 - [[Specify type explicitly|Rules#specify-type-explicitly]]
 - [[Throw exception subclass|Rules#throw-exception-subclass]]
 - [[Use Kotlin API|Rules#use-kotlin-api]]
