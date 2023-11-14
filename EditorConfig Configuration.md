@@ -27,8 +27,10 @@ max_line_length = 100
 
 **Variant**
 
-The default variant is set to `application`. Changing the value to `library`
-will enable rules that are more strict for library development.
+The default variant is set to `application`, changing the value to `library`
+will enable rules that are more strict for library development. Also consider
+enabling [explicit API](https://kotlinlang.org/docs/jvm-api-guidelines-backward-compatibility.html#explicit-api-mode)
+mode for library development.
 
 ```ini
 [*.kt]

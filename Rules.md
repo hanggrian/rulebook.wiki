@@ -1,9 +1,66 @@
-### End sentence with period
+### Avoid data class
+
+[![Rationale](https://img.shields.io/badge/Kotlin-API_Guidelines-7f52ff)](https://kotlinlang.org/docs/jvm-api-guidelines-backward-compatibility.html)
+
+Data classes are not recommended for public API because they are not
+binary-compatible, use standard class instead.
+
+**Before**
+
+```kotlin
+data class Person(
+    val name: String,
+    val age: Int,
+)
+```
+
+**After**
+
+```kotlin
+class Person(
+    val name: String,
+    val age: Int,
+)
+```
+
+> Only executes when `ktlint_rulebook_variant = library` is found in
+  EditorConfig.
+
+### Compare structures
+
+![Rationale](https://img.shields.io/badge/Personal-gray)
+
+Enforces that structural equality will always be used instead of referential
+equality. Referential equality `===` and `!==` could easily be mistaken as the
+JavaScript strict equality operator.
+
+**Before**
+
+```kotlin
+fun meet(personA: Person, personB: Person) {
+    if (personA === personB) {
+        return
+    }
+    personA.greet(personB)
+}
+```
+
+**After**
+
+```kotlin
+fun meet(personA: Person, personB: Person) {
+    if (personA == personB) {
+        return
+    }
+    personA.greet(personB)
+}
+```
+
+### End comment with period
 
 [![Rationale](https://img.shields.io/badge/Oracle-Javadoc_Tool-f80000)](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
 
-Block tag descriptions and end-of-file comments are in the form of a sentence
-instead of a phrase. Therefore, they should end with a period.
+Block tag descriptions and end-of-file comments should end with a period.
 
 **Before**
 
@@ -27,6 +84,27 @@ fun send(message: String) {
     // This line sends the message.
     Messages.send(message)
 }
+```
+
+### Interpolate strings
+
+[![Rationale](https://img.shields.io/badge/Kotlin-Java_Migration-7f52ff)](https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html#concatenate-strings)
+
+String concatenation is expensive because it creates a new string object every
+append. In Kotlin, the preferred way to combine strings is by using [string templates](https://kotlinlang.org/docs/strings.html#string-templates).
+
+**Before**
+
+```kotlin
+val name = "John Doe"
+println("Hello, " + name + ". How are you today?")
+```
+
+**After**
+
+```kotlin
+val name = "John Doe"
+println("Hello, $name. How are you today?")
 ```
 
 ### Invert if condition
@@ -66,67 +144,27 @@ fun buy(item: Item) {
 Prohibits duplicate references to the same class or object if the reference is
 already declared in the import statements.
 
-```kotlin
-import kotlin.String
-
-val name: kotlin.String = "John"
-```
-
-### Specify access explicitly
-
-[![Rationale](https://img.shields.io/badge/Kotlin-Library_Conventions-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#coding-conventions-for-libraries)
-
-No longer allow default (no) visibility modifier on properties and functions.
-According to Kotlin documentation, it is to avoid accidentally exposing
-declarations as public API.
-
 **Before**
 
 ```kotlin
-var isBusy: Boolean = false
+import java.io.FileInputStream
 
-fun isAvailable(): Boolean = !isBusy
+interface Reader {
+    fun read(stream: java.io.FileInputStream)
+}
 ```
 
 **After**
 
 ```kotlin
-public var isBusy: Boolean = false
+import java.io.FileInputStream
 
-public fun isAvailable(): Boolean = !isBusy
+interface Reader {
+    fun read(stream: FileInputStream)
+}
 ```
 
-> Only executes when `ktlint_rulebook_variant = library` is found in
-  EditorConfig.
-
-### Specify type explicitly
-
-[![Rationale](https://img.shields.io/badge/Kotlin-Library_Conventions-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#coding-conventions-for-libraries)
-
-Public properties and functions should always have a return type. According to
-Kotlin documentation, it is to avoid accidentally changing the return type when
-implementations are changed.
-
-**Before**
-
-```kotlin
-var isBusy = false
-
-fun isAvailable() = !isBusy
-```
-
-**After**
-
-```kotlin
-var isBusy: Boolean = false
-
-fun isAvailable(): Boolean = !isBusy
-```
-
-> Only executes when `ktlint_rulebook_variant = library` is found in
-  EditorConfig.
-
-### Throw exception subclass
+### Throw narrower exception
 
 [![Rationale](https://img.shields.io/badge/Oracle-Exceptions-f80000)](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html)
 
@@ -164,43 +202,17 @@ Avoid using API from `java.*` when there are Kotlin equivalents.
 **Before**
 
 ```kotlin
+import java.lang.String
+
 val images = java.util.ArrayList<Image>()
 ```
 
 **After**
 
 ```kotlin
+import kotlin.String
+
 val images = ArrayList<Image>()
-```
-
-### Use structural equality
-
-![Rationale](https://img.shields.io/badge/Personal-gray)
-
-Kotlin supports referential equality `===` that checks if both objects are the
-same instance. However, the same operator could easily be mistaken as the
-JavaScript strict equality operator.
-
-**Before**
-
-```kotlin
-fun meet(personA: Person, personB: Person) {
-    if (personA === personB) {
-        return
-    }
-    personA.greet(personB)
-}
-```
-
-**After**
-
-```kotlin
-fun meet(personA: Person, personB: Person) {
-    if (personA == personB) {
-        return
-    }
-    personA.greet(personB)
-}
 ```
 
 ## Naming
@@ -210,17 +222,23 @@ fun meet(personA: Person, personB: Person) {
 [![Rationale](https://img.shields.io/badge/Kotlin-Source_File_Names-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#source-file-names)
 
 Prohibits vague source file naming like `Utility`, `Manager`, `Helper`, etc.
+The name of utility classes (or files) should be the plural form of the
+extended class.
 
 **Before**
 
 ```kotlin
-class SpaceshipManager
+class AbstractRocket
+
+class SpaceshipUtility
 ```
 
 **After**
 
 ```kotlin
-class Spaceship
+class AbstractRocket
+
+class Spaceships
 ```
 
 ### Capitalize first acronym letter
@@ -233,13 +251,17 @@ acronym is easier to read.
 **Before**
 
 ```kotlin
-class RestAPI
+class RestAPI {
+    val httpURL = "https://example.com"
+}
 ```
 
 **After**
 
 ```kotlin
-class RestApi
+class RestApi {
+    val httpUrl = "https://example.com"
+}
 ```
 
 ### Use common generics
@@ -256,7 +278,7 @@ intended for multiple generics declarations.
 ```kotlin
 data class Point<G>(
     var x: G,
-    var y: G
+    var y: G,
 )
 ```
 
@@ -265,7 +287,7 @@ data class Point<G>(
 ```kotlin
 data class Point<N>(
     var x: N,
-    var y: N
+    var y: N,
 )
 ```
 

@@ -3,14 +3,14 @@
 
 **Rules**
 
-- [[End sentence with period|Rules#end-sentence-with-period]]
+- [[Avoid data class|Rules#avoid-data-class]]
+- [[Compare structures|Rules#compare-structures]]
+- [[End comment with period|Rules#end-comment-with-period]]
+- [[Interpolate strings|Rules#interpolate-strings]]
 - [[Invert if condition|Rules#invert-if-condition]]
 - [[Remove redundant qualifier|Rules#remove-redundant-qualifier]]
-- [[Specify access explicitly|Rules#specify-access-explicitly]]
-- [[Specify type explicitly|Rules#specify-type-explicitly]]
-- [[Throw exception subclass|Rules#throw-exception-subclass]]
+- [[Throw narrower exception|Rules#throw-narrower-exception]]
 - [[Use Kotlin API|Rules#use-kotlin-api]]
-- [[Use structural equality|Rules#use-structural-equality]]
 - **Naming**
   - [[Avoid meaningless word|Rules#avoid-meaningless-word]]
   - [[Capitalize first acronym letter|Rules#capitalize-first-acronym-letter]]
