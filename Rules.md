@@ -1,66 +1,6 @@
-### Avoid data class
+### End block tag with period
 
-[![Rationale](https://img.shields.io/badge/Kotlin-API_Guidelines-7f52ff)](https://kotlinlang.org/docs/jvm-api-guidelines-backward-compatibility.html)
-
-Data classes are not recommended for public API because they are not
-binary-compatible, use standard class instead.
-
-**Before**
-
-```kotlin
-data class Person(
-    val name: String,
-    val age: Int,
-)
-```
-
-**After**
-
-```kotlin
-class Person(
-    val name: String,
-    val age: Int,
-)
-```
-
-> Only executes when `ktlint_rulebook_variant = library` is found in
-  EditorConfig.
-
-### Compare structures
-
-![Rationale](https://img.shields.io/badge/Personal-gray)
-
-Enforces that structural equality will always be used instead of referential
-equality. Referential equality `===` and `!==` could easily be mistaken as the
-JavaScript strict equality operator.
-
-**Before**
-
-```kotlin
-fun meet(personA: Person, personB: Person) {
-    if (personA === personB) {
-        return
-    }
-    personA.greet(personB)
-}
-```
-
-**After**
-
-```kotlin
-fun meet(personA: Person, personB: Person) {
-    if (personA == personB) {
-        return
-    }
-    personA.greet(personB)
-}
-```
-
-### End comment with period
-
-[![Rationale](https://img.shields.io/badge/Oracle-Javadoc_Tool-f80000)](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
-
-Block tag descriptions and end-of-file comments should end with a period.
+Description of certain block tags, if present, should end with a period.
 
 **Before**
 
@@ -86,30 +26,11 @@ fun send(message: String) {
 }
 ```
 
-### Interpolate strings
-
-[![Rationale](https://img.shields.io/badge/Kotlin-Java_Migration-7f52ff)](https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html#concatenate-strings)
-
-String concatenation is expensive because it creates a new string object every
-append. In Kotlin, the preferred way to combine strings is by using [string templates](https://kotlinlang.org/docs/strings.html#string-templates).
-
-**Before**
-
-```kotlin
-val name = "John Doe"
-println("Hello, " + name + ". How are you today?")
-```
-
-**After**
-
-```kotlin
-val name = "John Doe"
-println("Hello, $name. How are you today?")
-```
+| Configuration | Ktlint | Checkstyle, CodeNarc | Default value |
+| --- | --- | --- | --- |
+| Block tags | `ktlint_rulebook_block_tags` | `EndBlockTagWithPeriod#tags` | `@param, @return` |
 
 ### Invert if condition
-
-[![Rationale](https://img.shields.io/badge/JetBrains-Code_Inspection-000)](https://www.jetbrains.com/help/resharper/InvertIf.html)
 
 If a block has only single if statement and the content is at least 2 lines, it
 should be inverted to avoid nesting and unnecessary indentation.
@@ -139,8 +60,6 @@ fun buy(item: Item) {
 
 ### Remove redundant qualifier
 
-[![Rationale](https://img.shields.io/badge/JetBrains-Code_Inspection-000)](https://www.jetbrains.com/help/rider/RedundantNameQualifier.html)
-
 Prohibits duplicate references to the same class or object if the reference is
 already declared in the import statements.
 
@@ -165,8 +84,6 @@ interface Reader {
 ```
 
 ### Throw narrower exception
-
-[![Rationale](https://img.shields.io/badge/Oracle-Exceptions-f80000)](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html)
 
 Prohibits the throwing of `Exception`, `Error`, and `Throwable`. Instead, use
 subclasses like `IllegalStateExeption`, `StackOverflowError`, etc.
@@ -195,8 +112,6 @@ fun register(student: Student) {
 
 ### Use Kotlin API
 
-![Rationale](https://img.shields.io/badge/Personal-gray)
-
 Avoid using API from `java.*` when there are Kotlin equivalents.
 
 **Before**
@@ -215,11 +130,56 @@ import kotlin.String
 val images = ArrayList<Image>()
 ```
 
+### Use string templates
+
+String concatenation is expensive because it creates a new string object every
+append. In Kotlin, the preferred way to combine strings is by using [string templates](https://kotlinlang.org/docs/strings.html#string-templates).
+
+**Before**
+
+```kotlin
+val name = "John Doe"
+println("Hello, " + name + ". How are you today?")
+```
+
+**After**
+
+```kotlin
+val name = "John Doe"
+println("Hello, $name. How are you today?")
+```
+
+### Use structural equality
+
+Enforces that structural equality will always be used instead of referential
+equality. Referential equality `===` and `!==` could easily be mistaken as the
+JavaScript strict equality operator.
+
+**Before**
+
+```kotlin
+fun meet(personA: Person, personB: Person) {
+    if (personA === personB) {
+        return
+    }
+    personA.greet(personB)
+}
+```
+
+**After**
+
+```kotlin
+fun meet(personA: Person, personB: Person) {
+    if (personA == personB) {
+        return
+    }
+    personA.greet(personB)
+}
+```
+
 ## Naming
 
 ### Avoid meaningless word
-
-[![Rationale](https://img.shields.io/badge/Kotlin-Source_File_Names-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#source-file-names)
 
 Prohibits vague source file naming like `Utility`, `Manager`, `Helper`, etc.
 The name of utility classes (or files) should be the plural form of the
@@ -228,22 +188,25 @@ extended class.
 **Before**
 
 ```kotlin
-class AbstractRocket
+interface AbstractRocket
 
-class SpaceshipUtility
+object SpaceshipUtility
 ```
 
 **After**
 
 ```kotlin
-class AbstractRocket
+interface Rocket
 
-class Spaceships
+object Spaceships
 ```
 
-### Capitalize first acronym letter
+| Configuration | Ktlint | Checkstyle, CodeNarc | Default value |
+| --- | --- | --- | --- |
+| Meaningless words | `ktlint_rulebook_meaningless_words` | `AvoidMeaninglessWords#words` | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info` |
+| Exclude words | `ktlint_rulebook_meaningless_words_exclude` | `AvoidMeaninglessWords#excludeWords` | |
 
-[![Rationale](https://img.shields.io/badge/Kotlin-Choose_Good_Names-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#choose-good-names)
+### Capitalize first acronym letter
 
 While uppercase acronym does comply with pascal-case naming standards, lowercase
 acronym is easier to read.
@@ -265,8 +228,6 @@ class RestApi {
 ```
 
 ### Use common generics
-
-[![Rationale](https://img.shields.io/badge/Oracle-Generics-f80000)](https://docs.oracle.com/javase/tutorial/java/generics/types.html)
 
 Only use common generic type names in single generic declarations. According to
 the official Java documentation, the most common generic type names are `E`,
@@ -291,11 +252,13 @@ data class Point<N>(
 )
 ```
 
+| Configuration | Ktlint | Checkstyle, CodeNarc | Default value |
+| --- | --- | --- | --- |
+| Common generics | `ktlint_rulebook_common_generics` | `UseCommonGenerics#generics` | `E, K, N, T, V` |
+
 ## Spacing
 
-### Add blank line before tags
-
-[![Rationale](https://img.shields.io/badge/Oracle-Javadoc_Tool-f80000)](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html)
+### Add blank line before block tags
 
 Both Javadoc and Kdoc recommend putting an empty space separating summary and
 block tag group.
@@ -324,8 +287,6 @@ fun add(element: E): Boolean
 ```
 
 ### Remove blank line between cases
-
-![Rationale](https://img.shields.io/badge/Personal-gray)
 
 Prohibits empty line between switch-case entries.
 
