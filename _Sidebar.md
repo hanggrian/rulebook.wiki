@@ -7,6 +7,7 @@
 - [[Invert if condition|Rules#invert-if-condition]]
 - [[Remove redundant qualifier|Rules#remove-redundant-qualifier]]
 - [[Throw narrower exception|Rules#throw-narrower-exception]]
+- [[Use expression function|Rules#use-expression-function]]
 - [[Use Kotlin API|Rules#use-kotlin-api]]
 - [[Use string templates|Rules#use-string-templates]]
 - [[Use structural equality|Rules#use-structural-equality]]

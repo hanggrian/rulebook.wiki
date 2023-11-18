@@ -1,6 +1,8 @@
 ### End block tag with period
 
-Description of certain block tags, if present, should end with a period.
+Description of certain block tags, if present, should end with a period. Block
+tags often generate Javadoc and HTML documentation, so it is important to
+maintain good grammar.
 
 **Before**
 
@@ -26,9 +28,9 @@ fun send(message: String) {
 }
 ```
 
-| Configuration | Ktlint | Checkstyle, CodeNarc | Default value |
-| --- | --- | --- | --- |
-| Block tags | `ktlint_rulebook_block_tags` | `EndBlockTagWithPeriod#tags` | `@param, @return` |
+| Configuration | Keys | Default value |
+| --- | --- | --- |
+| Block tags | <ul><li>Ktlint: `ktlint_rulebook_block_tags`</li><li>Checkstyle: `EndBlockTagWithPeriod#tags`</li><li>CodeNarc: `EndBlockTagWithPeriodRule#tags`</li></ul> | `@param, @return` |
 
 ### Invert if condition
 
@@ -85,8 +87,9 @@ interface Reader {
 
 ### Throw narrower exception
 
-Prohibits the throwing of `Exception`, `Error`, and `Throwable`. Instead, use
-subclasses like `IllegalStateExeption`, `StackOverflowError`, etc.
+Throwing `Exception`, `Error`, or `Throwable` is not appropriate because it
+could be caught by any catch block. Instead, throw a more specific exception
+like `IllegalStateException`, `StackOverflowError`, etc.
 
 **Before**
 
@@ -110,9 +113,28 @@ fun register(student: Student) {
 }
 ```
 
+### Use expression function
+
+If a function only has single return statement, it should be converted to
+an expression function.
+
+**Before**
+
+```kotlin
+fun sum(a: Int, b: Int): Int {
+    return a + b
+}
+```
+
+**After**
+
+```kotlin
+fun sum(a: Int, b: Int): Int = a + b
+```
+
 ### Use Kotlin API
 
-Avoid using API from `java.*` when there are Kotlin equivalents.
+Do not call API from `java.*` when there are Kotlin equivalents.
 
 **Before**
 
@@ -181,9 +203,8 @@ fun meet(personA: Person, personB: Person) {
 
 ### Avoid meaningless word
 
-Prohibits vague source file naming like `Utility`, `Manager`, `Helper`, etc.
-The name of utility classes (or files) should be the plural form of the
-extended class.
+Prohibits vague source naming in class, interface, object, and files. The name
+of utility classes (or files) should be the plural form of the extended class.
 
 **Before**
 
@@ -201,15 +222,16 @@ interface Rocket
 object Spaceships
 ```
 
-| Configuration | Ktlint | Checkstyle, CodeNarc | Default value |
-| --- | --- | --- | --- |
-| Meaningless words | `ktlint_rulebook_meaningless_words` | `AvoidMeaninglessWords#words` | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info` |
-| Exclude words | `ktlint_rulebook_meaningless_words_exclude` | `AvoidMeaninglessWords#excludeWords` | |
+| Configuration | Keys | Default value |
+| --- | --- | --- |
+| Meaningless words | <ul><li>Ktlint: `ktlint_rulebook_meaningless_words`</li><li>Checkstyle: `AvoidMeaninglessWords#words`</li><li>CodeNarc: `AvoidMeaninglessWordsRule#words`</li></ul> | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info` |
+| Exclude words | <ul><li>Ktlint: `ktlint_rulebook_meaningless_words_exclude`</li><li>Checkstyle: `AvoidMeaninglessWords#excludeWords`</li><li>CodeNarc: `AvoidMeaninglessWordsRule#excludeWords`</li></ul> | |
 
 ### Capitalize first acronym letter
 
-While uppercase acronym does comply with pascal-case naming standards, lowercase
-acronym is easier to read.
+Ensures that the first letter of acronyms longer than 3 characters are always
+capitalized. While uppercase acronym (`RestAPI`) does comply with pascal-case
+naming standards, lowercase acronym (`RestApi`) is easier to read.
 
 **Before**
 
@@ -229,10 +251,7 @@ class RestApi {
 
 ### Use common generics
 
-Only use common generic type names in single generic declarations. According to
-the official Java documentation, the most common generic type names are `E`,
-`K`, `N`, `T`, `V`. Note that `S`, `U`, `V` are ignored because they are
-intended for multiple generics declarations.
+Only use popular generic type names in single generic declarations.
 
 **Before**
 
@@ -252,9 +271,9 @@ data class Point<N>(
 )
 ```
 
-| Configuration | Ktlint | Checkstyle, CodeNarc | Default value |
-| --- | --- | --- | --- |
-| Common generics | `ktlint_rulebook_common_generics` | `UseCommonGenerics#generics` | `E, K, N, T, V` |
+| Configuration | Keys | Default value |
+| --- | --- | --- |
+| Common generics | <ul><li>Ktlint: `ktlint_rulebook_common_generics`</li><li>Checkstyle: `UseCommonGenerics#generics`</li><li>CodeNarc: `UseCommonGenericsRule#generics`</li></ul> | `E, K, N, T, V` |
 
 ## Spacing
 

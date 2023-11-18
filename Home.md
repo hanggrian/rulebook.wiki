@@ -9,6 +9,7 @@ Kotlin.
 | Invert if condition | &check; | &cross; | &check; | [![Rationale](https://img.shields.io/badge/JetBrains-Code_Inspection-000)](https://www.jetbrains.com/help/resharper/InvertIf.html) |
 | Remove redundant qualifier | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/JetBrains-Code_Inspection-000)](https://www.jetbrains.com/help/rider/RedundantNameQualifier.html) |
 | Throw narrower exception | &check; | &check; | [&check;](https://codenarc.org/codenarc-rules-exceptions.html) | [![Rationale](https://img.shields.io/badge/Oracle-Exceptions-f80000)](https://docs.oracle.com/javase/tutorial/essential/exceptions/throwing.html) |
+| Use expression function | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Kotlin-Functions-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#functions) |
 | Use Kotlin API | &check; | &cross; | &cross; | ![Rationale](https://img.shields.io/badge/Personal-gray) |
 | Use string templates | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Kotlin-Java_Migration-7f52ff)](https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html#concatenate-strings) |
 | Use structural equality | &check; | &cross; | &cross; | ![Rationale](https://img.shields.io/badge/Personal-gray) |
