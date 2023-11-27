@@ -10,9 +10,8 @@ maintain good grammar.
 /**
  * @param message a simple text
  */
-fun send(message: String) {
-    // This line sends the message
-    Messages.send(message)
+fun log(message: String) {
+    println(message)
 }
 ```
 
@@ -22,15 +21,18 @@ fun send(message: String) {
 /**
  * @param message a simple text.
  */
-fun send(message: String) {
-    // This line sends the message.
-    Messages.send(message)
+fun log(message: String) {
+    println(message)
 }
 ```
 
-| Configuration | Keys | Default value |
-| --- | --- | --- |
-| Block tags | <ul><li>Ktlint: `ktlint_rulebook_block_tags`</li><li>Checkstyle: `EndBlockTagWithPeriod#tags`</li><li>CodeNarc: `EndBlockTagWithPeriodRule#tags`</li></ul> | `@param, @return` |
+> <details>
+>   <summary>Configurations</summary>
+>
+>   | Configuration | Keys | Default value |
+>   | --- | --- | --- |
+>   | Block tags | <ul><li>Ktlint: `ktlint_rulebook_block_tags`</li><li>Checkstyle: `EndBlockTagWithPeriod#tags`</li><li>CodeNarc: `...EndBlockTagWithPeriodRule#tags`</li></ul> | `@param, @return` |
+> </details>
 
 ### Invert if condition
 
@@ -60,6 +62,51 @@ fun buy(item: Item) {
 }
 ```
 
+### Reduce file length
+
+Files should not be longer than 1.000 lines of code. If a file exceeds the
+limit, it should be split into multiple files.
+
+**Before**
+
+```kotlin
+fun Foo.bar() {
+    longImplementation()
+}
+
+fun Foo.baz() {
+    anotherLongImplementation()
+}
+```
+
+**After**
+
+```kotlin
+@file:JvmName("FooExt")
+@file:JvmMultifileClass
+
+fun Foo.bar() {
+    longImplementation()
+}
+```
+
+```kotlin
+@file:JvmName("FooExt")
+@file:JvmMultifileClass
+
+fun Foo.baz() {
+    anotherLongImplementation()
+}
+```
+
+> <details>
+>   <summary>Configurations</summary>
+>
+>   | Configuration | Keys | Default value |
+>   | --- | --- | --- |
+>   | Max file length | <ul><li>Ktlint: `ktlint_rulebook_max_file_length`</li><li>Checkstyle: `FileLength#max`</li><li>CodeNarc: `...ClassSize#maxLines`</li></ul> | `1.000` |
+> </details>
+
 ### Remove redundant qualifier
 
 Prohibits duplicate references to the same class or object if the reference is
@@ -70,9 +117,7 @@ already declared in the import statements.
 ```kotlin
 import java.io.FileInputStream
 
-interface Reader {
-    fun read(stream: java.io.FileInputStream)
-}
+fun read(stream: java.io.FileInputStream)
 ```
 
 **After**
@@ -80,12 +125,10 @@ interface Reader {
 ```kotlin
 import java.io.FileInputStream
 
-interface Reader {
-    fun read(stream: FileInputStream)
-}
+fun read(stream: FileInputStream)
 ```
 
-### Throw narrower exception
+### Throw narrower type
 
 Throwing `Exception`, `Error`, or `Throwable` is not appropriate because it
 could be caught by any catch block. Instead, throw a more specific exception
@@ -222,10 +265,14 @@ interface Rocket
 object Spaceships
 ```
 
-| Configuration | Keys | Default value |
-| --- | --- | --- |
-| Meaningless words | <ul><li>Ktlint: `ktlint_rulebook_meaningless_words`</li><li>Checkstyle: `AvoidMeaninglessWords#words`</li><li>CodeNarc: `AvoidMeaninglessWordsRule#words`</li></ul> | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info` |
-| Exclude words | <ul><li>Ktlint: `ktlint_rulebook_meaningless_words_exclude`</li><li>Checkstyle: `AvoidMeaninglessWords#excludeWords`</li><li>CodeNarc: `AvoidMeaninglessWordsRule#excludeWords`</li></ul> | |
+> <details>
+>   <summary>Configurations</summary>
+>
+>   | Configuration | Keys | Default value |
+>   | --- | --- | --- |
+>   | Meaningless words | <ul><li>Ktlint: `ktlint_rulebook_meaningless_words`</li><li>Checkstyle: `AvoidMeaninglessWords#words`</li><li>CodeNarc: `...AvoidMeaninglessWordsRule#words`</li></ul> | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info` |
+>   | Exclude words | <ul><li>Ktlint: `ktlint_rulebook_meaningless_words_exclude`</li><li>Checkstyle: `AvoidMeaninglessWords#excludeWords`</li><li>CodeNarc: `...AvoidMeaninglessWordsRule#excludeWords`</li></ul> | |
+> </details>
 
 ### Capitalize first acronym letter
 
@@ -249,9 +296,10 @@ class RestApi {
 }
 ```
 
-### Use common generics
+### Rename uncommon generics
 
-Only use popular generic type names in single generic declarations.
+Only use popular generic type names according to Oracle. Multiple generic types
+declaration is ignored.
 
 **Before**
 
@@ -271,9 +319,13 @@ data class Point<N>(
 )
 ```
 
-| Configuration | Keys | Default value |
-| --- | --- | --- |
-| Common generics | <ul><li>Ktlint: `ktlint_rulebook_common_generics`</li><li>Checkstyle: `UseCommonGenerics#generics`</li><li>CodeNarc: `UseCommonGenericsRule#generics`</li></ul> | `E, K, N, T, V` |
+> <details>
+>   <summary>Configurations</summary>
+>
+>   | Configuration | Keys | Default value |
+>   | --- | --- | --- |
+>   | Common generics | <ul><li>Ktlint: `ktlint_rulebook_common_generics`</li><li>Checkstyle: `UseCommonGenerics#generics`</li><li>CodeNarc: `...UseCommonGenericsRule#generics`</li></ul> | `E, K, N, T, V` |
+> </details>
 
 ## Spacing
 
@@ -326,4 +378,21 @@ when (oldPassword) {
     newPassword -> resetPassword()
     else -> close()
 }
+```
+
+### Wrap empty block
+
+Empty blocks should not contain any other characters in between the braces.
+
+**Before**
+
+```kotlin
+fun doNothing() {
+}
+```
+
+**After**
+
+```kotlin
+fun doNothing() {}
 ```

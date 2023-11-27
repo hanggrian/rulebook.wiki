@@ -1,8 +1,6 @@
 Configuration starts with standard preset from [EditorConfig Wiki](https://github.com/editorconfig/editorconfig/wiki/EditorConfig-Properties).
 Then, apply code snippets from sub-section according to which lint tools.
 
-**Default**
-
 ```ini
 root = true
 
@@ -17,17 +15,13 @@ insert_final_newline = true
 
 ## Ktlint
 
-**Default**
-
 ```ini
-[*.{kt,kts}]
+[*.kt]
 indent_size = 4
 max_line_length = 100
 ```
 
 ## Checkstyle
-
-**Default**
 
 ```ini
 [*.java]
@@ -36,8 +30,6 @@ ij_java_continuation_indent_size = 4
 ```
 
 ## CodeNarc
-
-**Default**
 
 ```ini
 [*.groovy]
