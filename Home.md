@@ -14,11 +14,12 @@ Kotlin.
 | Use Kotlin API | &check; | &cross; | &cross; | ![Rationale](https://img.shields.io/badge/Personal-gray) |
 | Use string templates | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Kotlin-Java_Migration-7f52ff)](https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html#concatenate-strings) |
 | Use structural equality | &check; | &cross; | &cross; | ![Rationale](https://img.shields.io/badge/Personal-gray) |
-| <small>**Naming**</small> |
+| <sub>**Naming**</sub> |
 | Avoid meaningless word | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Kotlin-Source_File_Names-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#source-file-names) |
 | Capitalize first acronym letter | &check; | [&check;](https://checkstyle.sourceforge.io/checks/naming/abbreviationaswordinname.html) | &check; | [![Rationale](https://img.shields.io/badge/Kotlin-Choose_Good_Names-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#choose-good-names) |
 | Rename uncommon generics | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Oracle-Generics-f80000)](https://docs.oracle.com/javase/tutorial/java/generics/types.html) |
-| <small>**Spacing**</small> |
+| <sub>**Spacing**</sub> |
 | Add blank line before block tags | &check; | [&check;](https://checkstyle.sourceforge.io/checks/javadoc/requireemptylinebeforeblocktaggroup.html) | &cross; | [![Rationale](https://img.shields.io/badge/Oracle-Javadoc_Tool-f80000)](https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html) |
+| Add space before comment | [&check;](https://pinterest.github.io/ktlint/0.49.1/rules/standard/#comment-spacing) | &check; | &cross; | [![Rationale](https://img.shields.io/badge/Kotlin-Horizontal_Whitespace﻿-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#horizontal-whitespace) |
 | Remove blank line between cases | &check; | &cross; | &cross; | ![Rationale](https://img.shields.io/badge/Personal-gray) |
 | Wrap empty block | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Google-Empty_Blocks-4285f4)](https://google.github.io/styleguide/javaguide.html#s4.1.3-braces-empty-blocks) |

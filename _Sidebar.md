@@ -18,5 +18,6 @@
   - [[Rename uncommon generics|Rules#rename-uncommon-generics]]
 - **Spacing**
   - [[Add blank line before block tags|Rules#add-blank-line-before-block-tags]]
+  - [[Add space before comment|Rules#add-space-before-comment]]
   - [[Remove blank line between cases|Rules#remove-blank-line-between-cases]]
   - [[Wrap empty block|Rules#wrap-empty-block]]

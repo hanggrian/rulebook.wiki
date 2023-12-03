@@ -357,6 +357,23 @@ fun add(element: E): Boolean
 fun add(element: E): Boolean
 ```
 
+### Add space before comment
+
+End-of-file comments should be separated from the code by a space. Block
+comments are ignored.
+
+**Before**
+
+```kotlin
+//This is a comment.
+```
+
+**After**
+
+```kotlin
+// This is a comment.
+```
+
 ### Remove blank line between cases
 
 Prohibits empty line between switch-case entries.

@@ -19,6 +19,7 @@ insert_final_newline = true
 [*.kt]
 indent_size = 4
 max_line_length = 100
+ktlint_function_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = unset
 ```
 
 ## Checkstyle
