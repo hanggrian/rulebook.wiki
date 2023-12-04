@@ -3,21 +3,24 @@
 
 **Rules**
 
-- [[End block tag with period|Rules#end-block-tag-with-period]]
-- [[Invert if condition|Rules#invert-if-condition]]
-- [[Reduce file length|Rules#reduce-file-length]]
-- [[Remove redundant qualifier|Rules#remove-redundant-qualifier]]
-- [[Throw narrower type|Rules#throw-narrower-type]]
-- [[Use expression function|Rules#use-expression-function]]
-- [[Use Kotlin API|Rules#use-kotlin-api]]
-- [[Use string templates|Rules#use-string-templates]]
-- [[Use structural equality|Rules#use-structural-equality]]
-- **Naming**
-  - [[Avoid meaningless word|Rules#avoid-meaningless-word]]
-  - [[Capitalize first acronym letter|Rules#capitalize-first-acronym-letter]]
-  - [[Rename uncommon generics|Rules#rename-uncommon-generics]]
-- **Spacing**
-  - [[Add blank line before block tags|Rules#add-blank-line-before-block-tags]]
-  - [[Add space before comment|Rules#add-space-before-comment]]
-  - [[Remove blank line between cases|Rules#remove-blank-line-between-cases]]
-  - [[Wrap empty block|Rules#wrap-empty-block]]
+- [[Block tag punctuation|Rules#block-tag-punctuation]]
+- [[Exception throwing|Rules#exception-throwing]]
+- [[File sizing|Rules#file-sizing]]
+- [[Function expression|Rules#function-expression]]
+- [[If statement nesting|Rules#if-statement-nesting]]
+- [[Java API usage|Rules#java-api-usage]]
+- [[Objects comparison|Rules#objects-comparison]]
+- [[String interpolation|Rules#string-interpolation]]
+- [[Qualifier redundancy|Rules#qualifier-redundancy]]
+- **Identifier**
+  - [[Acronym capitalization|Rules#acronym-capitalization]]
+  - [[Generics naming|Rules#generics-naming]]
+  - [[Word meaning|Rules#word-meaning]]
+- **Layout**
+  - [[Constructor position|Rules#constructor-position]]
+  - [[Static initializer position|Rules#static-initializer-position]]
+- **Whitespace**
+  - [[Block comment spacing|Rules#block-comment-spacing]]
+  - [[Comment spacing|Rules#comment-spacing]]
+  - [[Empty block wrapping|Rules#empty-block-wrapping]]
+  - [[Switch cases spacing|Rules#switch-cases-spacing]]
