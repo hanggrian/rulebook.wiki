@@ -10,9 +10,7 @@ maintain good grammar.
 /**
  * @param message a simple text
  */
-fun log(message: String) {
-    println(message)
-}
+fun log(message: String)
 ```
 
 **After**
@@ -21,9 +19,7 @@ fun log(message: String) {
 /**
  * @param message a simple text.
  */
-fun log(message: String) {
-    println(message)
-}
+fun log(message: String)
 ```
 
 > <details>
@@ -31,7 +27,7 @@ fun log(message: String) {
 >
 >   | Configuration | Keys | Default value |
 >   | --- | --- | --- |
->   | Punctuated tags | <ul><li>Ktlint: `rulebook_punctuated_tags`</li><li>Checkstyle: `BlockTagsPunctuation#punctuatedTags`</li><li>CodeNarc: `...BlockTagsPunctuation#punctuatedTags`</li></ul> | `@param, @return` |
+>   | Punctuated block tags | <ul><li>Ktlint: `rulebook_punctuated_block_tags`</li><li>Checkstyle: `BlockTagsPunctuation#punctuatedTags`</li><li>CodeNarc: `...BlockTagsPunctuation#punctuatedTags`</li></ul> | `@param, @return` |
 > </details>
 
 ### Exception throwing
@@ -62,7 +58,7 @@ fun register(person: Person) {
 }
 ```
 
-### File sizing
+### File size limitation
 
 Files should not be longer than 1.000 lines of code. If a file exceeds the
 limit, it should be split into multiple files.
@@ -104,7 +100,7 @@ fun Foo.baz() {
 >
 >   | Configuration | Keys | Default value |
 >   | --- | --- | --- |
->   | Max file length | <ul><li>Ktlint: `rulebook_max_file_length`</li><li>Checkstyle: `FileLength#max`</li><li>CodeNarc: `...ClassSize#maxLines`</li></ul> | `1.000` |
+>   | Max file size | <ul><li>Ktlint: `rulebook_max_file_size`</li><li>Checkstyle: `FileLength#max`</li><li>CodeNarc: `...ClassSize#maxLines`</li></ul> | `1.000` |
 > </details>
 
 ### Function expression
@@ -177,17 +173,15 @@ val images = ArrayList<Image>()
 ### Objects comparison
 
 Enforces that structural equality will always be used instead of referential
-equality. Referential equality `===` and `!==` could easily be mistaken as the
-JavaScript strict equality operator.
+equality.
 
 **Before**
 
 ```kotlin
 fun meet(personA: Person, personB: Person) {
-    if (personA === personB) {
-        return
+    if (personA !== personB) {
+        personA.greet(personB)
     }
-    personA.greet(personB)
 }
 ```
 
@@ -195,10 +189,9 @@ fun meet(personA: Person, personB: Person) {
 
 ```kotlin
 fun meet(personA: Person, personB: Person) {
-    if (personA == personB) {
-        return
+    if (personA != personB) {
+        personA.greet(personB)
     }
-    personA.greet(personB)
 }
 ```
 
@@ -211,6 +204,7 @@ append. In Kotlin, the preferred way to combine strings is by using [string temp
 
 ```kotlin
 val name = "John Doe"
+
 println("Hello, " + name + ". How are you today?")
 ```
 
@@ -218,6 +212,7 @@ println("Hello, " + name + ". How are you today?")
 
 ```kotlin
 val name = "John Doe"
+
 println("Hello, $name. How are you today?")
 ```
 
@@ -244,7 +239,57 @@ fun read(stream: FileInputStream)
 
 ## Identifier
 
-### Acronym capitalization
+### Generics naming
+
+Only use popular generic type names according to Oracle. Multiple generic types
+declaration is ignored.
+
+**Before**
+
+```kotlin
+data class Point<G>(var x: G, var y: G)
+
+fun <X> getFirst(list: List<X>): X
+```
+
+**After**
+
+```kotlin
+data class Point<N>(var x: N, var y: N)
+
+fun <E> getFirst(list: List<E>): E
+```
+
+> <details>
+>   <summary>Configurations</summary>
+>
+>   | Configuration | Keys | Default value |
+>   | --- | --- | --- |
+>   | Common generics | <ul><li>Ktlint: `rulebook_common_generics`</li><li>Checkstyle: `GenericsNaming#commonGenerics`</li><li>CodeNarc: `...GenericsNaming#commonGenerics`</li></ul> | `E, K, N, T, V` |
+> </details>
+
+### Property idiomatic naming
+
+When declaring primitive and collection properties, the identifier cannot be
+named after the class they are declared in.
+
+**Before**
+
+```kotlin
+val string: String
+
+val list: List<Person>
+```
+
+**After**
+
+```kotlin
+val name: String
+
+val people: List<Person>
+```
+
+### Source acronym capitalization
 
 Ensures that the first letter of acronyms longer than 3 characters are always
 capitalized. While uppercase acronym (`RestAPI`) does comply with pascal-case
@@ -266,38 +311,7 @@ class RestApi {
 }
 ```
 
-### Generics naming
-
-Only use popular generic type names according to Oracle. Multiple generic types
-declaration is ignored.
-
-**Before**
-
-```kotlin
-data class Point<G>(
-    var x: G,
-    var y: G,
-)
-```
-
-**After**
-
-```kotlin
-data class Point<N>(
-    var x: N,
-    var y: N,
-)
-```
-
-> <details>
->   <summary>Configurations</summary>
->
->   | Configuration | Keys | Default value |
->   | --- | --- | --- |
->   | Common generics | <ul><li>Ktlint: `rulebook_common_generics`</li><li>Checkstyle: `GenericsNaming#commonGenerics`</li><li>CodeNarc: `...GenericsNaming#commonGenerics`</li></ul> | `E, K, N, T, V` |
-> </details>
-
-### Word meaning
+### Source word meaning
 
 Prohibits vague source naming in class, interface, object, and files. The name
 of utility classes (or files) should be the plural form of the extended class.
@@ -323,8 +337,8 @@ object Spaceships
 >
 >   | Configuration | Keys | Default value |
 >   | --- | --- | --- |
->   | Meaningless words | <ul><li>Ktlint: `rulebook_meaningless_words`</li><li>Checkstyle: `WordMeaning#meaninglessWords`</li><li>CodeNarc: `...WordMeaning#meaninglessWords`</li></ul> | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info` |
->   | Ignored words | <ul><li>Ktlint: `rulebook_meaningless_words_ignored`</li><li>Checkstyle: `WordMeaning#ignoredWords`</li><li>CodeNarc: `...WordMeaning#ignoredWords`</li></ul> | |
+>   | Meaningless words | <ul><li>Ktlint: `rulebook_meaningless_words`</li><li>Checkstyle: `SourceWordMeaning#meaninglessWords`</li><li>CodeNarc: `...SourceWordMeaning#meaninglessWords`</li></ul> | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info` |
+>   | Ignored words | <ul><li>Ktlint: `rulebook_meaningless_words_ignored`</li><li>Checkstyle: `SourceWordMeaning#ignoredWords`</li><li>CodeNarc: `...SourceWordMeaning#ignoredWords`</li></ul> | |
 > </details>
 
 ## Layout
@@ -343,7 +357,7 @@ class Person(val name: String) {
     val nickname: String
 
     init {
-        nickname = name.substring(0, 3)
+        nickname = name.substringAfter(' ')
     }
 
     fun greet() = println("Hi $nickname!")
@@ -357,7 +371,7 @@ class Person(val name: String) {
     val nickname: String
 
     init {
-        nickname = name.substring(0, 3)
+        nickname = name.substringAfter(' ')
     }
 
     constructor() : this("John Doe")
@@ -366,9 +380,9 @@ class Person(val name: String) {
 }
 ```
 
-### Static initializer position
+### Static class position
 
-Companion object should be placed at the bottom of the class.
+Static classes and objects should be placed at the bottom of the class.
 
 **Before**
 
@@ -397,6 +411,35 @@ class Person(val name: String) {
 ## Whitespace
 
 ### Block comment spacing
+
+Ensures that block comments starts and ends with a whitespace. In multi-line
+comments, each line after the asterisk should be indented by a whitespace.
+
+**Before**
+
+```kotlin
+/*Person name.*/
+val name
+
+/**
+ *@returns nickname call name.
+ */
+fun getNickname()
+```
+
+**After**
+
+```kotlin
+/* Person name. */
+val name
+
+/**
+ * @returns nickname call name.
+ */
+fun getNickname()
+```
+
+### Block tags initial spacing
 
 Both Javadoc and Kdoc recommend putting an empty space separating summary and
 block tag group.
@@ -458,7 +501,28 @@ fun doNothing() {
 fun doNothing() {}
 ```
 
-### Switch cases spacing
+### File initial wrapping
+
+The first line of a file cannot be a blank line.
+
+**Before**
+
+```kotlin
+
+package com.example
+
+// ...
+```
+
+**After**
+
+```kotlin
+package com.example
+
+// ...
+```
+
+### Switch cases wrapping
 
 Prohibits empty line between switch-case entries.
 

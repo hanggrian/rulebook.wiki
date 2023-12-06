@@ -1,1 +1,1 @@
-[[Compatibility Table|Home]] &bull; [[EditorConfig Configuration|EditorConfig-Configuration]] &bull; [[Rules|Rules]]
+[[Compatibility|Home]] &bull; [[EditorConfig|EditorConfig-Settings]] &bull; [[Rules|Rules]] &bull; [[Rationales|Rationales]]
