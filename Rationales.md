@@ -1,6 +1,6 @@
 ## Unnecessary blank lines
 
-### Source file boundaries
+### Trim source file
 
 A source file should start with a package declaration or file headers (license,
 company watermark, Kotlin annotations, etc). The final line, however, should be
@@ -19,40 +19,21 @@ package com.example
 
 ```
 
-### Between control flows
+### Wrap control flow branches
 
-This preference goes against the general recommendation of [control flow statements](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements)
-which encourages separating adjacent case blocks.
-
-```kotlin
-when (token) {
-    is Token.ValueToken ->
-        callback.visitValue(propName, token.value)
-    Token.LBRACE -> { // ...
-    }
-}
-```
-
-When a condition have too many block cases with only a few lines, the blank
-lines become a nuisance.
+Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements) when a branch is multiline. However, vertical
+spacing is not necessary because the branches are already horizontally indented.
 
 ```kotlin
 when (token) {
+    is Token.ValueToken -> callback(token)
+
     Token.LBRACE -> {
         // ...
     }
 
-    Token.RBRACE -> {
-        // ...
-    }
-
-    Token.COMMA -> {
-        // ...
-    }
-
-    Token.COLON -> {
-        // ...
-    }
+    else ->
+        throw IllegalStateException("Unexpected token: $token")
 }
 ```
 
@@ -124,8 +105,9 @@ Referential equality is checked with the `===` operator (and its negated form
 when comparing to a null value. Moreover, it could be easily mistaken for the
 strict equality operator of JavaScript, which has a different purpose.
 
-```kotlin
+```js
 if (foo === bar) {
-    // ...
+    // In JavaScript, this checks
+    // if foo and bar have the same value and type.
 }
 ```

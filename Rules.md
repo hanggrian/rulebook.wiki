@@ -1,25 +1,23 @@
 ### Block tag punctuation
 
-Description of certain block tags, if present, should end with a period. Block
-tags often generate Javadoc and HTML documentation, so it is important to
-maintain good grammar.
+Description of certain block tags, if present, should end with a period.
 
 **Before**
 
 ```kotlin
 /**
- * @param message a simple text
+ * @return the new size of the group
  */
-fun log(message: String)
+fun add(num: Int): Int
 ```
 
 **After**
 
 ```kotlin
 /**
- * @param message a simple text.
+ * @return the new size of the group.
  */
-fun log(message: String)
+fun add(num: Int): Int
 ```
 
 > <details>
@@ -32,30 +30,19 @@ fun log(message: String)
 
 ### Exception throwing
 
-Throwing `Exception`, `Error`, or `Throwable` is not appropriate because it
-could be caught by any catch block. Instead, throw a more specific exception
-like `IllegalStateException`, `StackOverflowError`, etc.
+Do not throw `Exception`, `Error`, or `Throwable` because it is ambiguous and
+could be caught by any catch block.
 
 **Before**
 
 ```kotlin
-fun register(person: Person) {
-    if (person in personDb) {
-        throw Exception()
-    }
-    personDb += person
-}
+throw Exception()
 ```
 
 **After**
 
 ```kotlin
-fun register(person: Person) {
-    if (person in personDb) {
-        throw IllegalStateException()
-    }
-    personDb += person
-}
+throw IllegalStateException()
 ```
 
 ### File size limitation
@@ -66,33 +53,23 @@ limit, it should be split into multiple files.
 **Before**
 
 ```kotlin
-fun Foo.bar() {
-    longImplementation()
-}
+fun foo() { /*...*/ }
 
-fun Foo.baz() {
-    anotherLongImplementation()
-}
+fun bar() { /*...*/ }
 ```
 
 **After**
 
 ```kotlin
-@file:JvmName("FooExt")
-@file:JvmMultifileClass
+@file:JvmName("FooBar1")
 
-fun Foo.bar() {
-    longImplementation()
-}
+fun foo() { /*...*/ }
 ```
 
 ```kotlin
-@file:JvmName("FooExt")
-@file:JvmMultifileClass
+@file:JvmName("FooBar2")
 
-fun Foo.baz() {
-    anotherLongImplementation()
-}
+fun bar() { /*...*/ }
 ```
 
 > <details>
@@ -105,21 +82,20 @@ fun Foo.baz() {
 
 ### Function expression
 
-If a function only has single return statement, it should be converted to
-an expression function.
+Convert function with single return statement to expression function.
 
 **Before**
 
 ```kotlin
-fun sum(a: Int, b: Int): Int {
-    return a + b
+fun foo(): Int {
+    return 1
 }
 ```
 
 **After**
 
 ```kotlin
-fun sum(a: Int, b: Int): Int = a + b
+fun foo(): Int = 1
 ```
 
 ### If statement nesting
@@ -130,10 +106,11 @@ should be inverted to avoid nesting and unnecessary indentation.
 **Before**
 
 ```kotlin
-fun buy(item: Item) {
-    if (balance >= item.price) {
-        balance -= item.price
-        inventory += item
+fun iterate() {
+    if (elements != null) {
+        for (element in elements) {
+            // ...
+        }
     }
 }
 ```
@@ -141,16 +118,17 @@ fun buy(item: Item) {
 **After**
 
 ```kotlin
-fun buy(item: Item) {
-    if (balance < item.price) {
+fun iterate() {
+    if (elements == null) {
         return
     }
-    balance -= item.price
-    inventory += item
+    for (element in elements) {
+        // ...
+    }
 }
 ```
 
-### Java API usage
+### Kotlin API consistency
 
 Do not call API from `java.*` when there are Kotlin equivalents.
 
@@ -159,15 +137,13 @@ Do not call API from `java.*` when there are Kotlin equivalents.
 ```kotlin
 import java.lang.String
 
-val images = java.util.ArrayList<Image>()
+val strings = java.util.ArrayList<String>()
 ```
 
 **After**
 
 ```kotlin
-import kotlin.String
-
-val images = ArrayList<Image>()
+val strings = ArrayList<String>()
 ```
 
 ### Objects comparison
@@ -178,42 +154,34 @@ equality.
 **Before**
 
 ```kotlin
-fun meet(personA: Person, personB: Person) {
-    if (personA !== personB) {
-        personA.greet(personB)
-    }
+if (foo === bar) {
+    // ...
 }
 ```
 
 **After**
 
 ```kotlin
-fun meet(personA: Person, personB: Person) {
-    if (personA != personB) {
-        personA.greet(personB)
-    }
+if (foo == bar) {
+    // ...
 }
 ```
 
 ### String interpolation
 
-String concatenation is expensive because it creates a new string object every
-append. In Kotlin, the preferred way to combine strings is by using [string templates](https://kotlinlang.org/docs/strings.html#string-templates).
+Do not concatenate strings because it creates a new string object every append,
+use string interpolation instead.
 
 **Before**
 
 ```kotlin
-val name = "John Doe"
-
-println("Hello, " + name + ". How are you today?")
+println(name + " has " + children.size + " children")
 ```
 
 **After**
 
 ```kotlin
-val name = "John Doe"
-
-println("Hello, $name. How are you today?")
+println("$name has ${children.size} children")
 ```
 
 ### Qualifier redundancy
@@ -247,17 +215,17 @@ declaration is ignored.
 **Before**
 
 ```kotlin
-data class Point<G>(var x: G, var y: G)
+class Foo<A>(a: A)
 
-fun <X> getFirst(list: List<X>): X
+fun <X> bar(): X
 ```
 
 **After**
 
 ```kotlin
-data class Point<N>(var x: N, var y: N)
+class Foo<E>(a: E)
 
-fun <E> getFirst(list: List<E>): E
+fun <N> bar(): N
 ```
 
 > <details>
@@ -292,8 +260,7 @@ val people: List<Person>
 ### Source acronym capitalization
 
 Ensures that the first letter of acronyms longer than 3 characters are always
-capitalized. While uppercase acronym (`RestAPI`) does comply with pascal-case
-naming standards, lowercase acronym (`RestApi`) is easier to read.
+capitalized.
 
 **Before**
 
@@ -351,32 +318,28 @@ methods.
 **Before**
 
 ```kotlin
-class Person(val name: String) {
-    constructor() : this("John Doe")
+class Foo(a: Int) {
+    constructor(x: String) : this(x) { /*...*/ }
 
-    val nickname: String
+    val y = /*...*/
 
-    init {
-        nickname = name.substringAfter(' ')
-    }
+    init { /*...*/ }
 
-    fun greet() = println("Hi $nickname!")
+    fun z() { /*...*/ }
 }
 ```
 
 **After**
 
 ```kotlin
-class Person(val name: String) {
-    val nickname: String
+class Foo(a: Int) {
+    val y = /*...*/
 
-    init {
-        nickname = name.substringAfter(' ')
-    }
+    init { /*...*/ }
 
-    constructor() : this("John Doe")
+    constructor(x: String) : this(x) { /*...*/ }
 
-    fun greet() = println("Hi $nickname!")
+    fun z() { /*...*/ }
 }
 ```
 
@@ -387,23 +350,23 @@ Static classes and objects should be placed at the bottom of the class.
 **Before**
 
 ```kotlin
-class Person(val name: String) {
+class Foo(a: Int) {
     companion object {
-        val DEFAULT_NAME = "John Doe"
+        const val VALUE = /*...*/
     }
 
-    constructor() : this(DEFAULT_NAME)
+    constructor() : this(VALUE) { /*...*/ }
 }
 ```
 
 **After**
 
 ```kotlin
-class Person(val name: String) {
-    constructor() : this(DEFAULT_NAME)
+class Foo(a: Int) {
+    constructor() : this(VALUE) { /*...*/ }
 
     companion object {
-        val DEFAULT_NAME = "John Doe"
+        const val VALUE = /*...*/
     }
 }
 ```
@@ -412,76 +375,72 @@ class Person(val name: String) {
 
 ### Block comment spacing
 
-Ensures that block comments starts and ends with a whitespace. In multi-line
+Ensures that block comments starts and ends with a whitespace. In multiline
 comments, each line after the asterisk should be indented by a whitespace.
 
 **Before**
 
 ```kotlin
-/*Person name.*/
-val name
+/**This is a short documentation comment.*/
 
 /**
- *@returns nickname call name.
+ *This is a documentation comment
+ *on multiple lines.
  */
-fun getNickname()
 ```
 
 **After**
 
 ```kotlin
-/* Person name. */
-val name
+/** This is a short documentation comment. */
 
 /**
- * @returns nickname call name.
+ * This is a documentation comment
+ * on multiple lines.
  */
-fun getNickname()
 ```
 
 ### Block tags initial spacing
 
-Both Javadoc and Kdoc recommend putting an empty space separating summary and
-block tag group.
+Separate block tag group from the summary with a blank line.
 
 **Before**
 
 ```kotlin
 /**
- * Insert an item to this collection.
- * @param element item to add.
- * @return true if element is successfully added.
+ * Returns the absolute value of the given number.
+ * @param number The number to return the absolute value for.
+ * @return The absolute value.
  */
-fun add(element: E): Boolean
+fun abs(number: Int): Int
 ```
 
 **After**
 
 ```kotlin
 /**
- * Insert an item to this collection.
+ * Returns the absolute value of the given number.
  *
- * @param element item to add.
- * @return true if element is successfully added.
+ * @param number The number to return the absolute value for.
+ * @return The absolute value.
  */
-fun add(element: E): Boolean
+fun abs(number: Int): Int
 ```
 
 ### Comment spacing
 
-End-of-file comments should be separated from the code by a space. Block
-comments are ignored.
+End-of-file comments should be begin with a whitespace.
 
 **Before**
 
 ```kotlin
-//This is a comment.
+//This is a comment
 ```
 
 **After**
 
 ```kotlin
-// This is a comment.
+// This is a comment
 ```
 
 ### Empty block wrapping
@@ -491,14 +450,14 @@ Empty blocks should not contain any other characters in between the braces.
 **Before**
 
 ```kotlin
-fun doNothing() {
+fun foo() {
 }
 ```
 
 **After**
 
 ```kotlin
-fun doNothing() {}
+fun foo() {}
 ```
 
 ### File initial wrapping
@@ -509,7 +468,7 @@ The first line of a file cannot be a blank line.
 
 ```kotlin
 
-package com.example
+package foo.bar
 
 // ...
 ```
@@ -517,7 +476,7 @@ package com.example
 **After**
 
 ```kotlin
-package com.example
+package foo.bar
 
 // ...
 ```
@@ -529,18 +488,18 @@ Prohibits empty line between switch-case entries.
 **Before**
 
 ```kotlin
-when (oldPassword) {
-    newPassword -> resetPassword()
+when (foo) {
+    true -> bar()
 
-    else -> close()
+    false -> { baz() }
 }
 ```
 
 **After**
 
 ```kotlin
-when (oldPassword) {
-    newPassword -> resetPassword()
-    else -> close()
+when (foo) {
+    true -> bar()
+    false -> { baz() }
 }
 ```

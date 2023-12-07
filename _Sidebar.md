@@ -8,7 +8,7 @@
 - [[File size limitation|Rules#file-size-limitation]]
 - [[Function expression|Rules#function-expression]]
 - [[If statement nesting|Rules#if-statement-nesting]]
-- [[Java API usage|Rules#java-api-usage]]
+- [[Kotlin API consistency|Rules#kotlin-api-consistency]]
 - [[Objects comparison|Rules#objects-comparison]]
 - [[String interpolation|Rules#string-interpolation]]
 - [[Qualifier redundancy|Rules#qualifier-redundancy]]

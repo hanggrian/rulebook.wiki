@@ -13,7 +13,7 @@ trim_trailing_whitespace = true
 insert_final_newline = true
 ```
 
-## Ktlint
+## Ktlint Official Style
 
 ```ini
 [*.kt]
@@ -22,7 +22,7 @@ max_line_length = 100
 ktlint_function_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = unset
 ```
 
-## Checkstyle
+## Google Java Style
 
 ```ini
 [*.java]
@@ -30,7 +30,7 @@ max_line_length = 100
 ij_java_continuation_indent_size = 4
 ```
 
-## CodeNarc
+## Groovy Style
 
 ```ini
 [*.groovy]
