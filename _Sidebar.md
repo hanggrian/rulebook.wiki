@@ -14,20 +14,20 @@
 - [[String interpolation|Rules#string-interpolation]]
 - [[TODO comment listing|Rules#todo-comment-listing]]
   - **Identifier**
-- [[Generics naming|Rules#generics-naming]]
-- [[Property idiomatic naming|Rules#property-idiomatic-naming]]
-- [[Source acronym capitalization|Rules#source-acronym-capitalization]]
-- [[Source word meaning|Rules#source-word-meaning]]
+    - [[Generics naming|Rules#generics-naming]]
+    - [[Property idiomatic naming|Rules#property-idiomatic-naming]]
+    - [[Source acronym capitalization|Rules#source-acronym-capitalization]]
+    - [[Source word meaning|Rules#source-word-meaning]]
   - **Position**
-- [[Constructor position|Rules#constructor-position]]
-- [[Static class position|Rules#static-class-position]]
+    - [[Constructor position|Rules#constructor-position]]
+    - [[Static class position|Rules#static-class-position]]
   - **Whitespace**
-- [[Block comment spacing|Rules#block-comment-spacing]]
-- [[Block tags initial spacing|Rules#block-tags-initial-spacing]]
-- [[Comment spacing|Rules#comment-spacing]]
-- [[Empty block wrapping|Rules#empty-block-wrapping]]
-- [[File initial wrapping|Rules#file-initial-wrapping]]
-- [[Switch cases wrapping|Rules#switch-cases-wrapping]]
+    - [[Block comment spacing|Rules#block-comment-spacing]]
+    - [[Block tags initial spacing|Rules#block-tags-initial-spacing]]
+    - [[Comment spacing|Rules#comment-spacing]]
+    - [[Empty block wrapping|Rules#empty-block-wrapping]]
+    - [[File initial wrapping|Rules#file-initial-wrapping]]
+    - [[Switch cases wrapping|Rules#switch-cases-wrapping]]
 
 **Rationales**
 
