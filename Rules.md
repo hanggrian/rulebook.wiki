@@ -167,23 +167,6 @@ if (foo == bar) {
 }
 ```
 
-### String interpolation
-
-Do not concatenate strings because it creates a new string object every append,
-use string interpolation instead.
-
-**Before**
-
-```kotlin
-println(name + " has " + children.size + " children")
-```
-
-**After**
-
-```kotlin
-println("$name has ${children.size} children")
-```
-
 ### Qualifier redundancy
 
 Prohibits duplicate references to the same class or object if the reference is
@@ -203,6 +186,43 @@ fun read(stream: java.io.FileInputStream)
 import java.io.FileInputStream
 
 fun read(stream: FileInputStream)
+```
+
+### String interpolation
+
+Do not concatenate strings because it creates a new string object every append,
+use string interpolation instead.
+
+**Before**
+
+```kotlin
+println(name + " has " + children.size + " children")
+```
+
+**After**
+
+```kotlin
+println("$name has ${children.size} children")
+```
+
+### TODO comment listing
+
+Check for incomplete and incorrect-casing TODO comments.
+
+**Before**
+
+```kotlin
+// todo: add tests
+
+// fix bug
+```
+
+**After**
+
+```kotlin
+// TODO: add tests
+
+// FIXME: fix bug
 ```
 
 ## Identifier
