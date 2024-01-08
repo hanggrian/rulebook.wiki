@@ -12,7 +12,7 @@
 - [[Objects comparison|Rules#objects-comparison]]
 - [[Qualifier redundancy|Rules#qualifier-redundancy]]
 - [[String interpolation|Rules#string-interpolation]]
-- [[TODO comment listing|Rules#todo-comment-listing]]
+- [[TODO comment formatting|Rules#todo-comment-formatting]]
   - **Identifier**
     - [[Generics naming|Rules#generics-naming]]
     - [[Property idiomatic naming|Rules#property-idiomatic-naming]]
@@ -27,7 +27,7 @@
     - [[Comment spacing|Rules#comment-spacing]]
     - [[Empty block wrapping|Rules#empty-block-wrapping]]
     - [[File initial wrapping|Rules#file-initial-wrapping]]
-    - [[Switch cases wrapping|Rules#switch-cases-wrapping]]
+    - [[Switch statement wrapping|Rules#switch-statement-wrapping]]
 
 **Rationales**
 

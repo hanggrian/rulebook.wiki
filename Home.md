@@ -14,7 +14,7 @@ Kotlin.
 | Objects comparison | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Personal-gray)](Rationales#confusing-equality) |
 | Qualifier redundancy | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/JetBrains-Redundant_name_qualifier-000)](https://www.jetbrains.com/help/rider/RedundantNameQualifier.html) |
 | String interpolation | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Kotlin-Strings-7f52ff)](https://kotlinlang.org/docs/strings.html) |
-| TODO comment listing | &check; | [&check;](https://checkstyle.sourceforge.io/checks/misc/todocomment.html) | &cross; | [![Rationale](https://img.shields.io/badge/JetBrains-TODO_comments-000)](https://www.jetbrains.com/help/webstorm/using-todo.html) |
+| TODO comment formatting | &check; | [&check;](https://checkstyle.sourceforge.io/checks/misc/todocomment.html) | &cross; | [![Rationale](https://img.shields.io/badge/JetBrains-TODO_comments-000)](https://www.jetbrains.com/help/idea/using-todo.html) |
 | <sub>**Identifier**</sub> |
 | Generics naming | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Oracle-Generics-f80000)](https://docs.oracle.com/javase/tutorial/java/generics/types.html) |
 | Property idiomatic naming | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Personal-gray)](Rationales#descriptive-identifier) |
@@ -29,4 +29,4 @@ Kotlin.
 | Comment spacing | [&check;](https://pinterest.github.io/ktlint/0.49.1/rules/standard/#comment-spacing) | &check; | &cross; | [![Rationale](https://img.shields.io/badge/Kotlin-Horizontal_whitespace-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#horizontal-whitespace) |
 | Empty block wrapping | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Google-Empty_blocks-4285f4)](https://google.github.io/styleguide/javaguide.html#s4.1.3-braces-empty-blocks) |
 | File initial wrapping | &check; | &cross; | [&check;](https://codenarc.org/codenarc-rules-formatting.html#blanklinebeforepackage-rule) | [![Rationale](https://img.shields.io/badge/Personal-gray)](Rationales#trim-source-file) |
-| Switch cases wrapping | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Personal-gray)](Rationales#wrap-control-flow-branches) |
+| Switch statement wrapping | &check; | &cross; | &cross; | [![Rationale](https://img.shields.io/badge/Personal-gray)](Rationales#wrap-control-flow-branches) |

@@ -205,24 +205,24 @@ println(name + " has " + children.size + " children")
 println("$name has ${children.size} children")
 ```
 
-### TODO comment listing
+### TODO comment formatting
 
-Check for incomplete and incorrect-casing TODO comments.
+TODO comment keywords should be uppercase and followed by exactly one space.
 
 **Before**
 
 ```kotlin
-// todo: add tests
+// todo add tests
 
-// fix bug
+// FIXME: memory leak
 ```
 
 **After**
 
 ```kotlin
-// TODO: add tests
+// TODO add tests
 
-// FIXME: fix bug
+// FIXME memory leak
 ```
 
 ## Identifier
@@ -338,8 +338,8 @@ methods.
 **Before**
 
 ```kotlin
-class Foo(a: Int) {
-    constructor(x: String) : this(x) { /*...*/ }
+class Foo() {
+    constructor(x: Int) : this() { /*...*/ }
 
     val y = /*...*/
 
@@ -352,12 +352,12 @@ class Foo(a: Int) {
 **After**
 
 ```kotlin
-class Foo(a: Int) {
+class Foo() {
     val y = /*...*/
 
     init { /*...*/ }
 
-    constructor(x: String) : this(x) { /*...*/ }
+    constructor(x: Int) : this() { /*...*/ }
 
     fun z() { /*...*/ }
 }
@@ -370,24 +370,20 @@ Static classes and objects should be placed at the bottom of the class.
 **Before**
 
 ```kotlin
-class Foo(a: Int) {
-    companion object {
-        const val VALUE = /*...*/
-    }
+class Foo() {
+    companion object { /*...*/ }
 
-    constructor() : this(VALUE) { /*...*/ }
+    constructor(x: Int) : this() { /*...*/ }
 }
 ```
 
 **After**
 
 ```kotlin
-class Foo(a: Int) {
-    constructor() : this(VALUE) { /*...*/ }
+class Foo() {
+    constructor(x: Int) : this() { /*...*/ }
 
-    companion object {
-        const val VALUE = /*...*/
-    }
+    companion object { /*...*/ }
 }
 ```
 
@@ -501,7 +497,7 @@ package foo.bar
 // ...
 ```
 
-### Switch cases wrapping
+### Switch statement wrapping
 
 Prohibits empty line between switch-case entries.
 
