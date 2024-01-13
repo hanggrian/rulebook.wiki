@@ -1,5 +1,5 @@
-- [[Compatibility|Home]]
-- [[EditorConfig|EditorConfig-Settings]]
+- [[Compatibility Table|Home]]
+- [[EditorConfig Settings|EditorConfig-Settings]]
 
 **Rules**
 

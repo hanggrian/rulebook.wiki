@@ -3,10 +3,12 @@
 ### Trim source file
 
 A source file should start with a package declaration or file headers (license,
-company watermark, Kotlin annotations, etc). The final line, however, should be
-exactly one blank line to comply with Linux's [K&R style](https://en.wikipedia.org/wiki/Indentation_style#K&R_style).
+company watermark, Kotlin annotations, etc) with no preceding blank lines. The
+final line, however, should be exactly one blank line to comply with Linux's
+[K&R style](https://en.wikipedia.org/wiki/Indentation_style#K&R_style).
 
 ```kotlin
+
 /**
  * @ 2023, Awesome Company, Inc. All rights reserved.
  */
@@ -15,14 +17,15 @@ exactly one blank line to comply with Linux's [K&R style](https://en.wikipedia.o
 
 package com.example
 
-// ...
+class MyClass
 
 ```
 
 ### Wrap control flow branches
 
-Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements) when a branch is multiline. However, vertical
-spacing is not necessary because the branches are already horizontally indented.
+Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements)
+when a branch is multiline. However, vertical spacing is not necessary because
+the branches are already horizontally indented.
 
 ```kotlin
 when (token) {
@@ -59,7 +62,7 @@ But these names are not descriptive and hard to understand what their purpose
 is.
 
 ```java
-String string = "Hello, World!";
+String string = "Hello World!";
 
 List<String> list = new ArrayList<>();
 ```
@@ -106,8 +109,8 @@ when comparing to a null value. Moreover, it could be easily mistaken for the
 strict equality operator of JavaScript, which has a different purpose.
 
 ```js
-if (foo === bar) {
+if (this === other) {
     // In JavaScript, this checks
-    // if foo and bar have the same value and type.
+    // if both objects have the same value and type.
 }
 ```

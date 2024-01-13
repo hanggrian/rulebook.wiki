@@ -100,17 +100,16 @@ fun foo(): Int = 1
 
 ### If statement nesting
 
-If a block has only single if statement and the content is at least 2 lines, it
-should be inverted to avoid nesting and unnecessary indentation.
+If a block has only single if statement and the content is at least 2
+statements, it should be inverted to avoid nesting and unnecessary indentation.
 
 **Before**
 
 ```kotlin
-fun iterate() {
-    if (elements != null) {
-        for (element in elements) {
-            // ...
-        }
+fun foo() {
+    if (true) {
+        bar()
+        baz()
     }
 }
 ```
@@ -118,13 +117,12 @@ fun iterate() {
 **After**
 
 ```kotlin
-fun iterate() {
-    if (elements == null) {
+fun foo() {
+    if (false) {
         return
     }
-    for (element in elements) {
-        // ...
-    }
+    bar()
+    baz()
 }
 ```
 
@@ -137,13 +135,13 @@ Do not call API from `java.*` when there are Kotlin equivalents.
 ```kotlin
 import java.lang.String
 
-val strings = java.util.ArrayList<String>()
+val foo = java.util.ArrayList<String>()
 ```
 
 **After**
 
 ```kotlin
-val strings = ArrayList<String>()
+val foo = ArrayList<String>()
 ```
 
 ### Objects comparison
@@ -155,7 +153,7 @@ equality.
 
 ```kotlin
 if (foo === bar) {
-    // ...
+    baz()
 }
 ```
 
@@ -163,7 +161,7 @@ if (foo === bar) {
 
 ```kotlin
 if (foo == bar) {
-    // ...
+    baz()
 }
 ```
 
@@ -486,7 +484,7 @@ The first line of a file cannot be a blank line.
 
 package foo.bar
 
-// ...
+baz()
 ```
 
 **After**
@@ -494,7 +492,7 @@ package foo.bar
 ```kotlin
 package foo.bar
 
-// ...
+baz()
 ```
 
 ### Switch statement wrapping
