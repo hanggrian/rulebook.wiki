@@ -23,9 +23,9 @@ fun add(num: Int): Int
 > <details>
 >   <summary>Configurations</summary>
 >
->   | Configuration | Keys | Default value |
->   | --- | --- | --- |
->   | Punctuated block tags | <ul><li>Ktlint: `rulebook_punctuated_block_tags`</li><li>Checkstyle: `BlockTagsPunctuation#punctuatedTags`</li><li>CodeNarc: `...BlockTagsPunctuation#punctuatedTags`</li></ul> | `@param, @return` |
+>   Configuration | Keys | Default value
+>   --- | --- | ---
+>   Punctuated block tags | <ul><li>Ktlint: `rulebook_punctuated_block_tags`</li><li>Checkstyle: `BlockTagsPunctuation#punctuatedTags`</li><li>CodeNarc: `...BlockTagsPunctuation#punctuatedTags`</li></ul> | `@param, @return`
 > </details>
 
 ### Exception throwing
@@ -75,9 +75,9 @@ fun bar() { /*...*/ }
 > <details>
 >   <summary>Configurations</summary>
 >
->   | Configuration | Keys | Default value |
->   | --- | --- | --- |
->   | Max file size | <ul><li>Ktlint: `rulebook_max_file_size`</li><li>Checkstyle: `FileLength#max`</li><li>CodeNarc: `...ClassSize#maxLines`</li></ul> | `1.000` |
+>   Configuration | Keys | Default value
+>   --- | --- | ---
+>   Max file size | <ul><li>Ktlint: `rulebook_max_file_size`</li><li>Checkstyle: `FileLength#max`</li><li>CodeNarc: `...ClassSize#maxLines`</li></ul> | `1.000`
 > </details>
 
 ### Function expression
@@ -249,9 +249,9 @@ fun <N> bar(): N
 > <details>
 >   <summary>Configurations</summary>
 >
->   | Configuration | Keys | Default value |
->   | --- | --- | --- |
->   | Common generics | <ul><li>Ktlint: `rulebook_common_generics`</li><li>Checkstyle: `GenericsNaming#commonGenerics`</li><li>CodeNarc: `...GenericsNaming#commonGenerics`</li></ul> | `E, K, N, T, V` |
+>   Configuration | Keys | Default value
+>   --- | --- | ---
+>   Common generics | <ul><li>Ktlint: `rulebook_common_generics`</li><li>Checkstyle: `GenericsNaming#commonGenerics`</li><li>CodeNarc: `...GenericsNaming#commonGenerics`</li></ul> | `E, K, N, T, V`
 > </details>
 
 ### Property idiomatic naming
@@ -320,10 +320,10 @@ object Spaceships
 > <details>
 >   <summary>Configurations</summary>
 >
->   | Configuration | Keys | Default value |
->   | --- | --- | --- |
->   | Meaningless words | <ul><li>Ktlint: `rulebook_meaningless_words`</li><li>Checkstyle: `SourceWordMeaning#meaninglessWords`</li><li>CodeNarc: `...SourceWordMeaning#meaninglessWords`</li></ul> | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info` |
->   | Ignored words | <ul><li>Ktlint: `rulebook_meaningless_words_ignored`</li><li>Checkstyle: `SourceWordMeaning#ignoredWords`</li><li>CodeNarc: `...SourceWordMeaning#ignoredWords`</li></ul> | |
+>   Configuration | Keys | Default value
+>   --- | --- | ---
+>   Meaningless words | <ul><li>Ktlint: `rulebook_meaningless_words`</li><li>Checkstyle: `SourceWordMeaning#meaninglessWords`</li><li>CodeNarc: `...SourceWordMeaning#meaninglessWords`</li></ul> | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info`
+>   Ignored words | <ul><li>Ktlint: `rulebook_meaningless_words_ignored`</li><li>Checkstyle: `SourceWordMeaning#ignoredWords`</li><li>CodeNarc: `...SourceWordMeaning#ignoredWords`</li></ul>
 > </details>
 
 ## Layout
