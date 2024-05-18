@@ -23,12 +23,26 @@ fun add(num: Int): Int
 > <details>
 >   <summary>Configurations</summary>
 >
->   Configuration | Keys | Default value
->   --- | --- | ---
->   Punctuated block tags | <ul><li>Ktlint: `rulebook_punctuated_block_tags`</li><li>Checkstyle: `BlockTagsPunctuation#punctuatedTags`</li><li>CodeNarc: `...BlockTagsPunctuation#punctuatedTags`</li></ul> | `@param, @return`
+>   - Ktlint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_punctuated_block_tags` | @param, @return
+>
+>   - Checkstyle
+>
+>     Key | Default value
+>     --- | ---
+>     `BlockTagsPunctuation#punctuatedTags` | @param, @return
+>
+>   - CodeNarc
+>
+>     Key | Default value
+>     --- | ---
+>     `BlockTagsPunctuation#punctuatedTags` | @param, @return
 > </details>
 
-### Exception throwing
+### Exception subclass throwing
 
 Do not throw `Exception`, `Error`, or `Throwable` because it is ambiguous and
 could be caught by any catch block.
@@ -75,12 +89,32 @@ fun bar() { /*...*/ }
 > <details>
 >   <summary>Configurations</summary>
 >
->   Configuration | Keys | Default value
->   --- | --- | ---
->   Max file size | <ul><li>Ktlint: `rulebook_max_file_size`</li><li>Checkstyle: `FileLength#max`</li><li>CodeNarc: `...ClassSize#maxLines`</li></ul> | `1.000`
+>   - Ktlint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_max_file_size` | 1.000
+>
+>   - Checkstyle
+>
+>     Key | Default value
+>     --- | ---
+>     `FileLength#max` | 1.000
+>
+>   - CodeNarc
+>
+>     Key | Default value
+>     --- | ---
+>     `ClassSize#maxLines` | 1.000
+>
+>   - Pylint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_max_file_size` | 1.000
 > </details>
 
-### Function expression
+### Function single expression
 
 Convert function with single return statement to expression function.
 
@@ -144,7 +178,7 @@ val foo = java.util.ArrayList<String>()
 val foo = ArrayList<String>()
 ```
 
-### Objects comparison
+### Object structural comparison
 
 Enforces that structural equality will always be used instead of referential
 equality.
@@ -186,23 +220,6 @@ import java.io.FileInputStream
 fun read(stream: FileInputStream)
 ```
 
-### String interpolation
-
-Do not concatenate strings because it creates a new string object every append,
-use string interpolation instead.
-
-**Before**
-
-```kotlin
-println(name + " has " + children.size + " children")
-```
-
-**After**
-
-```kotlin
-println("$name has ${children.size} children")
-```
-
 ### TODO comment formatting
 
 TODO comment keywords should be uppercase and followed by exactly one space.
@@ -225,7 +242,7 @@ TODO comment keywords should be uppercase and followed by exactly one space.
 
 ## Identifier
 
-### Generics naming
+### Generics common naming
 
 Only use popular generic type names according to Oracle. Multiple generic types
 declaration is ignored.
@@ -249,9 +266,29 @@ fun <N> bar(): N
 > <details>
 >   <summary>Configurations</summary>
 >
->   Configuration | Keys | Default value
->   --- | --- | ---
->   Common generics | <ul><li>Ktlint: `rulebook_common_generics`</li><li>Checkstyle: `GenericsNaming#commonGenerics`</li><li>CodeNarc: `...GenericsNaming#commonGenerics`</li></ul> | `E, K, N, T, V`
+>   - Ktlint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_common_generics` | E, K, N, T, V
+>
+>   - Checkstyle
+>
+>     Key | Default value
+>     --- | ---
+>     `GenericsCommonNaming#commonGenerics` | E, K, N, T, V
+>
+>   - CodeNarc
+>
+>     Key | Default value
+>     --- | ---
+>     `GenericsCommonNaming#commonGenerics` | E, K, N, T, V
+>
+>   - Pylint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_common_generics` | E, K, N, T, V
 > </details>
 
 ### Property idiomatic naming
@@ -274,6 +311,34 @@ val name: String
 
 val people: List<Person>
 ```
+
+> <details>
+>   <summary>Configurations</summary>
+>
+>   - Ktlint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_prohibited_properties` | boolean, byte, char, double, float, int, long, short, string, list, set, map
+>
+>   - Checkstyle
+>
+>     Key | Default value
+>     --- | ---
+>     `IllegalIdentifierName#format` | integer, string, list, set, map
+>
+>   - CodeNarc
+>
+>     Key | Default value
+>     --- | ---
+>     `PropertyIdiomaticNaming#prohibitedProperties` | integer, string, list, set, map
+>
+>   - Pylint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_prohibited_properties` | integer, string
+> </details>
 
 ### Source acronym capitalization
 
@@ -320,10 +385,29 @@ object Spaceships
 > <details>
 >   <summary>Configurations</summary>
 >
->   Configuration | Keys | Default value
->   --- | --- | ---
->   Meaningless words | <ul><li>Ktlint: `rulebook_meaningless_words`</li><li>Checkstyle: `SourceWordMeaning#meaninglessWords`</li><li>CodeNarc: `...SourceWordMeaning#meaninglessWords`</li></ul> | `Abstract, Base, Util, Utility, Helper, Manager, Wrapper, Data, Info`
->   Ignored words | <ul><li>Ktlint: `rulebook_meaningless_words_ignored`</li><li>Checkstyle: `SourceWordMeaning#ignoredWords`</li><li>CodeNarc: `...SourceWordMeaning#ignoredWords`</li></ul>
+>   - Ktlint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_meaningless_words` | Util, Utility, Helper, Manager, Wrapper
+>
+>   - Checkstyle
+>
+>     Key | Default value
+>     --- | ---
+>     `SourceWordMeaning#meaninglessWords` | Util, Utility, Helper, Manager, Wrapper
+>
+>   - CodeNarc
+>
+>     Key | Default value
+>     --- | ---
+>     `SourceWordMeaning#meaninglessWords` | Util, Utility, Helper, Manager, Wrapper
+>
+>   - Pylint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_meaningless_words` | Util, Utility, Helper, Manager, Wrapper
 > </details>
 
 ## Layout
@@ -457,9 +541,9 @@ End-of-file comments should be begin with a whitespace.
 // This is a comment
 ```
 
-### Empty block wrapping
+### Empty code block wrapping
 
-Empty blocks should not contain any other characters in between the braces.
+Empty code blocks should not contain any other characters in between the braces.
 
 **Before**
 

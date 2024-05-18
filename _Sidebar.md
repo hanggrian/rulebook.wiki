@@ -4,17 +4,16 @@
 **Rules**
 
 - [[Block tag punctuation|Rules#block-tag-punctuation]]
-- [[Exception throwing|Rules#exception-throwing]]
+- [[Exception subclass throwing|Rules#exception-subclass-throwing]]
 - [[File size limitation|Rules#file-size-limitation]]
-- [[Function expression|Rules#function-expression]]
+- [[Function single expression|Rules#function-single-expression]]
 - [[If statement nesting|Rules#if-statement-nesting]]
 - [[Kotlin API consistency|Rules#kotlin-api-consistency]]
-- [[Objects comparison|Rules#objects-comparison]]
+- [[Object comparison comparison|Rules#object-comparison-comparison]]
 - [[Qualifier redundancy|Rules#qualifier-redundancy]]
-- [[String interpolation|Rules#string-interpolation]]
 - [[TODO comment formatting|Rules#todo-comment-formatting]]
   - **Identifier**
-    - [[Generics naming|Rules#generics-naming]]
+    - [[Generics common naming|Rules#generics-common-naming]]
     - [[Property idiomatic naming|Rules#property-idiomatic-naming]]
     - [[Source acronym capitalization|Rules#source-acronym-capitalization]]
     - [[Source word meaning|Rules#source-word-meaning]]
