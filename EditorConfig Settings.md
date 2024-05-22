@@ -26,11 +26,19 @@ ktlint_function_signature_rule_force_multiline_when_parameter_count_greater_or_e
 
 ```ini
 [*.java]
+indent_size = 4
 max_line_length = 100
-ij_java_continuation_indent_size = 4
 ```
 
 ## Groovy Style
+
+```ini
+[*.groovy]
+indent_size = 4
+max_line_length = 100
+```
+
+## Python Style
 
 ```ini
 [*.groovy]

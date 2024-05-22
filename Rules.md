@@ -33,13 +33,7 @@ fun add(num: Int): Int
 >
 >     Key | Default value
 >     --- | ---
->     `BlockTagsPunctuation#punctuatedTags` | @param, @return
->
->   - CodeNarc
->
->     Key | Default value
->     --- | ---
->     `BlockTagsPunctuation#punctuatedTags` | @param, @return
+>     `BlockTagPunctuation#blockTags` | @param, @return
 > </details>
 
 ### Exception subclass throwing
@@ -93,7 +87,7 @@ fun bar() { /*...*/ }
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_max_file_size` | 1.000
+>     `rulebook_limit_file_size` | 1.000
 >
 >   - Checkstyle
 >
@@ -111,7 +105,7 @@ fun bar() { /*...*/ }
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_max_file_size` | 1.000
+>     `rulebook-limit-file-size` | 1.000
 > </details>
 
 ### Function single expression
@@ -132,7 +126,7 @@ fun foo(): Int {
 fun foo(): Int = 1
 ```
 
-### If statement nesting
+### If statement flattening
 
 If a block has only single if statement and the content is at least 2
 statements, it should be inverted to avoid nesting and unnecessary indentation.
@@ -160,7 +154,7 @@ fun foo() {
 }
 ```
 
-### Kotlin API consistency
+### Kotlin API priority
 
 Do not call API from `java.*` when there are Kotlin equivalents.
 
@@ -199,10 +193,10 @@ if (foo == bar) {
 }
 ```
 
-### Qualifier redundancy
+### Qualifier consistency
 
-Prohibits duplicate references to the same class or object if the reference is
-already declared in the import statements.
+Prohibits redundant qualifier, that is, a reference to a class or method that is
+already declared in import statement.
 
 **Before**
 
@@ -220,7 +214,23 @@ import java.io.FileInputStream
 fun read(stream: FileInputStream)
 ```
 
-### TODO comment formatting
+### String single quotation
+
+Unless the string contains single quotes, use single quotes for string.
+
+**Before**
+
+```python
+print("Hello, World!")
+```
+
+**After**
+
+```python
+print('Hello, World!')
+```
+
+### TODO comment styling
 
 TODO comment keywords should be uppercase and followed by exactly one space.
 
@@ -240,177 +250,7 @@ TODO comment keywords should be uppercase and followed by exactly one space.
 // FIXME memory leak
 ```
 
-## Identifier
-
-### Generics common naming
-
-Only use popular generic type names according to Oracle. Multiple generic types
-declaration is ignored.
-
-**Before**
-
-```kotlin
-class Foo<A>(a: A)
-
-fun <X> bar(): X
-```
-
-**After**
-
-```kotlin
-class Foo<E>(a: E)
-
-fun <N> bar(): N
-```
-
-> <details>
->   <summary>Configurations</summary>
->
->   - Ktlint
->
->     Key | Default value
->     --- | ---
->     `rulebook_common_generics` | E, K, N, T, V
->
->   - Checkstyle
->
->     Key | Default value
->     --- | ---
->     `GenericsCommonNaming#commonGenerics` | E, K, N, T, V
->
->   - CodeNarc
->
->     Key | Default value
->     --- | ---
->     `GenericsCommonNaming#commonGenerics` | E, K, N, T, V
->
->   - Pylint
->
->     Key | Default value
->     --- | ---
->     `rulebook_common_generics` | E, K, N, T, V
-> </details>
-
-### Property idiomatic naming
-
-When declaring primitive and collection properties, the identifier cannot be
-named after the class they are declared in.
-
-**Before**
-
-```kotlin
-val string: String
-
-val list: List<Person>
-```
-
-**After**
-
-```kotlin
-val name: String
-
-val people: List<Person>
-```
-
-> <details>
->   <summary>Configurations</summary>
->
->   - Ktlint
->
->     Key | Default value
->     --- | ---
->     `rulebook_prohibited_properties` | boolean, byte, char, double, float, int, long, short, string, list, set, map
->
->   - Checkstyle
->
->     Key | Default value
->     --- | ---
->     `IllegalIdentifierName#format` | integer, string, list, set, map
->
->   - CodeNarc
->
->     Key | Default value
->     --- | ---
->     `PropertyIdiomaticNaming#prohibitedProperties` | integer, string, list, set, map
->
->   - Pylint
->
->     Key | Default value
->     --- | ---
->     `rulebook_prohibited_properties` | integer, string
-> </details>
-
-### Source acronym capitalization
-
-Ensures that the first letter of acronyms longer than 3 characters are always
-capitalized.
-
-**Before**
-
-```kotlin
-class RestAPI {
-    val httpURL = "https://example.com"
-}
-```
-
-**After**
-
-```kotlin
-class RestApi {
-    val httpUrl = "https://example.com"
-}
-```
-
-### Source word meaning
-
-Prohibits vague source naming in class, interface, object, and files. The name
-of utility classes (or files) should be the plural form of the extended class.
-
-**Before**
-
-```kotlin
-interface AbstractRocket
-
-object SpaceshipUtility
-```
-
-**After**
-
-```kotlin
-interface Rocket
-
-object Spaceships
-```
-
-> <details>
->   <summary>Configurations</summary>
->
->   - Ktlint
->
->     Key | Default value
->     --- | ---
->     `rulebook_meaningless_words` | Util, Utility, Helper, Manager, Wrapper
->
->   - Checkstyle
->
->     Key | Default value
->     --- | ---
->     `SourceWordMeaning#meaninglessWords` | Util, Utility, Helper, Manager, Wrapper
->
->   - CodeNarc
->
->     Key | Default value
->     --- | ---
->     `SourceWordMeaning#meaninglessWords` | Util, Utility, Helper, Manager, Wrapper
->
->   - Pylint
->
->     Key | Default value
->     --- | ---
->     `rulebook_meaningless_words` | Util, Utility, Helper, Manager, Wrapper
-> </details>
-
-## Layout
+## Organization
 
 ### Constructor position
 
@@ -469,6 +309,176 @@ class Foo() {
 }
 ```
 
+## Naming
+
+### Class name acronym capitalization
+
+Ensures that the first letter of acronyms longer than 3 characters are always
+capitalized.
+
+**Before**
+
+```kotlin
+class RestAPI {
+    val httpURL = "https://example.com"
+}
+```
+
+**After**
+
+```kotlin
+class RestApi {
+    val httpUrl = "https://example.com"
+}
+```
+
+### Class name blacklisting
+
+Prohibits vague source naming in class, interface, object and files. The name of
+utility classes (or files) should be the plural form of the extended class.
+
+**Before**
+
+```kotlin
+interface AbstractRocket
+
+object SpaceshipUtility
+```
+
+**After**
+
+```kotlin
+interface Rocket
+
+object Spaceships
+```
+
+> <details>
+>   <summary>Configurations</summary>
+>
+>   - Ktlint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_blacklist_class_names` | Util, Utility, Helper, Manager, Wrapper
+>
+>   - Checkstyle
+>
+>     Key | Default value
+>     --- | ---
+>     `ClassNameBlacklisting#names` | Util, Utility, Helper, Manager, Wrapper
+>
+>   - CodeNarc
+>
+>     Key | Default value
+>     --- | ---
+>     `ClassNameBlacklisting#names` | Util, Utility, Helper, Manager, Wrapper
+>
+>   - Pylint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook-blacklist-class-names` | Util, Utility, Helper, Manager, Wrapper
+> </details>
+
+### Generics name whitelisting
+
+Only use popular generic type names according to Oracle. Multiple generic types
+declaration is ignored.
+
+**Before**
+
+```kotlin
+class Foo<A>(a: A)
+
+fun <X> bar(): X
+```
+
+**After**
+
+```kotlin
+class Foo<E>(a: E)
+
+fun <N> bar(): N
+```
+
+> <details>
+>   <summary>Configurations</summary>
+>
+>   - Ktlint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_whitelist_generics_names` | E, K, N, T, V
+>
+>   - Checkstyle
+>
+>     Key | Default value
+>     --- | ---
+>     `GenericsNameWhitelisting#names` | E, K, N, T, V
+>
+>   - CodeNarc
+>
+>     Key | Default value
+>     --- | ---
+>     `GenericsNameWhitelisting#names` | E, K, N, T, V
+>
+>   - Pylint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook-whitelist-generics-names` | E, K, N, T, V
+> </details>
+
+### Identifier name blacklisting
+
+Prohibits vague names of properties (fields), parameters and local variables.
+The name of the identifier should be descriptive and meaningful.
+
+**Before**
+
+```kotlin
+val string: String
+
+val list: List<Person>
+```
+
+**After**
+
+```kotlin
+val name: String
+
+val people: List<Person>
+```
+
+> <details>
+>   <summary>Configurations</summary>
+>
+>   - Ktlint
+>
+>     Key | Default value
+>     --- | ---
+>     `rulebook_blacklist_identifier_names` | boolean, byte, char, double, float, int, long, short, string, list, set, map
+>
+>   - Checkstyle
+>
+>     Key | Default value
+>     --- | ---
+>     `IllegalIdentifierName#format` | integer, string, list, set, map
+>
+>   - CodeNarc
+>
+>     Key | Default value
+>     --- | ---
+>     `IdentifierNameBlacklisting#names` | integer, string, list, set, map
+>
+>   - Pylint
+>
+>     Key | Default value
+>     --- | ---
+>     `bad-names` | integer, string
+> </details>
+
 ## Whitespace
 
 ### Block comment spacing
@@ -498,7 +508,7 @@ comments, each line after the asterisk should be indented by a whitespace.
  */
 ```
 
-### Block tags initial spacing
+### Block tag group initial spacing
 
 Separate block tag group from the summary with a blank line.
 
@@ -556,6 +566,27 @@ fun foo() {
 
 ```kotlin
 fun foo() {}
+```
+
+### Empty line wrapping
+
+Prohibits consecutive blank lines.
+
+**Before**
+
+```kotlin
+foo()
+
+
+bar()
+```
+
+**After**
+
+```kotlin
+foo()
+
+bar()
 ```
 
 ### File initial wrapping

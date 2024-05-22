@@ -7,26 +7,28 @@
 - [[Exception subclass throwing|Rules#exception-subclass-throwing]]
 - [[File size limitation|Rules#file-size-limitation]]
 - [[Function single expression|Rules#function-single-expression]]
-- [[If statement nesting|Rules#if-statement-nesting]]
-- [[Kotlin API consistency|Rules#kotlin-api-consistency]]
-- [[Object comparison comparison|Rules#object-comparison-comparison]]
-- [[Qualifier redundancy|Rules#qualifier-redundancy]]
-- [[TODO comment formatting|Rules#todo-comment-formatting]]
-  - **Identifier**
-    - [[Generics common naming|Rules#generics-common-naming]]
-    - [[Property idiomatic naming|Rules#property-idiomatic-naming]]
-    - [[Source acronym capitalization|Rules#source-acronym-capitalization]]
-    - [[Source word meaning|Rules#source-word-meaning]]
-  - **Position**
-    - [[Constructor position|Rules#constructor-position]]
-    - [[Static class position|Rules#static-class-position]]
-  - **Whitespace**
-    - [[Block comment spacing|Rules#block-comment-spacing]]
-    - [[Block tags initial spacing|Rules#block-tags-initial-spacing]]
-    - [[Comment spacing|Rules#comment-spacing]]
-    - [[Empty block wrapping|Rules#empty-block-wrapping]]
-    - [[File initial wrapping|Rules#file-initial-wrapping]]
-    - [[Switch statement wrapping|Rules#switch-statement-wrapping]]
+- [[If statement flattening|Rules#if-statement-flattening]]
+- [[Kotlin API priority|Rules#kotlin-api-priority]]
+- [[Object structural comparison|Rules#object-structural-comparison]]
+- [[Qualifier consistency|Rules#qualifier-consistency]]
+- [[String single quotation|Rules#string-single-quotation]]
+- [[TODO comment styling|Rules#todo-comment-styling]]
+- **Organization**
+  - [[Constructor position|Rules#constructor-position]]
+  - [[Static class position|Rules#static-class-position]]
+- **Naming**
+  - [[Class name acronym capitalization|Rules#class-name-acronym-capitalization]]
+  - [[Class name blacklisting|Rules#class-name-blacklisting]]
+  - [[Generics name whitelisting|Rules#generics-name-whitelisting]]
+  - [[Identifier name blacklisting|Rules#identifier-name-blacklisting]]
+- **Formatting**
+  - [[Block comment spacing|Rules#block-comment-spacing]]
+  - [[Block tag group initial spacing|Rules#block-tag-group-initial-spacing]]
+  - [[Comment spacing|Rules#comment-spacing]]
+  - [[Empty code block wrapping|Rules#empty-code-block-wrapping]]
+  - [[Empty line wrapping|Rules#empty-line-wrapping]]
+  - [[File initial wrapping|Rules#file-initial-wrapping]]
+  - [[Switch statement wrapping|Rules#switch-statement-wrapping]]
 
 **Rationales**
 
