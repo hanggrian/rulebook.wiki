@@ -479,7 +479,7 @@ val people: List<Person>
 >     `bad-names` | integer, string
 > </details>
 
-## Whitespace
+## Formatting
 
 ### Block comment spacing
 
@@ -508,7 +508,7 @@ comments, each line after the asterisk should be indented by a whitespace.
  */
 ```
 
-### Block tag group initial spacing
+### Block tag separating
 
 Separate block tag group from the summary with a blank line.
 
@@ -551,6 +551,33 @@ End-of-file comments should be begin with a whitespace.
 // This is a comment
 ```
 
+### Empty block comment line joining
+
+Prohibits consecutive blank lines in block comments.
+
+**Before**
+
+```kotlin
+/**
+  * This is a
+  *
+  *
+  * very long comment
+  */
+fun foo()
+```
+
+**After**
+
+```kotlin
+/**
+  * This is a
+  *
+  * very long comment
+  */
+fun foo()
+```
+
 ### Empty code block wrapping
 
 Empty code blocks should not contain any other characters in between the braces.
@@ -568,7 +595,28 @@ fun foo() {
 fun foo() {}
 ```
 
-### Empty line wrapping
+### Empty comment line joining
+
+Prohibits consecutive blank lines in comments.
+
+**Before**
+
+```kotlin
+// This is a
+//
+//
+// very long comment
+```
+
+**After**
+
+```kotlin
+// This is a
+//
+// very long comment
+```
+
+### Empty line joining
 
 Prohibits consecutive blank lines.
 
@@ -589,7 +637,7 @@ foo()
 bar()
 ```
 
-### File initial wrapping
+### File initial joining
 
 The first line of a file cannot be a blank line.
 
@@ -610,7 +658,7 @@ package foo.bar
 baz()
 ```
 
-### Switch statement wrapping
+### Switch case joining
 
 Prohibits empty line between switch-case entries.
 

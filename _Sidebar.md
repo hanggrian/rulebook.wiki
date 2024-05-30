@@ -23,12 +23,14 @@
   - [[Identifier name blacklisting|Rules#identifier-name-blacklisting]]
 - **Formatting**
   - [[Block comment spacing|Rules#block-comment-spacing]]
-  - [[Block tag group initial spacing|Rules#block-tag-group-initial-spacing]]
+  - [[Block tag separating|Rules#block-tag-separating]]
   - [[Comment spacing|Rules#comment-spacing]]
+  - [[Empty block comment line joining|Rules#empty-block-comment-line-joining]]
   - [[Empty code block wrapping|Rules#empty-code-block-wrapping]]
-  - [[Empty line wrapping|Rules#empty-line-wrapping]]
-  - [[File initial wrapping|Rules#file-initial-wrapping]]
-  - [[Switch statement wrapping|Rules#switch-statement-wrapping]]
+  - [[Empty comment line joining|Rules#empty-comment-line-joining]]
+  - [[Empty line joining|Rules#empty-line-joining]]
+  - [[File initial joining|Rules#file-initial-joining]]
+  - [[Switch case joining|Rules#switch-case-joining]]
 
 **Rationales**
 
