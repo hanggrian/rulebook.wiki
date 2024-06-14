@@ -4,7 +4,7 @@ Description of certain block tags, if present, should end with a period.
 
 **Before**
 
-```kotlin
+```kt
 /**
  * @return the new size of the group
  */
@@ -13,7 +13,7 @@ fun add(num: Int): Int
 
 **After**
 
-```kotlin
+```kt
 /**
  * @return the new size of the group.
  */
@@ -36,20 +36,20 @@ fun add(num: Int): Int
 >     `BlockTagPunctuation#blockTags` | @param, @return
 > </details>
 
-### Exception subclass throwing
+### Error subclass throwing
 
-Do not throw `Exception`, `Error`, or `Throwable` because it is ambiguous and
+Do not throw `Exception`, `Error` or `Throwable` because it is ambiguous and
 could be caught by any catch block.
 
 **Before**
 
-```kotlin
+```kt
 throw Exception()
 ```
 
 **After**
 
-```kotlin
+```kt
 throw IllegalStateException()
 ```
 
@@ -60,7 +60,7 @@ limit, it should be split into multiple files.
 
 **Before**
 
-```kotlin
+```kt
 fun foo() { /*...*/ }
 
 fun bar() { /*...*/ }
@@ -68,13 +68,13 @@ fun bar() { /*...*/ }
 
 **After**
 
-```kotlin
+```kt
 @file:JvmName("FooBar1")
 
 fun foo() { /*...*/ }
 ```
 
-```kotlin
+```kt
 @file:JvmName("FooBar2")
 
 fun bar() { /*...*/ }
@@ -114,7 +114,7 @@ Convert function with single return statement to expression function.
 
 **Before**
 
-```kotlin
+```kt
 fun foo(): Int {
     return 1
 }
@@ -122,7 +122,7 @@ fun foo(): Int {
 
 **After**
 
-```kotlin
+```kt
 fun foo(): Int = 1
 ```
 
@@ -133,7 +133,7 @@ statements, it should be inverted to avoid nesting and unnecessary indentation.
 
 **Before**
 
-```kotlin
+```kt
 fun foo() {
     if (true) {
         bar()
@@ -144,7 +144,7 @@ fun foo() {
 
 **After**
 
-```kotlin
+```kt
 fun foo() {
     if (false) {
         return
@@ -160,7 +160,7 @@ Do not call API from `java.*` when there are Kotlin equivalents.
 
 **Before**
 
-```kotlin
+```kt
 import java.lang.String
 
 val foo = java.util.ArrayList<String>()
@@ -168,18 +168,18 @@ val foo = java.util.ArrayList<String>()
 
 **After**
 
-```kotlin
+```kt
 val foo = ArrayList<String>()
 ```
 
-### Object structural comparison
+### Operand structural equality
 
 Enforces that structural equality will always be used instead of referential
 equality.
 
 **Before**
 
-```kotlin
+```kt
 if (foo === bar) {
     baz()
 }
@@ -187,7 +187,7 @@ if (foo === bar) {
 
 **After**
 
-```kotlin
+```kt
 if (foo == bar) {
     baz()
 }
@@ -200,7 +200,7 @@ already declared in import statement.
 
 **Before**
 
-```kotlin
+```kt
 import java.io.FileInputStream
 
 fun read(stream: java.io.FileInputStream)
@@ -208,7 +208,7 @@ fun read(stream: java.io.FileInputStream)
 
 **After**
 
-```kotlin
+```kt
 import java.io.FileInputStream
 
 fun read(stream: FileInputStream)
@@ -236,7 +236,7 @@ TODO comment keywords should be uppercase and followed by exactly one space.
 
 **Before**
 
-```kotlin
+```kt
 // todo add tests
 
 // FIXME: memory leak
@@ -244,28 +244,28 @@ TODO comment keywords should be uppercase and followed by exactly one space.
 
 **After**
 
-```kotlin
+```kt
 // TODO add tests
 
 // FIXME memory leak
 ```
 
-## Organization
+## Layout
 
-### Constructor position
+### Class organization
 
-Constructor should be placed after properties and initializer blocks, but before
-methods.
+The class should be organized as follows: properties, initializer block,
+constructors and methods.
 
 **Before**
 
-```kotlin
+```kt
 class Foo() {
+    init { /*...*/ }
+
     constructor(x: Int) : this() { /*...*/ }
 
     val y = /*...*/
-
-    init { /*...*/ }
 
     fun z() { /*...*/ }
 }
@@ -273,7 +273,7 @@ class Foo() {
 
 **After**
 
-```kotlin
+```kt
 class Foo() {
     val y = /*...*/
 
@@ -285,13 +285,13 @@ class Foo() {
 }
 ```
 
-### Static class position
+### Inner class position
 
-Static classes and objects should be placed at the bottom of the class.
+Place inner classes at the end of the class.
 
 **Before**
 
-```kotlin
+```kt
 class Foo() {
     companion object { /*...*/ }
 
@@ -301,11 +301,36 @@ class Foo() {
 
 **After**
 
-```kotlin
+```kt
 class Foo() {
     constructor(x: Int) : this() { /*...*/ }
 
     companion object { /*...*/ }
+}
+```
+
+### Special function position
+
+Place Object built-in methods such as `toString()`, `hashCode()` and `equals()`
+at the end of the class.
+
+**Before**
+
+```kt
+class Foo() {
+    override fun toString(): String = "Foo"
+
+    fun bar() { /*...*/ }
+}
+```
+
+**After**
+
+```kt
+class Foo() {
+    fun bar() { /*...*/ }
+
+    override fun toString(): String = "Foo"
 }
 ```
 
@@ -318,7 +343,7 @@ capitalized.
 
 **Before**
 
-```kotlin
+```kt
 class RestAPI {
     val httpURL = "https://example.com"
 }
@@ -326,7 +351,7 @@ class RestAPI {
 
 **After**
 
-```kotlin
+```kt
 class RestApi {
     val httpUrl = "https://example.com"
 }
@@ -339,7 +364,7 @@ utility classes (or files) should be the plural form of the extended class.
 
 **Before**
 
-```kotlin
+```kt
 interface AbstractRocket
 
 object SpaceshipUtility
@@ -347,7 +372,7 @@ object SpaceshipUtility
 
 **After**
 
-```kotlin
+```kt
 interface Rocket
 
 object Spaceships
@@ -388,7 +413,7 @@ declaration is ignored.
 
 **Before**
 
-```kotlin
+```kt
 class Foo<A>(a: A)
 
 fun <X> bar(): X
@@ -396,7 +421,7 @@ fun <X> bar(): X
 
 **After**
 
-```kotlin
+```kt
 class Foo<E>(a: E)
 
 fun <N> bar(): N
@@ -437,7 +462,7 @@ The name of the identifier should be descriptive and meaningful.
 
 **Before**
 
-```kotlin
+```kt
 val string: String
 
 val list: List<Person>
@@ -445,7 +470,7 @@ val list: List<Person>
 
 **After**
 
-```kotlin
+```kt
 val name: String
 
 val people: List<Person>
@@ -488,7 +513,7 @@ comments, each line after the asterisk should be indented by a whitespace.
 
 **Before**
 
-```kotlin
+```kt
 /**This is a short documentation comment.*/
 
 /**
@@ -499,7 +524,7 @@ comments, each line after the asterisk should be indented by a whitespace.
 
 **After**
 
-```kotlin
+```kt
 /** This is a short documentation comment. */
 
 /**
@@ -514,7 +539,7 @@ Separate block tag group from the summary with a blank line.
 
 **Before**
 
-```kotlin
+```kt
 /**
  * Returns the absolute value of the given number.
  * @param number The number to return the absolute value for.
@@ -525,7 +550,7 @@ fun abs(number: Int): Int
 
 **After**
 
-```kotlin
+```kt
 /**
  * Returns the absolute value of the given number.
  *
@@ -541,14 +566,37 @@ End-of-file comments should be begin with a whitespace.
 
 **Before**
 
-```kotlin
+```kt
 //This is a comment
 ```
 
 **After**
 
-```kotlin
+```kt
 // This is a comment
+```
+
+### Conditional branch joining
+
+Prohibits empty line between switch-case entries.
+
+**Before**
+
+```kt
+when (foo) {
+    true -> bar()
+
+    false -> { baz() }
+}
+```
+
+**After**
+
+```kt
+when (foo) {
+    true -> bar()
+    false -> { baz() }
+}
 ```
 
 ### Empty block comment line joining
@@ -557,7 +605,7 @@ Prohibits consecutive blank lines in block comments.
 
 **Before**
 
-```kotlin
+```kt
 /**
   * This is a
   *
@@ -569,7 +617,7 @@ fun foo()
 
 **After**
 
-```kotlin
+```kt
 /**
   * This is a
   *
@@ -584,14 +632,14 @@ Empty code blocks should not contain any other characters in between the braces.
 
 **Before**
 
-```kotlin
+```kt
 fun foo() {
 }
 ```
 
 **After**
 
-```kotlin
+```kt
 fun foo() {}
 ```
 
@@ -601,7 +649,7 @@ Prohibits consecutive blank lines in comments.
 
 **Before**
 
-```kotlin
+```kt
 // This is a
 //
 //
@@ -610,7 +658,7 @@ Prohibits consecutive blank lines in comments.
 
 **After**
 
-```kotlin
+```kt
 // This is a
 //
 // very long comment
@@ -622,7 +670,7 @@ Prohibits consecutive blank lines.
 
 **Before**
 
-```kotlin
+```kt
 foo()
 
 
@@ -631,7 +679,7 @@ bar()
 
 **After**
 
-```kotlin
+```kt
 foo()
 
 bar()
@@ -643,7 +691,7 @@ The first line of a file cannot be a blank line.
 
 **Before**
 
-```kotlin
+```kt
 
 package foo.bar
 
@@ -652,31 +700,8 @@ baz()
 
 **After**
 
-```kotlin
+```kt
 package foo.bar
 
 baz()
-```
-
-### Switch case joining
-
-Prohibits empty line between switch-case entries.
-
-**Before**
-
-```kotlin
-when (foo) {
-    true -> bar()
-
-    false -> { baz() }
-}
-```
-
-**After**
-
-```kotlin
-when (foo) {
-    true -> bar()
-    false -> { baz() }
-}
 ```

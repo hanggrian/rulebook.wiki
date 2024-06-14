@@ -1,46 +1,4 @@
-## Unnecessary blank lines
-
-### Trim source file
-
-A source file should start with a package declaration or file headers (license,
-company watermark, Kotlin annotations, etc) with no preceding blank lines. The
-final line, however, should be exactly one blank line to comply with Linux's
-[K&R style](https://en.wikipedia.org/wiki/Indentation_style#K&R_style).
-
-```kotlin
-
-/**
- * @ 2023, Awesome Company, Inc. All rights reserved.
- */
-
-@file:JvmName("Example")
-
-package com.example
-
-class MyClass
-
-```
-
-### Wrap control flow branches
-
-Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements)
-when a branch is multiline. However, vertical spacing is not necessary because
-the branches are already horizontally indented.
-
-```kotlin
-when (token) {
-    is Token.ValueToken -> callback(token)
-
-    Token.LBRACE -> {
-        // ...
-    }
-
-    else ->
-        throw IllegalStateException("Unexpected token: $token")
-}
-```
-
-## Unnecessary imports
+### Unnecessary imports
 
 Kotlin supports full Java interoperability by automatically [converting platform types](https://kotlinlang.org/docs/java-interop.html#mapped-types)
 during compilation. This means that `java.util.List` is equivalent to
@@ -48,13 +6,13 @@ during compilation. This means that `java.util.List` is equivalent to
 are only `java.lang.*`, so `java.util.List` would have to be declared. With
 Kotlin types, the import line can be omitted.
 
-```kotlin
+```kt
 import java.util.List
 
 val list: List<String> = listOf(1, 2, 3)
 ```
 
-## Descriptive identifier
+### Descriptive identifier
 
 When declaring objects in a limited scope, it is tempting to use simple names
 based on their type. In fact, they are usually recommendations given by the IDE.
@@ -101,7 +59,7 @@ collection of `indices` (the keys are the remaining values).
 > }
 > ```
 
-## Confusing equality
+### Confusing equality
 
 Referential equality is checked with the `===` operator (and its negated form
 `!==`). However, they are not common and provide [no benefits](https://kotlinlang.org/docs/equality.html#structural-equality)
@@ -112,5 +70,74 @@ strict equality operator of JavaScript, which has a different purpose.
 if (this === other) {
     // In JavaScript, this checks
     // if both objects have the same value and type.
+}
+```
+
+### Put overridden methods last
+
+When a class is overriding `toString`, `hashCode`, or `equals`, it is
+recommended to place them at the end of the class. They are often unrelated to
+the rest of the class and can be distracting when reading the source code.
+
+```kt
+class Robot {
+    val model: String
+    val serial: String
+
+    fun activate() {
+        // ...
+    }
+
+    override fun toString(): String = "Robot(model=$model, serial=$serial)"
+
+    override fun hashCode(): Int = Objects.hash(model, serial)
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is Robot) return false
+        return model == other.model && serial == other.serial
+    }
+}
+```
+
+## Unnecessary blank lines
+
+### Trim source file
+
+A source file should start with a package declaration or file headers (license,
+company watermark, Kotlin annotations, etc) with no preceding blank lines. The
+final line, however, should be exactly one blank line to comply with Linux's
+[K&R style](https://en.wikipedia.org/wiki/Indentation_style#K&R_style).
+
+```kt
+
+/**
+ * @ 2023, Awesome Company, Inc. All rights reserved.
+ */
+
+@file:JvmName("Example")
+
+package com.example
+
+class MyClass
+
+```
+
+### Wrap control flow branches
+
+Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements)
+when a branch is multiline. However, vertical spacing is not necessary because
+the branches are already horizontally indented.
+
+```kt
+when (token) {
+    is Token.ValueToken -> callback(token)
+
+    Token.LBRACE -> {
+        // ...
+    }
+
+    else ->
+        throw IllegalStateException("Unexpected token: $token")
 }
 ```
