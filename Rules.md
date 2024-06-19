@@ -1,4 +1,4 @@
-### Block tag punctuation
+### Block tag description punctuation
 
 Description of certain block tags, if present, should end with a period.
 
@@ -33,8 +33,32 @@ fun add(num: Int): Int
 >
 >     Key | Default value
 >     --- | ---
->     `BlockTagPunctuation#blockTags` | @param, @return
+>     `BlockTagDescriptionPunctuation#blockTags` | @param, @return
 > </details>
+
+### Control flow multiline bracing
+
+Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
+statements.
+
+**Before**
+
+```kt
+if (foo)
+    bar()
+else
+    baz()
+```
+
+**After**
+
+```kt
+if (foo) {
+    bar()
+} else {
+    baz()
+}
+```
 
 ### Error subclass throwing
 
@@ -250,6 +274,28 @@ TODO comment keywords should be uppercase and followed by exactly one space.
 // FIXME memory leak
 ```
 
+### Utility class instance hiding
+
+Utility classes should not have a public constructor to prevent instantiation.
+
+**Before**
+
+```java
+public class Lists {
+    public static List<String> of(String... elements) { /*...*/ }
+}
+```
+
+**After**
+
+```java
+public class Lists {
+    private Lists() {}
+
+    public static List<String> of(String... elements) { /*...*/ }
+}
+```
+
 ## Layout
 
 ### Class organization
@@ -334,7 +380,7 @@ class Foo() {
 }
 ```
 
-## Naming
+## Name
 
 ### Class name acronym capitalization
 
@@ -357,7 +403,7 @@ class RestApi {
 }
 ```
 
-### Class name blacklisting
+### Class final name blacklisting
 
 Prohibits vague source naming in class, interface, object and files. The name of
 utility classes (or files) should be the plural form of the extended class.
@@ -385,25 +431,25 @@ object Spaceships
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_blacklist_class_names` | Util, Utility, Helper, Manager, Wrapper
+>     `rulebook_blacklist_class_final_names` | Util, Utility, Helper, Manager, Wrapper
 >
 >   - Checkstyle
 >
 >     Key | Default value
 >     --- | ---
->     `ClassNameBlacklisting#names` | Util, Utility, Helper, Manager, Wrapper
+>     `ClassFinalNameBlacklisting#names` | Util, Utility, Helper, Manager, Wrapper
 >
 >   - CodeNarc
 >
 >     Key | Default value
 >     --- | ---
->     `ClassNameBlacklisting#names` | Util, Utility, Helper, Manager, Wrapper
+>     `ClassFinalNameBlacklisting#names` | Util, Utility, Helper, Manager, Wrapper
 >
 >   - Pylint
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook-blacklist-class-names` | Util, Utility, Helper, Manager, Wrapper
+>     `rulebook-blacklist-class-final-names` | Util, Utility, Helper, Manager, Wrapper
 > </details>
 
 ### Generics name whitelisting
@@ -504,7 +550,7 @@ val people: List<Person>
 >     `bad-names` | integer, string
 > </details>
 
-## Formatting
+## Whitespace
 
 ### Block comment spacing
 
@@ -514,26 +560,54 @@ comments, each line after the asterisk should be indented by a whitespace.
 **Before**
 
 ```kt
-/**This is a short documentation comment.*/
+/**Short comment.*/
+fun foo()
 
 /**
- *This is a documentation comment
- *on multiple lines.
+ *Very long
+ *comment.
+ */
+fun bar()
+```
+
+**After**
+
+```kt
+/** Short comment. */
+fun foo()
+
+/**
+ * Very long
+ * comment.
+ */
+fun bar()
+```
+
+### Block comment line trimming
+
+Block comments should not start or end with a blank line.
+
+**Before**
+
+```kt
+/**
+ *
+ * AUTHOR: John Doe
+ * LICENSE: Apache 2.0
+ *
  */
 ```
 
 **After**
 
 ```kt
-/** This is a short documentation comment. */
-
 /**
- * This is a documentation comment
- * on multiple lines.
+ * AUTHOR: John Doe
+ * LICENSE: Apache 2.0
  */
 ```
 
-### Block tag separating
+### Block tag initial line spacing
 
 Separate block tag group from the summary with a blank line.
 
@@ -560,6 +634,34 @@ fun abs(number: Int): Int
 fun abs(number: Int): Int
 ```
 
+### Code block line trimming
+
+Prohibits empty first and last lines in code blocks.
+
+**Before**
+
+```kt
+fun foo() {
+
+    if (bar) {
+
+        baz()
+
+    }
+
+}
+```
+
+**After**
+
+```kt
+fun foo() {
+    if (bar) {
+        baz()
+    }
+}
+```
+
 ### Comment spacing
 
 End-of-file comments should be begin with a whitespace.
@@ -576,7 +678,7 @@ End-of-file comments should be begin with a whitespace.
 // This is a comment
 ```
 
-### Conditional branch joining
+### Conditional branch line wrapping
 
 Prohibits empty line between switch-case entries.
 
@@ -685,7 +787,7 @@ foo()
 bar()
 ```
 
-### File initial joining
+### File initial line trimming
 
 The first line of a file cannot be a blank line.
 

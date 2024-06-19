@@ -102,12 +102,11 @@ class Robot {
 
 ## Unnecessary blank lines
 
-### Trim source file
+### Trim blank lines
 
-A source file should start with a package declaration or file headers (license,
-company watermark, Kotlin annotations, etc) with no preceding blank lines. The
-final line, however, should be exactly one blank line to comply with Linux's
-[K&R style](https://en.wikipedia.org/wiki/Indentation_style#K&R_style).
+Code block, source file and comment lines should not have leading or trailing
+blank lines. However, the final line of a source file should have exactly one
+blank line to comply with [POSIX's standard](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_206).
 
 ```kt
 
@@ -115,12 +114,18 @@ final line, however, should be exactly one blank line to comply with Linux's
  * @ 2023, Awesome Company, Inc. All rights reserved.
  */
 
-@file:JvmName("Example")
+class Robot {
 
-package com.example
+    val model: String
+    val serial: String
 
-class MyClass
+    fun activate() {
 
+        // ...
+
+    }
+
+}
 ```
 
 ### Wrap control flow branches
