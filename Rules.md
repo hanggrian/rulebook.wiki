@@ -36,30 +36,6 @@ fun add(num: Int): Int
 >     `BlockTagDescriptionPunctuation#blockTags` | @param, @return
 > </details>
 
-### Control flow multiline bracing
-
-Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
-statements.
-
-**Before**
-
-```kt
-if (foo)
-    bar()
-else
-    baz()
-```
-
-**After**
-
-```kt
-if (foo) {
-    bar()
-} else {
-    baz()
-}
-```
-
 ### Error subclass throwing
 
 Do not throw `Exception`, `Error` or `Throwable` because it is ambiguous and
@@ -85,23 +61,31 @@ limit, it should be split into multiple files.
 **Before**
 
 ```kt
-fun foo() { /*...*/ }
+fun create(article: Article): Int { /*...*/ }
 
-fun bar() { /*...*/ }
+fun read(articleId: Int): Article { /*...*/ }
+
+fun update(articleId: Int, article: Article) { /*...*/ }
+
+fun delete(articleId: Int) { /*...*/ }
 ```
 
 **After**
 
 ```kt
-@file:JvmName("FooBar1")
+@file:JvmName("ArticleCrud1")
 
-fun foo() { /*...*/ }
+fun create(article: Article): Int { /*...*/ }
+
+fun read(articleId: Int): Article { /*...*/ }
 ```
 
 ```kt
-@file:JvmName("FooBar2")
+@file:JvmName("ArticleCrud2")
 
-fun bar() { /*...*/ }
+fun update(articleId: Int, article: Article) { /*...*/ }
+
+fun delete(articleId: Int) { /*...*/ }
 ```
 
 > <details>
@@ -132,24 +116,6 @@ fun bar() { /*...*/ }
 >     `rulebook-limit-file-size` | 1.000
 > </details>
 
-### Function single expression
-
-Convert function with single return statement to expression function.
-
-**Before**
-
-```kt
-fun foo(): Int {
-    return 1
-}
-```
-
-**After**
-
-```kt
-fun foo(): Int = 1
-```
-
 ### If statement flattening
 
 If a block has only single if statement and the content is at least 2
@@ -158,10 +124,10 @@ statements, it should be inverted to avoid nesting and unnecessary indentation.
 **Before**
 
 ```kt
-fun foo() {
-    if (true) {
-        bar()
-        baz()
+fun login(user: User) {
+    if (!isLoggedIn(user)) {
+        updateProfile(user)
+        displayDashboard()
     }
 }
 ```
@@ -169,12 +135,12 @@ fun foo() {
 **After**
 
 ```kt
-fun foo() {
-    if (false) {
+fun login(user: User) {
+    if (isLoggedIn(user)) {
         return
     }
-    bar()
-    baz()
+    updateProfile(user)
+    displayDashboard()
 }
 ```
 
@@ -187,13 +153,107 @@ Do not call API from `java.*` when there are Kotlin equivalents.
 ```kt
 import java.lang.String
 
-val foo = java.util.ArrayList<String>()
+val names = java.util.ArrayList<String>()
 ```
 
 **After**
 
 ```kt
-val foo = ArrayList<String>()
+val names = ArrayList<String>()
+```
+
+### Multiline assignment breaking
+
+Assignments that span multiple lines should be broken after the operator.
+
+**Before**
+
+```kt
+val message = buildString {
+    append("Hello, ")
+    append("World!")
+}
+```
+
+**After**
+
+```kt
+val message =
+    buildString {
+        append("Hello, ")
+        append("World!")
+    }
+```
+
+### Multiline collection comma trailing
+
+Insert trailing comma in multiline collection declarations.
+
+**Before**
+
+```kt
+val names =
+    listOf(
+        "Alice",
+        "Bob"
+    )
+```
+
+**After**
+
+```kt
+val names =
+    listOf(
+        "Alice",
+        "Bob",
+    )
+```
+
+### Multiline control flow bracing
+
+Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
+statements.
+
+**Before**
+
+```kt
+if (validateCart(cart))
+    processPayment(credentials)
+else
+    showError()
+```
+
+**After**
+
+```kt
+if (validateCart(cart)) {
+    processPayment(credentials)
+} else {
+    showError()
+}
+```
+
+### Multiline parameter comma trailing
+
+Insert trailing comma in multiline parameter declarations. This rule applies to
+both declaration and invocation sites.
+
+**Before**
+
+```kt
+fun checkInventory(
+    item: String,
+    quantity: Int
+)
+```
+
+**After**
+
+```kt
+fun checkInventory(
+    item: String,
+    quantity: Int,
+)
 ```
 
 ### Operand structural equality
@@ -204,16 +264,16 @@ equality.
 **Before**
 
 ```kt
-if (foo === bar) {
-    baz()
+if (existingOrder === newOrder) {
+    cancelOrder(existingOrder)
 }
 ```
 
 **After**
 
 ```kt
-if (foo == bar) {
-    baz()
+if (existingOrder == newOrder) {
+    cancelOrder(existingOrder)
 }
 ```
 
@@ -238,19 +298,36 @@ import java.io.FileInputStream
 fun read(stream: FileInputStream)
 ```
 
+### Single statement declaration
+
+Do not join statements in a single line.
+
+**Before**
+
+```kt
+val x = 0; val y = 0
+```
+
+**After**
+
+```kt
+val x = 0
+val y = 0
+```
+
 ### String single quotation
 
 Unless the string contains single quotes, use single quotes for string.
 
 **Before**
 
-```python
+```py
 print("Hello, World!")
 ```
 
 **After**
 
-```python
+```py
 print('Hello, World!')
 ```
 
@@ -274,7 +351,7 @@ TODO comment keywords should be uppercase and followed by exactly one space.
 // FIXME memory leak
 ```
 
-### Utility class instance hiding
+### Utility class constructor hiding
 
 Utility classes should not have a public constructor to prevent instantiation.
 
@@ -282,7 +359,9 @@ Utility classes should not have a public constructor to prevent instantiation.
 
 ```java
 public class Lists {
-    public static List<String> of(String... elements) { /*...*/ }
+    public static List<String> of(String... elements) {
+        return Arrays.asList(elements);
+    }
 }
 ```
 
@@ -292,7 +371,9 @@ public class Lists {
 public class Lists {
     private Lists() {}
 
-    public static List<String> of(String... elements) { /*...*/ }
+    public static List<String> of(String... elements) {
+        return Arrays.asList(elements);
+    }
 }
 ```
 
@@ -306,28 +387,36 @@ constructors and methods.
 **Before**
 
 ```kt
-class Foo() {
-    init { /*...*/ }
+class Car(brand: String, model: String): Vehicle {
+    init {
+        log("Car created")
+    }
 
-    constructor(x: Int) : this() { /*...*/ }
+    constructor(brand: String) : this(brand, "Unknown")
 
-    val y = /*...*/
+    override val wheels = 4
 
-    fun z() { /*...*/ }
+    fun start() {
+        log("Car started")
+    }
 }
 ```
 
 **After**
 
 ```kt
-class Foo() {
-    val y = /*...*/
+class Car(brand: String, model: String): Vehicle {
+    override val wheels = 4
 
-    init { /*...*/ }
+    init {
+        log("Car created")
+    }
 
-    constructor(x: Int) : this() { /*...*/ }
+    constructor(brand: String) : this(brand, "Unknown")
 
-    fun z() { /*...*/ }
+    fun start() {
+        log("Car started")
+    }
 }
 ```
 
@@ -338,20 +427,20 @@ Place inner classes at the end of the class.
 **Before**
 
 ```kt
-class Foo() {
-    companion object { /*...*/ }
+class Article(title: String, content: String, author: Author) {
+    class Author(name: String, email: String)
 
-    constructor(x: Int) : this() { /*...*/ }
+    constructor(content: String, author: Author) : this("untitled", content, author)
 }
 ```
 
 **After**
 
 ```kt
-class Foo() {
-    constructor(x: Int) : this() { /*...*/ }
+class Article(title: String, content: String, author: Author) {
+    constructor(content: String, author: Author) : this("untitled", content, author)
 
-    companion object { /*...*/ }
+    class Author(name: String, email: String)
 }
 ```
 
@@ -363,20 +452,20 @@ at the end of the class.
 **Before**
 
 ```kt
-class Foo() {
-    override fun toString(): String = "Foo"
+class Notification(val message: String) {
+    override fun toString(): String = "$id: $message"
 
-    fun bar() { /*...*/ }
+    val id: Int = randomize()
 }
 ```
 
 **After**
 
 ```kt
-class Foo() {
-    fun bar() { /*...*/ }
+class Notification(val message: String) {
+    val id: Int = randomize()
 
-    override fun toString(): String = "Foo"
+    override fun toString(): String = "$id: $message"
 }
 ```
 
@@ -460,17 +549,17 @@ declaration is ignored.
 **Before**
 
 ```kt
-class Foo<A>(a: A)
-
-fun <X> bar(): X
+class Box<A>(a: A) {
+    var value = a
+}
 ```
 
 **After**
 
 ```kt
-class Foo<E>(a: E)
-
-fun <N> bar(): N
+class Box<T>(t: T) {
+    var value = t
+}
 ```
 
 > <details>
@@ -560,27 +649,15 @@ comments, each line after the asterisk should be indented by a whitespace.
 **Before**
 
 ```kt
-/**Short comment.*/
-fun foo()
-
-/**
- *Very long
- *comment.
- */
-fun bar()
+/**Pass on user behavior.*/
+fun report()
 ```
 
 **After**
 
 ```kt
-/** Short comment. */
-fun foo()
-
-/**
- * Very long
- * comment.
- */
-fun bar()
+/** Pass on user behavior. */
+fun report()
 ```
 
 ### Block comment line trimming
@@ -641,23 +718,21 @@ Prohibits empty first and last lines in code blocks.
 **Before**
 
 ```kt
-fun foo() {
+override fun onReceive(message: String?) {
 
-    if (bar) {
-
-        baz()
+    if (message != null) {
+        messages += message
 
     }
-
 }
 ```
 
 **After**
 
 ```kt
-fun foo() {
-    if (bar) {
-        baz()
+override fun onReceive(message: String?) {
+    if (message != null) {
+        messages += message
     }
 }
 ```
@@ -685,19 +760,19 @@ Prohibits empty line between switch-case entries.
 **Before**
 
 ```kt
-when (foo) {
-    true -> bar()
+when {
+    event.date > now -> createEvent(event)
 
-    false -> { baz() }
+    else -> throw IllegalStateException()
 }
 ```
 
 **After**
 
 ```kt
-when (foo) {
-    true -> bar()
-    false -> { baz() }
+when {
+    event.date > now -> createEvent(event)
+    else -> throw IllegalStateException()
 }
 ```
 
@@ -714,7 +789,6 @@ Prohibits consecutive blank lines in block comments.
   *
   * very long comment
   */
-fun foo()
 ```
 
 **After**
@@ -725,7 +799,6 @@ fun foo()
   *
   * very long comment
   */
-fun foo()
 ```
 
 ### Empty code block wrapping
@@ -735,14 +808,14 @@ Empty code blocks should not contain any other characters in between the braces.
 **Before**
 
 ```kt
-fun foo() {
+fun main() {
 }
 ```
 
 **After**
 
 ```kt
-fun foo() {}
+fun main() {}
 ```
 
 ### Empty comment line joining
@@ -773,18 +846,20 @@ Prohibits consecutive blank lines.
 **Before**
 
 ```kt
-foo()
+val name = "Alice"
+val age = 30
 
 
-bar()
+val user = User(name, age)
 ```
 
 **After**
 
 ```kt
-foo()
+val name = "Alice"
+val age = 30
 
-bar()
+val user = User(name, age)
 ```
 
 ### File initial line trimming
@@ -795,15 +870,15 @@ The first line of a file cannot be a blank line.
 
 ```kt
 
-package foo.bar
+package com.test
 
-baz()
+fun test() {}
 ```
 
 **After**
 
 ```kt
-package foo.bar
+package com.test
 
-baz()
+fun test() {}
 ```

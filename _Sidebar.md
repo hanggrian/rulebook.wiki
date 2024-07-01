@@ -4,17 +4,20 @@
 **Rules**
 
 - [[Block tag description punctuation|Rules#block-tag-description-punctuation]]
-- [[Control flow multiline bracing|Rules#control-flow-multiline-bracing]]
 - [[Error subclass throwing|Rules#error-subclass-throwing]]
 - [[File size limitation|Rules#file-size-limitation]]
-- [[Function single expression|Rules#function-single-expression]]
 - [[If statement flattening|Rules#if-statement-flattening]]
 - [[Kotlin API priority|Rules#kotlin-api-priority]]
+- [[Multiline assignment breaking|Rules#multiline-assignment-breaking]]
+- [[Multiline collection comma trailing|Rules#multiline-collection-comma-trailing]]
+- [[Multiline control flow bracing|Rules#multiline-control-flow-bracing]]
+- [[Multiline parameter comma trailing|Rules#multiline-parameter-comma-trailing]]
 - [[Operand structural equality|Rules#operand-structural-equality]]
 - [[Qualifier consistency|Rules#qualifier-consistency]]
+- [[Single statement declaration|Rules#single-statement-declaration]]
 - [[String single quotation|Rules#string-single-quotation]]
 - [[TODO comment styling|Rules#todo-comment-styling]]
-- [[Utility class instance hiding|Rules#utility-class-instance-hiding]]
+- [[Utility class constructor hiding|Rules#utility-class-constructor-hiding]]
 - **Layout**
   - [[Class organization|Rules#class-organization]]
   - [[Inner class position|Rules#inner-class-position]]
