@@ -3,21 +3,22 @@
 
 **Rules**
 
-- [[Block tag description punctuation|Rules#block-tag-description-punctuation]]
-- [[Error subclass throwing|Rules#error-subclass-throwing]]
+- [[Assignment wrapping|Rules#assignment-wrapping]]
+- [[Block tag punctuation|Rules#block-tag-punctuation]]
+- [[Control flow bracing|Rules#control-flow-bracing]]
 - [[File size limitation|Rules#file-size-limitation]]
-- [[If statement flattening|Rules#if-statement-flattening]]
+- [[If flattening|Rules#if-flattening]]
 - [[Kotlin API priority|Rules#kotlin-api-priority]]
-- [[Multiline assignment breaking|Rules#multiline-assignment-breaking]]
-- [[Multiline collection comma trailing|Rules#multiline-collection-comma-trailing]]
-- [[Multiline control flow bracing|Rules#multiline-control-flow-bracing]]
-- [[Multiline parameter comma trailing|Rules#multiline-parameter-comma-trailing]]
-- [[Operand structural equality|Rules#operand-structural-equality]]
 - [[Qualifier consistency|Rules#qualifier-consistency]]
-- [[Single statement declaration|Rules#single-statement-declaration]]
+- [[Statement isolation|Rules#statement-isolation]]
 - [[String single quotation|Rules#string-single-quotation]]
 - [[TODO comment styling|Rules#todo-comment-styling]]
+- [[Trailing comma insertion|Rules#trailing-comma-insertion]]
 - [[Utility class constructor hiding|Rules#utility-class-constructor-hiding]]
+- **Error**
+  - [[Exception extending|Rules#exception-extending]]
+  - [[Exception subclass catching|Rules#exception-subclass-catching]]
+  - [[Exception subclass throwing|Rules#exception-subclass-throwing]]
 - **Layout**
   - [[Class organization|Rules#class-organization]]
   - [[Inner class position|Rules#inner-class-position]]
@@ -28,23 +29,23 @@
   - [[Generics name whitelisting|Rules#generics-name-whitelisting]]
   - [[Identifier name blacklisting|Rules#identifier-name-blacklisting]]
 - **Whitespace**
-  - [[Block comment spacing|Rules#block-comment-spacing]]
+  - [[Block comment line joining|Rules#block-comment-line-joining]]
   - [[Block comment line trimming|Rules#block-comment-line-trimming]]
+  - [[Block comment spacing|Rules#block-comment-spacing]]
   - [[Block tag initial line spacing|Rules#block-tag-initial-line-spacing]]
   - [[Code block line trimming|Rules#code-block-line-trimming]]
+  - [[Comment line joining|Rules#comment-line-joining]]
+  - [[Comment line trimming|Rules#comment-line-trimming]]
   - [[Comment spacing|Rules#comment-spacing]]
-  - [[Conditional branch line wrapping|Rules#conditional-branch-line-wrapping]]
-  - [[Empty block comment line joining|Rules#empty-block-comment-line-joining]]
-  - [[Empty code block wrapping|Rules#empty-code-block-wrapping]]
-  - [[Empty comment line joining|Rules#empty-comment-line-joining]]
-  - [[Empty line joining|Rules#empty-line-joining]]
+  - [[Conditional branch line joining|Rules#conditional-branch-line-joining]]
+  - [[Declaration line spacing|Rules#declaration-line-spacing]]
+  - [[Empty code block conciseness|Rules#empty-code-block-conciseness]]
   - [[File initial line trimming|Rules#file-initial-line-trimming]]
 
 **Rationales**
 
 - [[Unnecessary imports|Rationales#unnecessary-imports]]
 - [[Descriptive identifier|Rationales#descriptive-identifier]]
-- [[Confusing equality|Rationales#confusing-equality]]
 - [[Put overridden methods last|Rationales#put-overridden-methods-last]]
 - **Unnecessary blank lines**
   - [[Trim source file|Rationales#trim-source-file]]

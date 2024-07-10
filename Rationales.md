@@ -59,20 +59,6 @@ collection of `indices` (the keys are the remaining values).
 > }
 > ```
 
-### Confusing equality
-
-Referential equality is checked with the `===` operator (and its negated form
-`!==`). However, they are not common and provide [no benefits](https://kotlinlang.org/docs/equality.html#structural-equality)
-when comparing to a null value. Moreover, it could be easily mistaken for the
-strict equality operator of JavaScript, which has a different purpose.
-
-```js
-if (this === other) {
-    // In JavaScript, this checks
-    // if both objects have the same value and type.
-}
-```
-
 ### Put overridden methods last
 
 When a class is overriding `toString`, `hashCode`, or `equals`, it is

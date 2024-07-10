@@ -1,4 +1,27 @@
-### Block tag description punctuation
+### Assignment wrapping
+
+Assignments that span multiple lines should be broken after the operator.
+
+**Before**
+
+```kt
+val message = buildString {
+    append("Hello, ")
+    append("World!")
+}
+```
+
+**After**
+
+```kt
+val message =
+    buildString {
+        append("Hello, ")
+        append("World!")
+    }
+```
+
+### Block tag punctuation
 
 Description of certain block tags, if present, should end with a period.
 
@@ -33,24 +56,31 @@ fun add(num: Int): Int
 >
 >     Key | Default value
 >     --- | ---
->     `BlockTagDescriptionPunctuation#blockTags` | @param, @return
+>     `BlockTagPunctuation#blockTags` | @param, @return
 > </details>
 
-### Error subclass throwing
+### Control flow bracing
 
-Do not throw `Exception`, `Error` or `Throwable` because it is ambiguous and
-could be caught by any catch block.
+Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
+statements.
 
 **Before**
 
 ```kt
-throw Exception()
+if (validateCart(cart))
+    processPayment(credentials)
+else
+    showError()
 ```
 
 **After**
 
 ```kt
-throw IllegalStateException()
+if (validateCart(cart)) {
+    processPayment(credentials)
+} else {
+    showError()
+}
 ```
 
 ### File size limitation
@@ -116,7 +146,7 @@ fun delete(articleId: Int) { /*...*/ }
 >     `rulebook-limit-file-size` | 1.000
 > </details>
 
-### If statement flattening
+### If flattening
 
 If a block has only single if statement and the content is at least 2
 statements, it should be inverted to avoid nesting and unnecessary indentation.
@@ -162,121 +192,6 @@ val names = java.util.ArrayList<String>()
 val names = ArrayList<String>()
 ```
 
-### Multiline assignment breaking
-
-Assignments that span multiple lines should be broken after the operator.
-
-**Before**
-
-```kt
-val message = buildString {
-    append("Hello, ")
-    append("World!")
-}
-```
-
-**After**
-
-```kt
-val message =
-    buildString {
-        append("Hello, ")
-        append("World!")
-    }
-```
-
-### Multiline collection comma trailing
-
-Insert trailing comma in multiline collection declarations.
-
-**Before**
-
-```kt
-val names =
-    listOf(
-        "Alice",
-        "Bob"
-    )
-```
-
-**After**
-
-```kt
-val names =
-    listOf(
-        "Alice",
-        "Bob",
-    )
-```
-
-### Multiline control flow bracing
-
-Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
-statements.
-
-**Before**
-
-```kt
-if (validateCart(cart))
-    processPayment(credentials)
-else
-    showError()
-```
-
-**After**
-
-```kt
-if (validateCart(cart)) {
-    processPayment(credentials)
-} else {
-    showError()
-}
-```
-
-### Multiline parameter comma trailing
-
-Insert trailing comma in multiline parameter declarations. This rule applies to
-both declaration and invocation sites.
-
-**Before**
-
-```kt
-fun checkInventory(
-    item: String,
-    quantity: Int
-)
-```
-
-**After**
-
-```kt
-fun checkInventory(
-    item: String,
-    quantity: Int,
-)
-```
-
-### Operand structural equality
-
-Enforces that structural equality will always be used instead of referential
-equality.
-
-**Before**
-
-```kt
-if (existingOrder === newOrder) {
-    cancelOrder(existingOrder)
-}
-```
-
-**After**
-
-```kt
-if (existingOrder == newOrder) {
-    cancelOrder(existingOrder)
-}
-```
-
 ### Qualifier consistency
 
 Prohibits redundant qualifier, that is, a reference to a class or method that is
@@ -298,9 +213,9 @@ import java.io.FileInputStream
 fun read(stream: FileInputStream)
 ```
 
-### Single statement declaration
+### Statement isolation
 
-Do not join statements in a single line.
+Compound statements are not allowed.
 
 **Before**
 
@@ -317,7 +232,7 @@ val y = 0
 
 ### String single quotation
 
-Unless the string contains single quotes, use single quotes for string.
+Unless the string contains a single quote, use single quotes for string.
 
 **Before**
 
@@ -351,6 +266,29 @@ TODO comment keywords should be uppercase and followed by exactly one space.
 // FIXME memory leak
 ```
 
+### Trailing comma insertion
+
+Put trailing comma in the last element of multiline declaration and invocation
+sites.
+
+**Before**
+
+```kt
+fun checkInventory(
+    item: String,
+    quantity: Int
+)
+```
+
+**After**
+
+```kt
+fun checkInventory(
+    item: String,
+    quantity: Int,
+)
+```
+
 ### Utility class constructor hiding
 
 Utility classes should not have a public constructor to prevent instantiation.
@@ -375,6 +313,66 @@ public class Lists {
         return Arrays.asList(elements);
     }
 }
+```
+
+## Error
+
+### Exception extending
+
+Use `Exception` as superclass of custom exceptions. Most applications should not
+extend `Error` or `Throwable`.
+
+**Before**
+
+```kt
+class ConfigurationException : Throwable()
+```
+
+**After**
+
+```kt
+class ConfigurationException : Exception()
+```
+
+### Exception subclass catching
+
+Catch specific exception subclass instead of the generic `Throwable`,
+`Exception` or `Error`.
+
+**Before**
+
+```kt
+try {
+    unsafeOperation()
+} catch (e: Throwable) {
+    e.printStackTrace()
+}
+```
+
+**After**
+
+```kt
+try {
+    unsafeOperation()
+} catch (e: Exception) {
+    e.printStackTrace()
+}
+```
+
+### Exception subclass throwing
+
+Throw a narrower exception type instead of `Exception`, `Error` or `Throwable`.
+
+**Before**
+
+```kt
+throw Exception()
+```
+
+**After**
+
+```kt
+throw IllegalStateException()
 ```
 
 ## Layout
@@ -641,23 +639,29 @@ val people: List<Person>
 
 ## Whitespace
 
-### Block comment spacing
+### Block comment line joining
 
-Ensures that block comments starts and ends with a whitespace. In multiline
-comments, each line after the asterisk should be indented by a whitespace.
+Prohibits consecutive blank lines in block comments.
 
 **Before**
 
 ```kt
-/**Pass on user behavior.*/
-fun report()
+/**
+  * This is a
+  *
+  *
+  * very long comment
+  */
 ```
 
 **After**
 
 ```kt
-/** Pass on user behavior. */
-fun report()
+/**
+  * This is a
+  *
+  * very long comment
+  */
 ```
 
 ### Block comment line trimming
@@ -682,6 +686,25 @@ Block comments should not start or end with a blank line.
  * AUTHOR: John Doe
  * LICENSE: Apache 2.0
  */
+```
+
+### Block comment spacing
+
+Ensures that block comments starts and ends with a whitespace. In multiline
+comments, each line after the asterisk should be indented by a whitespace.
+
+**Before**
+
+```kt
+/**Pass on user behavior.*/
+fun report()
+```
+
+**After**
+
+```kt
+/** Pass on user behavior. */
+fun report()
 ```
 
 ### Block tag initial line spacing
@@ -737,6 +760,47 @@ override fun onReceive(message: String?) {
 }
 ```
 
+### Comment line joining
+
+Prohibits consecutive blank lines in comments.
+
+**Before**
+
+```kt
+// This is a
+//
+//
+// very long comment
+```
+
+**After**
+
+```kt
+// This is a
+//
+// very long comment
+```
+
+### Comment line trimming
+
+Prohibits empty first and last lines in EOL comments.
+
+**Before**
+
+```kt
+//
+// This is a
+// multiline comment
+//
+```
+
+**After**
+
+```kt
+// This is a
+// multiline comment
+```
+
 ### Comment spacing
 
 End-of-file comments should be begin with a whitespace.
@@ -753,7 +817,7 @@ End-of-file comments should be begin with a whitespace.
 // This is a comment
 ```
 
-### Conditional branch line wrapping
+### Conditional branch line joining
 
 Prohibits empty line between switch-case entries.
 
@@ -776,32 +840,30 @@ when {
 }
 ```
 
-### Empty block comment line joining
+### Declaration line spacing
 
-Prohibits consecutive blank lines in block comments.
+Class, function and property declarations should be separated by a blank line.
 
 **Before**
 
 ```kt
-/**
-  * This is a
-  *
-  *
-  * very long comment
-  */
+interface Vehicle {
+    fun start() {}
+    fun stop() {}
+}
 ```
 
 **After**
 
 ```kt
-/**
-  * This is a
-  *
-  * very long comment
-  */
+interface Vehicle {
+    fun start() {}
+
+    fun stop() {}
+}
 ```
 
-### Empty code block wrapping
+### Empty code block conciseness
 
 Empty code blocks should not contain any other characters in between the braces.
 
@@ -816,50 +878,6 @@ fun main() {
 
 ```kt
 fun main() {}
-```
-
-### Empty comment line joining
-
-Prohibits consecutive blank lines in comments.
-
-**Before**
-
-```kt
-// This is a
-//
-//
-// very long comment
-```
-
-**After**
-
-```kt
-// This is a
-//
-// very long comment
-```
-
-### Empty line joining
-
-Prohibits consecutive blank lines.
-
-**Before**
-
-```kt
-val name = "Alice"
-val age = 30
-
-
-val user = User(name, age)
-```
-
-**After**
-
-```kt
-val name = "Alice"
-val age = 30
-
-val user = User(name, age)
 ```
 
 ### File initial line trimming
