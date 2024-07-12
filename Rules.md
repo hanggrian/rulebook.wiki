@@ -83,6 +83,34 @@ if (validateCart(cart)) {
 }
 ```
 
+### Else flattening
+
+If a block ends with if-else and the if block has a return or throw statement,
+the else block can be lifted.
+
+**Before**
+
+```kt
+fun park(car: Car) {
+    if (car.isParked()) {
+        return
+    } else {
+        findParking(car)
+    }
+}
+```
+
+**After**
+
+```kt
+fun park(car: Car) {
+    if (car.isParked()) {
+        return
+    }
+    findParking(car)
+}
+```
+
 ### File size limitation
 
 Files should not be longer than 1.000 lines of code. If a file exceeds the
@@ -148,7 +176,7 @@ fun delete(articleId: Int) { /*...*/ }
 
 ### If flattening
 
-If a block has only single if statement and the content is at least 2
+If a block ends with single if statement and the content is at least 2
 statements, it should be inverted to avoid nesting and unnecessary indentation.
 
 **Before**
@@ -192,6 +220,22 @@ val names = java.util.ArrayList<String>()
 val names = ArrayList<String>()
 ```
 
+### Null structural equality
+
+Use structural equality when comparing object to a null value.
+
+**Before**
+
+```kt
+instance.takeUnless { it === null }
+```
+
+**After**
+
+```kt
+instance.takeUnless { it == null }
+```
+
 ### Qualifier consistency
 
 Prohibits redundant qualifier, that is, a reference to a class or method that is
@@ -213,7 +257,7 @@ import java.io.FileInputStream
 fun read(stream: FileInputStream)
 ```
 
-### Statement isolation
+### Statement wrapping
 
 Compound statements are not allowed.
 
@@ -244,6 +288,27 @@ print("Hello, World!")
 
 ```py
 print('Hello, World!')
+```
+
+### Switch multiple branching
+
+If a switch statement has single branch, it should be replaced with an if
+statement.
+
+**Before**
+
+```kt
+when (token) {
+    is Token.ValueToken -> callback(token)
+}
+```
+
+**After**
+
+```kt
+if (token is Token.ValueToken) {
+    callback(token)
+}
 ```
 
 ### TODO comment styling
@@ -637,6 +702,23 @@ val people: List<Person>
 >     `bad-names` | integer, string
 > </details>
 
+### Property name Java interoperability
+
+Kotlin field definitions that are Boolean types should be prefixed with `is`.
+Otherwise, the compiler will generate a getter method with `get` prefix.
+
+**Before**
+
+```kt
+val active: Boolean // translates to getActive()
+```
+
+**After**
+
+```kt
+val isActive: Boolean // translates to isActive()
+```
+
 ## Whitespace
 
 ### Block comment line joining
@@ -734,6 +816,29 @@ fun abs(number: Int): Int
 fun abs(number: Int): Int
 ```
 
+### Case line joining
+
+Prohibits empty line between switch-case entries.
+
+**Before**
+
+```kt
+when {
+    event.date > now -> createEvent(event)
+
+    else -> throw IllegalStateException()
+}
+```
+
+**After**
+
+```kt
+when {
+    event.date > now -> createEvent(event)
+    else -> throw IllegalStateException()
+}
+```
+
 ### Code block line trimming
 
 Prohibits empty first and last lines in code blocks.
@@ -815,29 +920,6 @@ End-of-file comments should be begin with a whitespace.
 
 ```kt
 // This is a comment
-```
-
-### Conditional branch line joining
-
-Prohibits empty line between switch-case entries.
-
-**Before**
-
-```kt
-when {
-    event.date > now -> createEvent(event)
-
-    else -> throw IllegalStateException()
-}
-```
-
-**After**
-
-```kt
-when {
-    event.date > now -> createEvent(event)
-    else -> throw IllegalStateException()
-}
 ```
 
 ### Declaration line spacing

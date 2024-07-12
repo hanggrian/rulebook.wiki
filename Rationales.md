@@ -1,18 +1,4 @@
-### Unnecessary imports
-
-Kotlin supports full Java interoperability by automatically [converting platform types](https://kotlinlang.org/docs/java-interop.html#mapped-types)
-during compilation. This means that `java.util.List` is equivalent to
-`kotlin.collections.List` (or `MutableList`). However, Java's default imports
-are only `java.lang.*`, so `java.util.List` would have to be declared. With
-Kotlin types, the import line can be omitted.
-
-```kt
-import java.util.List
-
-val list: List<String> = listOf(1, 2, 3)
-```
-
-### Descriptive identifier
+### Confusing identifier
 
 When declaring objects in a limited scope, it is tempting to use simple names
 based on their type. In fact, they are usually recommendations given by the IDE.
@@ -59,7 +45,7 @@ collection of `indices` (the keys are the remaining values).
 > }
 > ```
 
-### Put overridden methods last
+### Distracting method
 
 When a class is overriding `toString`, `hashCode`, or `equals`, it is
 recommended to place them at the end of the class. They are often unrelated to
@@ -86,9 +72,38 @@ class Robot {
 }
 ```
 
-## Unnecessary blank lines
+### Unnecessary branching
 
-### Trim blank lines
+When a `when` expression has only one branch, it is recommended to use an `if`.
+
+```kt
+if (token is Token.ValueToken) {
+    callback(token)
+}
+```
+
+## Blank lines
+
+### Disjointed branches
+
+Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements)
+when a branch is multiline. However, vertical spacing is not necessary because
+the branches are already horizontally indented.
+
+```kt
+when (token) {
+    is Token.ValueToken -> callback(token)
+
+    Token.LBRACE -> {
+        // ...
+    }
+
+    else ->
+        throw IllegalStateException("Unexpected token: $token")
+}
+```
+
+### Unnecessary padding
 
 Code block, source file and comment lines should not have leading or trailing
 blank lines. However, the final line of a source file should have exactly one
@@ -111,24 +126,5 @@ class Robot {
 
     }
 
-}
-```
-
-### Wrap control flow branches
-
-Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements)
-when a branch is multiline. However, vertical spacing is not necessary because
-the branches are already horizontally indented.
-
-```kt
-when (token) {
-    is Token.ValueToken -> callback(token)
-
-    Token.LBRACE -> {
-        // ...
-    }
-
-    else ->
-        throw IllegalStateException("Unexpected token: $token")
 }
 ```
