@@ -59,58 +59,6 @@ fun add(num: Int): Int
 >     `BlockTagPunctuation#blockTags` | @param, @return
 > </details>
 
-### Control flow bracing
-
-Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
-statements.
-
-**Before**
-
-```kt
-if (validateCart(cart))
-    processPayment(credentials)
-else
-    showError()
-```
-
-**After**
-
-```kt
-if (validateCart(cart)) {
-    processPayment(credentials)
-} else {
-    showError()
-}
-```
-
-### Else flattening
-
-If a block ends with if-else and the if block has a return or throw statement,
-the else block can be lifted.
-
-**Before**
-
-```kt
-fun park(car: Car) {
-    if (car.isParked()) {
-        return
-    } else {
-        findParking(car)
-    }
-}
-```
-
-**After**
-
-```kt
-fun park(car: Car) {
-    if (car.isParked()) {
-        return
-    }
-    findParking(car)
-}
-```
-
 ### File size limitation
 
 Files should not be longer than 1.000 lines of code. If a file exceeds the
@@ -173,34 +121,6 @@ fun delete(articleId: Int) { /*...*/ }
 >     --- | ---
 >     `rulebook-limit-file-size` | 1.000
 > </details>
-
-### If flattening
-
-If a block ends with single if statement and the content is at least 2
-statements, it should be inverted to avoid nesting and unnecessary indentation.
-
-**Before**
-
-```kt
-fun login(user: User) {
-    if (!isLoggedIn(user)) {
-        updateProfile(user)
-        displayDashboard()
-    }
-}
-```
-
-**After**
-
-```kt
-fun login(user: User) {
-    if (isLoggedIn(user)) {
-        return
-    }
-    updateProfile(user)
-    displayDashboard()
-}
-```
 
 ### Kotlin API priority
 
@@ -290,27 +210,6 @@ print("Hello, World!")
 print('Hello, World!')
 ```
 
-### Switch multiple branching
-
-If a switch statement has single branch, it should be replaced with an if
-statement.
-
-**Before**
-
-```kt
-when (token) {
-    is Token.ValueToken -> callback(token)
-}
-```
-
-**After**
-
-```kt
-if (token is Token.ValueToken) {
-    callback(token)
-}
-```
-
 ### TODO comment styling
 
 TODO comment keywords should be uppercase and followed by exactly one space.
@@ -377,6 +276,142 @@ public class Lists {
     public static List<String> of(String... elements) {
         return Arrays.asList(elements);
     }
+}
+```
+
+## Control
+
+### Control flow bracing
+
+Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
+statements.
+
+**Before**
+
+```kt
+if (validateCart(cart))
+    processPayment(credentials)
+else
+    showError()
+```
+
+**After**
+
+```kt
+if (validateCart(cart)) {
+    processPayment(credentials)
+} else {
+    showError()
+}
+```
+
+### Default flattening
+
+If every branch of a switch statement has a return or throw statement, the
+default branch can be lifted.
+
+**Before**
+
+```kt
+fun park(car: Car) {
+    when {
+        car.isMoving() -> throw IllegalStateException()
+        car.isParked() -> return
+        else -> findParking(car)
+    }
+}
+```
+
+**After**
+
+```kt
+fun park(car: Car) {
+    when {
+        car.isMoving() -> throw IllegalStateException()
+        car.isParked() -> return
+    }
+    findParking(car)
+}
+```
+
+### Else flattening
+
+When every if and else-if block has a return or throw statement, the else block
+can be lifted.
+
+**Before**
+
+```kt
+fun park(car: Car) {
+    if (car.isMoving()) {
+        throw IllegalStateException()
+    } else if (car.isParked()) {
+        return
+    } else {
+        findParking(car)
+    }
+}
+```
+
+**After**
+
+```kt
+fun park(car: Car) {
+    if (car.isMoving()) {
+        throw IllegalStateException()
+    } else if (car.isParked()) {
+        return
+    }
+    findParking(car)
+}
+```
+
+### If-else flattening
+
+If a block ends with single if statement and the content is at least 2
+statements, it should be inverted to avoid nesting and unnecessary indentation.
+
+**Before**
+
+```kt
+fun login(user: User) {
+    if (!isLoggedIn(user)) {
+        updateProfile(user)
+        displayDashboard()
+    }
+}
+```
+
+**After**
+
+```kt
+fun login(user: User) {
+    if (isLoggedIn(user)) {
+        return
+    }
+    updateProfile(user)
+    displayDashboard()
+}
+```
+
+### Switch multiple branching
+
+If a switch statement has single branch, it should be replaced with an if
+statement.
+
+**Before**
+
+```kt
+when (token) {
+    is Token.ValueToken -> callback(token)
+}
+```
+
+**After**
+
+```kt
+if (token is Token.ValueToken) {
+    callback(token)
 }
 ```
 
