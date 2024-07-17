@@ -1,26 +1,3 @@
-### Assignment wrapping
-
-Assignments that span multiple lines should be broken after the operator.
-
-**Before**
-
-```kt
-val message = buildString {
-    append("Hello, ")
-    append("World!")
-}
-```
-
-**After**
-
-```kt
-val message =
-    buildString {
-        append("Hello, ")
-        append("World!")
-    }
-```
-
 ### Block tag punctuation
 
 Description of certain block tags, if present, should end with a period.
@@ -175,23 +152,6 @@ fun read(stream: java.io.FileInputStream)
 import java.io.FileInputStream
 
 fun read(stream: FileInputStream)
-```
-
-### Statement wrapping
-
-Compound statements are not allowed.
-
-**Before**
-
-```kt
-val x = 0; val y = 0
-```
-
-**After**
-
-```kt
-val x = 0
-val y = 0
 ```
 
 ### String single quotation
@@ -475,7 +435,7 @@ throw Exception()
 throw IllegalStateException()
 ```
 
-## Layout
+## Location
 
 ### Class organization
 
@@ -756,6 +716,29 @@ val isActive: Boolean // translates to isActive()
 
 ## Whitespace
 
+### Assignment wrapping
+
+Assignments that span multiple lines should be broken after the operator.
+
+**Before**
+
+```kt
+val message = buildString {
+    append("Hello, ")
+    append("World!")
+}
+```
+
+**After**
+
+```kt
+val message =
+    buildString {
+        append("Hello, ")
+        append("World!")
+    }
+```
+
 ### Block comment line joining
 
 Prohibits consecutive blank lines in block comments.
@@ -980,6 +963,28 @@ interface Vehicle {
 }
 ```
 
+### Elvis wrapping
+
+In a multiline statement, the elvis operator should be separated into a new line
+instead of trailing the statement.
+
+**Before**
+
+```kt
+val name =
+    user.name
+        .takeIf { it.isNotBlank() } ?: "Unknown"
+```
+
+**After**
+
+```kt
+val name =
+    user.name
+        .takeIf { it.isNotBlank() }
+        ?: "Unknown"
+```
+
 ### Empty code block conciseness
 
 Empty code blocks should not contain any other characters in between the braces.
@@ -1016,4 +1021,21 @@ fun test() {}
 package com.test
 
 fun test() {}
+```
+
+### Statement wrapping
+
+Compound statements are not allowed.
+
+**Before**
+
+```kt
+val x = 0; val y = 0
+```
+
+**After**
+
+```kt
+val x = 0
+val y = 0
 ```

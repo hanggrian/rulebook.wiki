@@ -74,12 +74,28 @@ class Robot {
 
 ### Unnecessary branching
 
-When a `when` expression has only one branch, it is recommended to use an `if`.
+`when` statement are useful to replace `if-else` statements when there are
+multiple branches. In a single branch, it is recommended to use an `if`
+statement.
 
 ```kt
 if (token is Token.ValueToken) {
     callback(token)
 }
+```
+
+### Trailing elvis
+
+The elvis operator `?:` is used to provide a default value when the left-hand
+side is `null`. In a multiline statement, it is easy to miss the operator at the
+end of the column.
+
+```kt
+val bananas =
+    fruits
+        .filter { it.type == BANANA }
+        .takeUnless { it.isEmpty() }
+        ?: return
 ```
 
 ## Blank lines
