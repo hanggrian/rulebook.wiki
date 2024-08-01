@@ -11,7 +11,7 @@
 - [[String single quotation|Rules#string-single-quotation]]
 - [[TODO comment styling|Rules#todo-comment-styling]]
 - [[Trailing comma insertion|Rules#trailing-comma-insertion]]
-- [[Utility class constructor hiding|Rules#utility-class-constructor-hiding]]
+- [[Utility class instance hiding|Rules#utility-class-instance-hiding]]
 - **Control**
   - [[Control flow bracing|Rules#control-flow-bracing]]
   - [[Default flattening|Rules#default-flattening]]
@@ -25,6 +25,7 @@
 - **Layout**
   - [[Class organization|Rules#class-organization]]
   - [[Inner class position|Rules#inner-class-position]]
+  - [[Overload function position|Rules#overload-function-position]]
   - [[Special function position|Rules#special-function-position]]
 - **Name**
   - [[Class name acronym capitalization|Rules#class-name-acronym-capitalization]]

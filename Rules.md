@@ -213,9 +213,10 @@ fun checkInventory(
 )
 ```
 
-### Utility class constructor hiding
+### Utility class instance hiding
 
-Utility classes should not have a public constructor to prevent instantiation.
+Utility classes should have a final modifier and a private constructor to
+prevent instantiation.
 
 **Before**
 
@@ -230,7 +231,7 @@ public class Lists {
 **After**
 
 ```java
-public class Lists {
+public final class Lists {
     private Lists() {}
 
     public static List<String> of(String... elements) {
@@ -500,6 +501,30 @@ class Article(title: String, content: String, author: Author) {
 
     class Author(name: String, email: String)
 }
+```
+
+### Overload function position
+
+Place overloaded functions next to each other.
+
+**Before**
+
+```kt
+fun sum(a: Int, b: Int): Int = a + b
+
+fun times(a: Int, b: Int): Int = a * b
+
+fun sum(a: Int, b: Int, c: Int): Int = a + b + c
+```
+
+**After**
+
+```kt
+fun sum(a: Int, b: Int): Int = a + b
+
+fun sum(a: Int, b: Int, c: Int): Int = a + b + c
+
+fun times(a: Int, b: Int): Int = a * b
 ```
 
 ### Special function position
