@@ -336,9 +336,11 @@ statements, it should be inverted to avoid nesting and unnecessary indentation.
 
 ```kt
 fun login(user: User) {
-    if (!isLoggedIn(user)) {
-        updateProfile(user)
-        displayDashboard()
+    if (user.isValid()) {
+        if (!isLoggedIn(user)) {
+            updateProfile(user)
+            displayDashboard()
+        }
     }
 }
 ```
@@ -347,6 +349,9 @@ fun login(user: User) {
 
 ```kt
 fun login(user: User) {
+    if (!user.isValid()) {
+        return
+    }
     if (isLoggedIn(user)) {
         return
     }
@@ -393,31 +398,6 @@ class ConfigurationException : Throwable()
 
 ```kt
 class ConfigurationException : Exception()
-```
-
-### Exception subclass catching
-
-Catch specific exception subclass instead of the generic `Throwable`,
-`Exception` or `Error`.
-
-**Before**
-
-```kt
-try {
-    unsafeOperation()
-} catch (e: Throwable) {
-    e.printStackTrace()
-}
-```
-
-**After**
-
-```kt
-try {
-    unsafeOperation()
-} catch (e: Exception) {
-    e.printStackTrace()
-}
 ```
 
 ### Exception subclass throwing
@@ -701,25 +681,25 @@ val people: List<Person>
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_blacklist_identifier_names` | boolean, byte, char, double, float, int, long, short, string, list, set, map
+>     `rulebook_blacklist_identifier_names` | any, boolean, byte, char, double, float, int, long, short, string, array, list, set, map, collection, sequence
 >
 >   - Checkstyle
 >
 >     Key | Default value
 >     --- | ---
->     `IllegalIdentifierName#format` | integer, string, list, set, map
+>     `IllegalIdentifierName#format` | object, integer, string, array, list, set, map, collection
 >
 >   - CodeNarc
 >
 >     Key | Default value
 >     --- | ---
->     `IdentifierNameBlacklisting#names` | integer, string, list, set, map
+>     `IdentifierNameBlacklisting#names` | object, integer, string, array, list, set, map, collection
 >
 >   - Pylint
 >
 >     Key | Default value
 >     --- | ---
->     `bad-names` | integer, string
+>     `bad-names` | object, integer, string, array, list
 > </details>
 
 ### Property name Java interoperability

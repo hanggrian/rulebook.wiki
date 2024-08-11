@@ -20,7 +20,6 @@
   - [[Switch multiple branching|Rules#switch-multiple-branching]]
 - **Error**
   - [[Exception extending|Rules#exception-extending]]
-  - [[Exception subclass catching|Rules#exception-subclass-catching]]
   - [[Exception subclass throwing|Rules#exception-subclass-throwing]]
 - **Layout**
   - [[Class organization|Rules#class-organization]]
