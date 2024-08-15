@@ -22,7 +22,8 @@
   - [[Exception extending|Rules#exception-extending]]
   - [[Exception subclass throwing|Rules#exception-subclass-throwing]]
 - **Layout**
-  - [[Class organization|Rules#class-organization]]
+  - [[Block tag ordering|Rules#block-tag-ordering]]
+  - [[Class member ordering|Rules#class-member-ordering]]
   - [[Inner class position|Rules#inner-class-position]]
   - [[Overload function position|Rules#overload-function-position]]
   - [[Special function position|Rules#special-function-position]]
@@ -43,10 +44,11 @@
   - [[Comment line joining|Rules#comment-line-joining]]
   - [[Comment line trimming|Rules#comment-line-trimming]]
   - [[Comment spacing|Rules#comment-spacing]]
-  - [[Declaration line spacing|Rules#declaration-line-spacing]]
   - [[Elvis wrapping|Rules#elvis-wrapping]]
   - [[Empty code block conciseness|Rules#empty-code-block-conciseness]]
   - [[File initial line trimming|Rules#file-initial-line-trimming]]
+  - [[Infix parameter wrapping|Rules#infix-parameter-wrapping]]
+  - [[Member line spacing|Rules#member-line-spacing]]
   - [[Statement wrapping|Rules#statement-wrapping]]
 
 **Rationales**

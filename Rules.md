@@ -27,7 +27,7 @@ fun add(num: Int): Int
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_punctuated_block_tags` | @param, @return
+>     `rulebook_punctuated_block_tags` | @constructor, @receiver, @property, @param, @return
 >
 >   - Checkstyle
 >
@@ -418,7 +418,34 @@ throw IllegalStateException()
 
 ## Location
 
-### Class organization
+### Block tag ordering
+
+Block tags should be ordered in the following sequence: `@constructor`,
+`@receiver`, `@param`, `@property`, `@return`, `@throws`, `@see`.
+
+**Before**
+
+```kt
+/**
+ * @see User
+ * @return The user object.
+ * @param name The name of the user.
+ */
+fun createUser(name: String): User
+```
+
+**After**
+
+```kt
+/**
+ * @param name The name of the user.
+ * @return The user object.
+ * @see User
+ */
+fun createUser(name: String): User
+```
+
+### Class member ordering
 
 The class should be organized as follows: properties, initializer block,
 constructors and methods.
@@ -945,29 +972,6 @@ End-of-file comments should be begin with a whitespace.
 // This is a comment
 ```
 
-### Declaration line spacing
-
-Class, function and property declarations should be separated by a blank line.
-
-**Before**
-
-```kt
-interface Vehicle {
-    fun start() {}
-    fun stop() {}
-}
-```
-
-**After**
-
-```kt
-interface Vehicle {
-    fun start() {}
-
-    fun stop() {}
-}
-```
-
 ### Elvis wrapping
 
 In a multiline statement, the elvis operator should be separated into a new line
@@ -1026,6 +1030,58 @@ fun test() {}
 package com.test
 
 fun test() {}
+```
+
+### Infix parameter wrapping
+
+When breaking an infix function call, the operator should be placed at the end
+of the line.
+
+**Before**
+
+```kt
+val ages =
+    mapOf(
+        "Alice"
+            to 25,
+        "Bob"
+            to 30,
+    )
+```
+
+**After**
+
+```kt
+val ages =
+    mapOf(
+        "Alice" to
+            25,
+        "Bob" to
+            30,
+    )
+```
+
+### Member line spacing
+
+Class, function and property declarations should be separated by a blank line.
+
+**Before**
+
+```kt
+interface Vehicle {
+    fun start() {}
+    fun stop() {}
+}
+```
+
+**After**
+
+```kt
+interface Vehicle {
+    fun start() {}
+
+    fun stop() {}
+}
 ```
 
 ### Statement wrapping
