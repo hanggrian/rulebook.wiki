@@ -20,20 +20,23 @@ insert_final_newline = true
 indent_size = 4
 max_line_length = 100
 ij_kotlin_code_style_defaults = KOTLIN_OFFICIAL
-ij_kotlin_name_count_to_use_star_import = 2147483647
-ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
 ij_kotlin_packages_to_use_import_on_demand = unset
+ij_kotlin_name_count_to_use_star_import = 99
+ij_kotlin_name_count_to_use_star_import_for_members = 99
 ktlint_class_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = unset
 ktlint_function_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = unset
 ktlint_chain_method_rule_force_multiline_when_chain_operator_count_greater_or_equal_than = unset
 ```
 
-## Google Java Style
+## Sun Java Style
 
 ```ini
 [*.java]
 indent_size = 4
 max_line_length = 100
+ij_java_use_single_class_imports = true
+ij_java_class_count_to_use_import_on_demand = 99
+ij_java_names_count_to_use_import_on_demand = 99
 ```
 
 ## Groovy Style
@@ -42,6 +45,9 @@ max_line_length = 100
 [*.groovy]
 indent_size = 4
 max_line_length = 100
+ij_groovy_use_single_class_imports = true
+ij_groovy_class_count_to_use_import_on_demand = 99
+ij_groovy_names_count_to_use_import_on_demand = 99
 ```
 
 ## Python Style

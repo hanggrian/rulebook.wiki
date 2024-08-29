@@ -400,6 +400,31 @@ class ConfigurationException : Throwable()
 class ConfigurationException : Exception()
 ```
 
+### Exception subclass catching
+
+Catch specific exception subclass instead of the generic `Throwable`,
+`Exception` or `Error`.
+
+**Before**
+
+```java
+try {
+    unsafeOperation();
+} catch (Throwable e) {
+    e.printStackTrace();
+}
+```
+
+**After**
+
+```java
+try {
+    unsafeOperation();
+} catch (IOException | SQLException e) {
+    e.printStackTrace();
+}
+```
+
 ### Exception subclass throwing
 
 Throw a narrower exception type instead of `Exception`, `Error` or `Throwable`.
@@ -708,25 +733,25 @@ val people: List<Person>
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_blacklist_identifier_names` | any, boolean, byte, char, double, float, int, long, short, string, array, list, set, map, collection, sequence
+>     `rulebook_blacklist_identifier_names` | any, boolean, byte, char, double, float, int, integer, long, short, string, booleans, bytes, chars, doubles, floats, ints, integers, longs, shorts
 >
 >   - Checkstyle
 >
 >     Key | Default value
 >     --- | ---
->     `IllegalIdentifierName#format` | object, integer, string, array, list, set, map, collection
+>     `IllegalIdentifierName#format` | object, integer, string, integers, strings
 >
 >   - CodeNarc
 >
 >     Key | Default value
 >     --- | ---
->     `IdentifierNameBlacklisting#names` | object, integer, string, array, list, set, map, collection
+>     `IdentifierNameBlacklisting#names` | object, integer, string, integers, strings
 >
 >   - Pylint
 >
 >     Key | Default value
 >     --- | ---
->     `bad-names` | object, integer, string, array, list
+>     `bad-names` | object, integer, string, integers, strings
 > </details>
 
 ### Property name Java interoperability
