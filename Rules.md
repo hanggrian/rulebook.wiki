@@ -99,9 +99,9 @@ fun delete(articleId: Int) { /*...*/ }
 >     `rulebook-limit-file-size` | 1.000
 > </details>
 
-### Kotlin API priority
+### Kotlin type priority
 
-Do not call API from `java.*` when there are Kotlin equivalents.
+Do not use types from `java.*` when there are Kotlin equivalents.
 
 **Before**
 
@@ -140,18 +140,22 @@ already declared in import statement.
 
 **Before**
 
-```kt
-import java.io.FileInputStream
+```java
+import java.io.FileInputStream;
 
-fun read(stream: java.io.FileInputStream)
+public void read(stream: java.io.FileInputStream) {
+   use(stream);
+}
 ```
 
 **After**
 
-```kt
-import java.io.FileInputStream
+```java
+import java.io.FileInputStream;
 
-fun read(stream: FileInputStream)
+public void read(stream: FileInputStream) {
+   use(stream);
+}
 ```
 
 ### String single quotation
@@ -240,147 +244,6 @@ public final class Lists {
 }
 ```
 
-## Control
-
-### Control flow bracing
-
-Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
-statements.
-
-**Before**
-
-```kt
-if (validateCart(cart))
-    processPayment(credentials)
-else
-    showError()
-```
-
-**After**
-
-```kt
-if (validateCart(cart)) {
-    processPayment(credentials)
-} else {
-    showError()
-}
-```
-
-### Default flattening
-
-If every branch of a switch statement has a return or throw statement, the
-default branch can be lifted.
-
-**Before**
-
-```kt
-fun park(car: Car) {
-    when {
-        car.isMoving() -> throw IllegalStateException()
-        car.isParked() -> return
-        else -> findParking(car)
-    }
-}
-```
-
-**After**
-
-```kt
-fun park(car: Car) {
-    when {
-        car.isMoving() -> throw IllegalStateException()
-        car.isParked() -> return
-    }
-    findParking(car)
-}
-```
-
-### Else flattening
-
-When every if and else-if block has a return or throw statement, the else block
-can be lifted.
-
-**Before**
-
-```kt
-fun park(car: Car) {
-    if (car.isMoving()) {
-        throw IllegalStateException()
-    } else if (car.isParked()) {
-        return
-    } else {
-        findParking(car)
-    }
-}
-```
-
-**After**
-
-```kt
-fun park(car: Car) {
-    if (car.isMoving()) {
-        throw IllegalStateException()
-    } else if (car.isParked()) {
-        return
-    }
-    findParking(car)
-}
-```
-
-### If-else flattening
-
-If a block ends with single if statement and the content is at least 2
-statements, it should be inverted to avoid nesting and unnecessary indentation.
-
-**Before**
-
-```kt
-fun login(user: User) {
-    if (user.isValid()) {
-        if (!isLoggedIn(user)) {
-            updateProfile(user)
-            displayDashboard()
-        }
-    }
-}
-```
-
-**After**
-
-```kt
-fun login(user: User) {
-    if (!user.isValid()) {
-        return
-    }
-    if (isLoggedIn(user)) {
-        return
-    }
-    updateProfile(user)
-    displayDashboard()
-}
-```
-
-### Switch multiple branching
-
-If a switch statement has single branch, it should be replaced with an if
-statement.
-
-**Before**
-
-```kt
-when (token) {
-    is Token.ValueToken -> callback(token)
-}
-```
-
-**After**
-
-```kt
-if (token is Token.ValueToken) {
-    callback(token)
-}
-```
-
 ## Error
 
 ### Exception extending
@@ -441,7 +304,258 @@ throw Exception()
 throw IllegalStateException()
 ```
 
-## Location
+## Fold
+
+### Assignment wrapping
+
+Assignments that span multiple lines should be broken after the operator.
+
+**Before**
+
+```kt
+val message = buildString {
+    append("Hello, ")
+    append("World!")
+}
+```
+
+**After**
+
+```kt
+val message =
+    buildString {
+        append("Hello, ")
+        append("World!")
+    }
+```
+
+### Elvis wrapping
+
+In a multiline statement, the elvis operator should be separated into a new line
+instead of trailing the statement.
+
+**Before**
+
+```kt
+val name =
+    user.name
+        .takeIf { it.isNotBlank() } ?: "Unknown"
+```
+
+**After**
+
+```kt
+val name =
+    user.name
+        .takeIf { it.isNotBlank() }
+        ?: "Unknown"
+```
+
+### Empty code block unwrapping
+
+Empty code blocks should not contain any other characters in between the braces.
+
+**Before**
+
+```kt
+fun main() {
+}
+```
+
+**After**
+
+```kt
+fun main() {}
+```
+
+### Infix call wrapping
+
+When breaking an infix function call, the operator should be placed at the end
+of the line.
+
+**Before**
+
+```kt
+val ages =
+    mapOf(
+        "Alice"
+            to 25,
+        "Bob"
+            to 30,
+    )
+```
+
+**After**
+
+```kt
+val ages =
+    mapOf(
+        "Alice" to
+            25,
+        "Bob" to
+            30,
+    )
+```
+
+### Statement wrapping
+
+Compound statements are not allowed.
+
+**Before**
+
+```kt
+val x = 0; val y = 0
+```
+
+**After**
+
+```kt
+val x = 0
+val y = 0
+```
+
+## Flow
+
+### Control flow bracing
+
+Enforces the use of braces for multiline `if`, `else`, `for`, `while` and `do`
+statements.
+
+**Before**
+
+```kt
+if (validateCart(cart))
+    processPayment(credentials)
+else
+    showError()
+```
+
+**After**
+
+```kt
+if (validateCart(cart)) {
+    processPayment(credentials)
+} else {
+    showError()
+}
+```
+
+### Default denesting
+
+If every branch of a switch statement has a return or throw statement, the
+default branch can be lifted.
+
+**Before**
+
+```kt
+fun park(car: Car) {
+    when {
+        car.isMoving() -> throw IllegalStateException()
+        car.isParked() -> return
+        else -> findParking(car)
+    }
+}
+```
+
+**After**
+
+```kt
+fun park(car: Car) {
+    when {
+        car.isMoving() -> throw IllegalStateException()
+        car.isParked() -> return
+    }
+    findParking(car)
+}
+```
+
+### Else denesting
+
+When every if and else-if block has a return or throw statement, the else block
+can be lifted.
+
+**Before**
+
+```kt
+fun park(car: Car) {
+    if (car.isMoving()) {
+        throw IllegalStateException()
+    } else if (car.isParked()) {
+        return
+    } else {
+        findParking(car)
+    }
+}
+```
+
+**After**
+
+```kt
+fun park(car: Car) {
+    if (car.isMoving()) {
+        throw IllegalStateException()
+    } else if (car.isParked()) {
+        return
+    }
+    findParking(car)
+}
+```
+
+### If-else denesting
+
+If a block ends with single if statement and the content is at least 2
+statements, it should be inverted to avoid nesting and unnecessary indentation.
+
+**Before**
+
+```kt
+fun login(user: User) {
+    if (user.isValid()) {
+        if (!isLoggedIn(user)) {
+            updateProfile(user)
+            displayDashboard()
+        }
+    }
+}
+```
+
+**After**
+
+```kt
+fun login(user: User) {
+    if (!user.isValid()) {
+        return
+    }
+    if (isLoggedIn(user)) {
+        return
+    }
+    updateProfile(user)
+    displayDashboard()
+}
+```
+
+### Switch-case branching
+
+If a switch statement has single branch, it should be replaced with an if
+statement.
+
+**Before**
+
+```kt
+when (token) {
+    is Token.ValueToken -> callback(token)
+}
+```
+
+**After**
+
+```kt
+if (token is Token.ValueToken) {
+    callback(token)
+}
+```
+
+## Layout
 
 ### Block tag ordering
 
@@ -607,7 +721,7 @@ class RestApi {
 }
 ```
 
-### Class final name blacklisting
+### Class final name disallowing
 
 Prohibits vague source naming in class, interface, object and files. The name of
 utility classes (or files) should be the plural form of the extended class.
@@ -635,30 +749,30 @@ object Spaceships
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_blacklist_class_final_names` | Util, Utility, Helper, Manager, Wrapper
+>     `rulebook_disallowed_class_final_names` | Util, Utility, Helper, Manager, Wrapper
 >
 >   - Checkstyle
 >
 >     Key | Default value
 >     --- | ---
->     `ClassFinalNameBlacklisting#names` | Util, Utility, Helper, Manager, Wrapper
+>     `ClassFinalNameDisallowing#names` | Util, Utility, Helper, Manager, Wrapper
 >
 >   - CodeNarc
 >
 >     Key | Default value
 >     --- | ---
->     `ClassFinalNameBlacklisting#names` | Util, Utility, Helper, Manager, Wrapper
+>     `ClassFinalNameDisallowing#names` | Util, Utility, Helper, Manager, Wrapper
 >
 >   - Pylint
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook-blacklist-class-final-names` | Util, Utility, Helper, Manager, Wrapper
+>     `rulebook-disallowed-class-final-names` | Util, Utility, Helper, Manager, Wrapper
 > </details>
 
-### Generics name whitelisting
+### Generics name allowing
 
-Only use popular generic type names according to Oracle. Multiple generic types
+Only use common generic type names according to Oracle. Multiple generic types
 declaration is ignored.
 
 **Before**
@@ -684,28 +798,28 @@ class Box<T>(t: T) {
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_whitelist_generics_names` | E, K, N, T, V
+>     `rulebook_allowed_generics_names` | E, K, N, T, V
 >
 >   - Checkstyle
 >
 >     Key | Default value
 >     --- | ---
->     `GenericsNameWhitelisting#names` | E, K, N, T, V
+>     `GenericsNameAllowing#names` | E, K, N, T, V
 >
 >   - CodeNarc
 >
 >     Key | Default value
 >     --- | ---
->     `GenericsNameWhitelisting#names` | E, K, N, T, V
+>     `GenericsNameAllowing#names` | E, K, N, T, V
 >
 >   - Pylint
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook-whitelist-generics-names` | E, K, N, T, V
+>     `rulebook-allowed-generics-names` | E, K, N, T, V
 > </details>
 
-### Identifier name blacklisting
+### Identifier name disallowing
 
 Prohibits vague names of properties (fields), parameters and local variables.
 The name of the identifier should be descriptive and meaningful.
@@ -733,7 +847,7 @@ val people: List<Person>
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_blacklist_identifier_names` | any, boolean, byte, char, double, float, int, integer, long, short, string, booleans, bytes, chars, doubles, floats, ints, integers, longs, shorts
+>     `rulebook_disallowed_identifier_names` | any, boolean, byte, char, double, float, int, integer, long, short, string, booleans, bytes, chars, doubles, floats, ints, integers, longs, shorts
 >
 >   - Checkstyle
 >
@@ -745,7 +859,7 @@ val people: List<Person>
 >
 >     Key | Default value
 >     --- | ---
->     `IdentifierNameBlacklisting#names` | object, integer, string, integers, strings
+>     `IdentifierNameDisallowing#names` | object, integer, string, integers, strings
 >
 >   - Pylint
 >
@@ -754,7 +868,7 @@ val people: List<Person>
 >     `bad-names` | object, integer, string, integers, strings
 > </details>
 
-### Property name Java interoperability
+### Kotlin property name interoperability
 
 Kotlin field definitions that are Boolean types should be prefixed with `is`.
 Otherwise, the compiler will generate a getter method with `get` prefix.
@@ -772,29 +886,6 @@ val isActive: Boolean // translates to isActive()
 ```
 
 ## Whitespace
-
-### Assignment wrapping
-
-Assignments that span multiple lines should be broken after the operator.
-
-**Before**
-
-```kt
-val message = buildString {
-    append("Hello, ")
-    append("World!")
-}
-```
-
-**After**
-
-```kt
-val message =
-    buildString {
-        append("Hello, ")
-        append("World!")
-    }
-```
 
 ### Block comment line joining
 
@@ -997,45 +1088,6 @@ End-of-file comments should be begin with a whitespace.
 // This is a comment
 ```
 
-### Elvis wrapping
-
-In a multiline statement, the elvis operator should be separated into a new line
-instead of trailing the statement.
-
-**Before**
-
-```kt
-val name =
-    user.name
-        .takeIf { it.isNotBlank() } ?: "Unknown"
-```
-
-**After**
-
-```kt
-val name =
-    user.name
-        .takeIf { it.isNotBlank() }
-        ?: "Unknown"
-```
-
-### Empty code block conciseness
-
-Empty code blocks should not contain any other characters in between the braces.
-
-**Before**
-
-```kt
-fun main() {
-}
-```
-
-**After**
-
-```kt
-fun main() {}
-```
-
 ### File initial line trimming
 
 The first line of a file cannot be a blank line.
@@ -1055,35 +1107,6 @@ fun test() {}
 package com.test
 
 fun test() {}
-```
-
-### Infix parameter wrapping
-
-When breaking an infix function call, the operator should be placed at the end
-of the line.
-
-**Before**
-
-```kt
-val ages =
-    mapOf(
-        "Alice"
-            to 25,
-        "Bob"
-            to 30,
-    )
-```
-
-**After**
-
-```kt
-val ages =
-    mapOf(
-        "Alice" to
-            25,
-        "Bob" to
-            30,
-    )
 ```
 
 ### Member line spacing
@@ -1107,21 +1130,4 @@ interface Vehicle {
 
     fun stop() {}
 }
-```
-
-### Statement wrapping
-
-Compound statements are not allowed.
-
-**Before**
-
-```kt
-val x = 0; val y = 0
-```
-
-**After**
-
-```kt
-val x = 0
-val y = 0
 ```

@@ -5,23 +5,29 @@
 
 - [[Block tag punctuation|Rules#block-tag-punctuation]]
 - [[File size limitation|Rules#file-size-limitation]]
-- [[Kotlin API priority|Rules#kotlin-api-priority]]
+- [[Kotlin type priority|Rules#kotlin-type-priority]]
 - [[Null structural equality|Rules#null-structural-equality]]
 - [[Qualifier consistency|Rules#qualifier-consistency]]
 - [[String single quotation|Rules#string-single-quotation]]
 - [[TODO comment styling|Rules#todo-comment-styling]]
 - [[Trailing comma insertion|Rules#trailing-comma-insertion]]
 - [[Utility class instance hiding|Rules#utility-class-instance-hiding]]
-- **Control**
-  - [[Control flow bracing|Rules#control-flow-bracing]]
-  - [[Default flattening|Rules#default-flattening]]
-  - [[Else flattening|Rules#else-flattening]]
-  - [[If-else flattening|Rules#if-else-flattening]]
-  - [[Switch multiple branching|Rules#switch-multiple-branching]]
 - **Error**
   - [[Exception extending|Rules#exception-extending]]
   - [[Exception subclass catching|Rules#exception-subclass-catching]]
   - [[Exception subclass throwing|Rules#exception-subclass-throwing]]
+- **Fold**
+  - [[Assignment wrapping|Rules#assignment-wrapping]]
+  - [[Elvis wrapping|Rules#elvis-wrapping]]
+  - [[Empty code block unwrapping|Rules#empty-code-block-unwrapping]]
+  - [[Infix call wrapping|Rules#infix-call-wrapping]]
+  - [[Statement wrapping|Rules#statement-wrapping]]
+- **Flow**
+  - [[Control flow bracing|Rules#control-flow-bracing]]
+  - [[Default denesting|Rules#default-denesting]]
+  - [[Else denesting|Rules#else-denesting]]
+  - [[If-else denesting|Rules#if-else-denesting]]
+  - [[Switch-case branching|Rules#switch-case-branching]]
 - **Layout**
   - [[Block tag ordering|Rules#block-tag-ordering]]
   - [[Class member ordering|Rules#class-member-ordering]]
@@ -30,12 +36,11 @@
   - [[Special function position|Rules#special-function-position]]
 - **Name**
   - [[Class name acronym capitalization|Rules#class-name-acronym-capitalization]]
-  - [[Class final name blacklisting|Rules#class-final-name-blacklisting]]
-  - [[Generics name whitelisting|Rules#generics-name-whitelisting]]
-  - [[Identifier name blacklisting|Rules#identifier-name-blacklisting]]
-  - [[Property name Java interoperability|Rules#property-name-java-interoperability]]
+  - [[Class final name disallowing|Rules#class-final-name-disallowing]]
+  - [[Generics name allowing|Rules#generics-name-allowing]]
+  - [[Identifier name disallowing|Rules#identifier-name-disallowing]]
+  - [[Kotlin property name interoperability|Rules#kotlin-property-name-interoperability]]
 - **Whitespace**
-  - [[Assignment wrapping|Rules#assignment-wrapping]]
   - [[Block comment line joining|Rules#block-comment-line-joining]]
   - [[Block comment line trimming|Rules#block-comment-line-trimming]]
   - [[Block comment spacing|Rules#block-comment-spacing]]
@@ -45,12 +50,8 @@
   - [[Comment line joining|Rules#comment-line-joining]]
   - [[Comment line trimming|Rules#comment-line-trimming]]
   - [[Comment spacing|Rules#comment-spacing]]
-  - [[Elvis wrapping|Rules#elvis-wrapping]]
-  - [[Empty code block conciseness|Rules#empty-code-block-conciseness]]
   - [[File initial line trimming|Rules#file-initial-line-trimming]]
-  - [[Infix parameter wrapping|Rules#infix-parameter-wrapping]]
   - [[Member line spacing|Rules#member-line-spacing]]
-  - [[Statement wrapping|Rules#statement-wrapping]]
 
 **Rationales**
 
