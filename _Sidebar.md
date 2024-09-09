@@ -5,6 +5,7 @@
 
 - [[Block tag punctuation|Rules#block-tag-punctuation]]
 - [[File size limitation|Rules#file-size-limitation]]
+- [[Kotlin contract function inlining|Rules#kotlin-contract-function-inlining]]
 - [[Kotlin type priority|Rules#kotlin-type-priority]]
 - [[Null structural equality|Rules#null-structural-equality]]
 - [[Qualifier consistency|Rules#qualifier-consistency]]
@@ -21,6 +22,8 @@
   - [[Elvis wrapping|Rules#elvis-wrapping]]
   - [[Empty code block unwrapping|Rules#empty-code-block-unwrapping]]
   - [[Infix call wrapping|Rules#infix-call-wrapping]]
+  - [[Lambda wrapping|Rules#lambda-wrapping]]
+  - [[Parameter wrapping|Rules#parameter-wrapping]]
   - [[Statement wrapping|Rules#statement-wrapping]]
 - **Flow**
   - [[Control flow bracing|Rules#control-flow-bracing]]

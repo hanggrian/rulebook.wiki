@@ -99,6 +99,19 @@ fun delete(articleId: Int) { /*...*/ }
 >     `rulebook-limit-file-size` | 1.000
 > </details>
 
+### Kotlin contract function inlining
+
+All Kotlin contract functions should be have `inline` modifier. Without the
+modifier, user cannot assign a global variable within the code block.
+
+**Before**
+
+```kt
+fun require(condition: Boolean) {
+    kotlin.contract
+}
+```
+
 ### Kotlin type priority
 
 Do not use types from `java.*` when there are Kotlin equivalents.
@@ -395,6 +408,58 @@ val ages =
         "Bob" to
             30,
     )
+```
+
+### Lambda wrapping
+
+When breaking a multiline lambda expression, the arrow should be placed at the
+end of the line.
+
+**Before**
+
+```java
+int sum =
+    IntStream
+        .range(0, 10)
+        .map(
+          i -> i
+            * 2
+        ).sum();
+```
+
+**After**
+
+```java
+int sum =
+    IntStream
+        .range(0, 10)
+        .map(
+            i ->
+              i * 2
+        ).sum();
+```
+
+### Parameter wrapping
+
+When breaking a multiline parameter list, each parameter should be placed on a
+new line.
+
+**Before**
+
+```kt
+fun createUser(
+    name: String, email: String, age: Int
+)
+```
+
+**After**
+
+```kt
+fun createUser(
+    name: String,
+    email: String,
+    age: Int,
+)
 ```
 
 ### Statement wrapping
