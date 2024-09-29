@@ -1,146 +1,107 @@
 ### Confusing identifier
 
-When declaring objects in a limited scope, it is tempting to use simple names
-based on their type. In fact, they are usually recommendations given by the IDE.
-But these names are not descriptive and hard to understand what their purpose
-is.
+When declaring string and primitive variables, it is tempting to use simple
+names based on their type. In fact, they are usually recommendations given by
+the IDE. But these names are not descriptive and hard to understand what their
+purpose is.
 
-```java
-String string = "Hello World!";
+```kt
+val string = "Alice"
 
-List<String> list = new ArrayList<>();
+val int = 30
 ```
-
-Consider the solution below to the [LeetCode TwoSum problem](https://leetcode.com/problems/two-sum/)
-using single-pass memoization. It is not immediately apparent that `map` is a
-collection of `indices` (the keys are the remaining values).
-
-> Given an array of integers `nums` and an integer `target`, *return indices of the
-  two numbers such that they add up to `target`*.
->
-> You may assume that each input would have exactly one solution, and you may
-  not use the same element twice.
->
-> You can return the answer in any order.
->
-> **Example**
->
-> - **Input**: nums = [2,7,11,15], target = 9
-> - **Output**: [0,1]
-> - **Explanation**: Because nums[0] + nums[1] == 9, we return [0, 1].
->
-> **Answer**
->
-> ```java
-> public int[] twoSum(int[] nums, int target) {
->   final Map<Integer, Integer> map = new HashMap<>();
->   for (int i = 0; i < nums.length; i++) {
->     final int num = nums[i];
->     if (map.containsKey(num)) {
->       return new int[]{map.get(num), i};
->     }
->     map.put(target - num, i);
->   }
->   return new int[]{-1, -1};
-> }
-> ```
 
 ### Distracting method
 
-When a class is overriding `toString`, `hashCode`, or `equals`, it is
-recommended to place them at the end of the class. They are often unrelated to
-the rest of the class and can be distracting when reading the source code.
+Built-in methods like `toString`, `hashCode` and `equals` are often placed at
+the end of the class. They are unrelated to the rest of the class and can be
+distracting when reading the source code.
 
 ```kt
-class Robot {
-    val model: String
-    val serial: String
+class User(val firstName: String, val lastName: String) {
+    var isAdmin: Boolean = false
 
-    fun activate() {
-        // ...
-    }
+    override fun toString(): String = "$lastName, $firstName"
 
-    override fun toString(): String = "Robot(model=$model, serial=$serial)"
-
-    override fun hashCode(): Int = Objects.hash(model, serial)
+    override fun hashCode(): Int = Objects.hash(firstName, lastName)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is Robot) return false
-        return model == other.model && serial == other.serial
+        return firstName == other.firstName && lastName == other.lastName
+    }
+
+    fun promote() {
+        isAdmin = true
     }
 }
 ```
 
-### Unnecessary branching
+### Unnecessary branches
 
 `when` statement are useful to replace `if-else` statements when there are
 multiple branches. In a single branch, it is recommended to use an `if`
 statement.
 
 ```kt
-if (token is Token.ValueToken) {
-    callback(token)
+when {
+    list.isEmpty() -> println("No items")
 }
 ```
 
 ### Trailing elvis
 
-The elvis operator `?:` is used to provide a default value when the left-hand
-side is `null`. In a multiline statement, it is easy to miss the operator at the
-end of the column.
+In a multiline statement, the elvis operator should align with chained method
+calls instead of the same column.
 
 ```kt
 val bananas =
     fruits
         .filter { it.type == BANANA }
-        .takeUnless { it.isEmpty() }
-        ?: return
+        .takeUnless { it.isEmpty() } ?: return
 ```
 
-## Blank lines
+## Blank line
 
-### Disjointed branches
+### Separated branches
 
 Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements)
-when a branch is multiline. However, vertical spacing is not necessary because
-the branches are already horizontally indented.
+when a branch is multiline. However, they can be overwhelming when there are
+too many branches.
 
 ```kt
 when (token) {
-    is Token.ValueToken -> callback(token)
+    is Token.ValueToken ->
+        callback(token)
 
-    Token.LBRACE -> {
-        // ...
-    }
+    Token.LBRACE ->
+        continue
+
+    Token.RBRACE ->
+        return
 
     else ->
         throw IllegalStateException("Unexpected token: $token")
 }
 ```
 
-### Unnecessary padding
+### Unnecessary comment lines
 
-Code block, source file and comment lines should not have leading or trailing
-blank lines. However, the final line of a source file should have exactly one
-blank line to comply with [POSIX's standard](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_206).
+Comment and block comment bodies should not have leading or trailing blank
+lines. No consecutive blank lines are allowed in the comment body.
 
 ```kt
-
 /**
- * @ 2023, Awesome Company, Inc. All rights reserved.
+ *
+ * The main function.
+ *
  */
-
-class Robot {
-
-    val model: String
-    val serial: String
-
-    fun activate() {
-
-        // ...
-
-    }
-
+fun main() {
+    // initialize the logger
+    //
+    //
+    // and print the starting message
+    val logger = Logger()
+    logger.info("Starting the application")
 }
 ```

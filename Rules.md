@@ -6,6 +6,7 @@ Description of certain block tags, if present, should end with a period.
 
 ```kt
 /**
+ * @param num
  * @return the new size of the group
  */
 fun add(num: Int): Int
@@ -15,6 +16,7 @@ fun add(num: Int): Int
 
 ```kt
 /**
+ * @param num
  * @return the new size of the group.
  */
 fun add(num: Int): Int
@@ -27,7 +29,7 @@ fun add(num: Int): Int
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_punctuated_block_tags` | @constructor, @receiver, @property, @param, @return
+>     `rulebook_punctuate_block_tags` | @constructor, @receiver, @property, @param, @return
 >
 >   - Checkstyle
 >
@@ -36,9 +38,50 @@ fun add(num: Int): Int
 >     `BlockTagPunctuation#blockTags` | @param, @return
 > </details>
 
+### Built-in type priority
+
+Do not use types from `java.*` when there are Kotlin equivalents.
+
+**Before**
+
+```kt
+import java.lang.String
+
+val names = java.util.ArrayList<String>()
+```
+
+**After**
+
+```kt
+val names = ArrayList<String>()
+```
+
+### Contract function inlining
+
+All Kotlin contract functions should have `inline` modifier. Without the
+modifier, user cannot assign a global variable within the code block.
+
+**Before**
+
+```kt
+fun action(block: () -> Unit) {
+    contract { callsInPlace(block, EXACTLY_ONCE) }
+    block()
+}
+```
+
+**After**
+
+```kt
+inline fun action(block: () -> Unit) {
+    contract { callsInPlace(block, EXACTLY_ONCE) }
+    block()
+}
+```
+
 ### File size limitation
 
-Files should not be longer than 1.000 lines of code. If a file exceeds the
+File length should not be longer than 1.000 lines of code. If a file exceeds the
 limit, it should be split into multiple files.
 
 **Before**
@@ -99,51 +142,41 @@ fun delete(articleId: Int) { /*...*/ }
 >     `rulebook-limit-file-size` | 1.000
 > </details>
 
-### Kotlin contract function inlining
+### Import explicity
 
-All Kotlin contract functions should be have `inline` modifier. Without the
-modifier, user cannot assign a global variable within the code block.
-
-**Before**
-
-```kt
-fun require(condition: Boolean) {
-    kotlin.contract
-}
-```
-
-### Kotlin type priority
-
-Do not use types from `java.*` when there are Kotlin equivalents.
+Import directives must be single-type instead of wildcard imports.
 
 **Before**
 
 ```kt
-import java.lang.String
+import java.util.*
 
-val names = java.util.ArrayList<String>()
+val list = ArrayList<String>()
 ```
 
 **After**
 
 ```kt
-val names = ArrayList<String>()
+import java.util.ArrayList
+
+val list = ArrayList<String>()
 ```
 
 ### Null structural equality
 
-Use structural equality when comparing object to a null value.
+Use structural equality instead of referential equality when comparing objects
+with `null`.
 
 **Before**
 
 ```kt
-instance.takeUnless { it === null }
+person.takeUnless { it.name === null }
 ```
 
 **After**
 
 ```kt
-instance.takeUnless { it == null }
+person.takeUnless { it.name == null }
 ```
 
 ### Qualifier consistency
@@ -171,23 +204,7 @@ public void read(stream: FileInputStream) {
 }
 ```
 
-### String single quotation
-
-Unless the string contains a single quote, use single quotes for string.
-
-**Before**
-
-```py
-print("Hello, World!")
-```
-
-**After**
-
-```py
-print('Hello, World!')
-```
-
-### TODO comment styling
+### TODO comment formatting
 
 TODO comment keywords should be uppercase and followed by exactly one space.
 
@@ -207,10 +224,11 @@ TODO comment keywords should be uppercase and followed by exactly one space.
 // FIXME memory leak
 ```
 
-### Trailing comma insertion
+### Trailing comma arrangement
 
-Put trailing comma in the last element of multiline declaration and invocation
-sites.
+In a multiline parameter list and other elements, trailing comma should be
+placed after the last element. Inversely, trailing comma should not exist in a
+single line declaration.
 
 **Before**
 
@@ -218,7 +236,11 @@ sites.
 fun checkInventory(
     item: String,
     quantity: Int
-)
+) {
+    // ...
+}
+
+checkInventory("apple", 10,)
 ```
 
 **After**
@@ -227,7 +249,11 @@ fun checkInventory(
 fun checkInventory(
     item: String,
     quantity: Int,
-)
+) {
+    // ...
+}
+
+checkInventory("apple", 10)
 ```
 
 ### Utility class instance hiding
@@ -259,24 +285,7 @@ public final class Lists {
 
 ## Error
 
-### Exception extending
-
-Use `Exception` as superclass of custom exceptions. Most applications should not
-extend `Error` or `Throwable`.
-
-**Before**
-
-```kt
-class ConfigurationException : Throwable()
-```
-
-**After**
-
-```kt
-class ConfigurationException : Exception()
-```
-
-### Exception subclass catching
+### Exception catching
 
 Catch specific exception subclass instead of the generic `Throwable`,
 `Exception` or `Error`.
@@ -301,7 +310,24 @@ try {
 }
 ```
 
-### Exception subclass throwing
+### Exception extending
+
+Use `Exception` as superclass of custom exceptions. Most applications should not
+extend `Error` or `Throwable`.
+
+**Before**
+
+```kt
+class ConfigurationException : Throwable()
+```
+
+**After**
+
+```kt
+class ConfigurationException : Exception()
+```
+
+### Exception throwing
 
 Throw a narrower exception type instead of `Exception`, `Error` or `Throwable`.
 
@@ -315,168 +341,6 @@ throw Exception()
 
 ```kt
 throw IllegalStateException()
-```
-
-## Fold
-
-### Assignment wrapping
-
-Assignments that span multiple lines should be broken after the operator.
-
-**Before**
-
-```kt
-val message = buildString {
-    append("Hello, ")
-    append("World!")
-}
-```
-
-**After**
-
-```kt
-val message =
-    buildString {
-        append("Hello, ")
-        append("World!")
-    }
-```
-
-### Elvis wrapping
-
-In a multiline statement, the elvis operator should be separated into a new line
-instead of trailing the statement.
-
-**Before**
-
-```kt
-val name =
-    user.name
-        .takeIf { it.isNotBlank() } ?: "Unknown"
-```
-
-**After**
-
-```kt
-val name =
-    user.name
-        .takeIf { it.isNotBlank() }
-        ?: "Unknown"
-```
-
-### Empty code block unwrapping
-
-Empty code blocks should not contain any other characters in between the braces.
-
-**Before**
-
-```kt
-fun main() {
-}
-```
-
-**After**
-
-```kt
-fun main() {}
-```
-
-### Infix call wrapping
-
-When breaking an infix function call, the operator should be placed at the end
-of the line.
-
-**Before**
-
-```kt
-val ages =
-    mapOf(
-        "Alice"
-            to 25,
-        "Bob"
-            to 30,
-    )
-```
-
-**After**
-
-```kt
-val ages =
-    mapOf(
-        "Alice" to
-            25,
-        "Bob" to
-            30,
-    )
-```
-
-### Lambda wrapping
-
-When breaking a multiline lambda expression, the arrow should be placed at the
-end of the line.
-
-**Before**
-
-```java
-int sum =
-    IntStream
-        .range(0, 10)
-        .map(
-          i -> i
-            * 2
-        ).sum();
-```
-
-**After**
-
-```java
-int sum =
-    IntStream
-        .range(0, 10)
-        .map(
-            i ->
-              i * 2
-        ).sum();
-```
-
-### Parameter wrapping
-
-When breaking a multiline parameter list, each parameter should be placed on a
-new line.
-
-**Before**
-
-```kt
-fun createUser(
-    name: String, email: String, age: Int
-)
-```
-
-**After**
-
-```kt
-fun createUser(
-    name: String,
-    email: String,
-    age: Int,
-)
-```
-
-### Statement wrapping
-
-Compound statements are not allowed.
-
-**Before**
-
-```kt
-val x = 0; val y = 0
-```
-
-**After**
-
-```kt
-val x = 0
-val y = 0
 ```
 
 ## Flow
@@ -505,7 +369,7 @@ if (validateCart(cart)) {
 }
 ```
 
-### Default denesting
+### Default flattening
 
 If every branch of a switch statement has a return or throw statement, the
 default branch can be lifted.
@@ -534,7 +398,7 @@ fun park(car: Car) {
 }
 ```
 
-### Else denesting
+### Else flattening
 
 When every if and else-if block has a return or throw statement, the else block
 can be lifted.
@@ -566,7 +430,7 @@ fun park(car: Car) {
 }
 ```
 
-### If-else denesting
+### If-else flattening
 
 If a block ends with single if statement and the content is at least 2
 statements, it should be inverted to avoid nesting and unnecessary indentation.
@@ -620,6 +484,189 @@ if (token is Token.ValueToken) {
 }
 ```
 
+## Fold
+
+### Assignment wrapping
+
+Assignee and the value of assignment spanning multiple lines should be separated
+by a newline.
+
+**Before**
+
+```kt
+val message = buildString {
+    append("Hello, ")
+    append("World!")
+}
+```
+
+**After**
+
+```kt
+val message =
+    buildString {
+        append("Hello, ")
+        append("World!")
+    }
+```
+
+### Elvis wrapping
+
+In a multiline statement, the elvis operator should be separated into a new line
+instead of trailing the statement.
+
+**Before**
+
+```kt
+user.name
+    .takeIf { it.isNotBlank() } ?: "Unknown"
+```
+
+**After**
+
+```kt
+user.name
+    .takeIf { it.isNotBlank() }
+    ?: "Unknown"
+```
+
+### Empty code block unwrapping
+
+Empty code blocks should not contain any other characters in between the braces.
+
+**Before**
+
+```kt
+fun main() {
+}
+```
+
+**After**
+
+```kt
+fun main() {}
+```
+
+### Infix call wrapping
+
+When breaking an infix function call, the operator should be placed at the end
+of the line.
+
+**Before**
+
+```kt
+val ages =
+    mapOf(
+        "Alice"
+            to 25,
+        "Bob"
+            to 30,
+    )
+```
+
+**After**
+
+```kt
+val ages =
+    mapOf(
+        "Alice" to
+            25,
+        "Bob" to
+            30,
+    )
+```
+
+### Lambda wrapping
+
+When breaking a multiline lambda expression, the body should be placed on a new
+line.
+
+**Before**
+
+```java
+int sum =
+    IntStream
+        .range(0, 10)
+        .map(
+          i -> i
+            * 2
+        ).sum();
+```
+
+**After**
+
+```java
+int sum =
+    IntStream
+        .range(0, 10)
+        .map(
+            i ->
+              i * 2
+        ).sum();
+```
+
+### Operator wrapping
+
+A line break should be placed after the operator in a binary expression.
+
+**Before**
+
+```kt
+val total =
+    subtotal
+    + tax
+    - discount
+```
+
+**After**
+
+```kt
+val total =
+    subtotal +
+    tax -
+    discount
+```
+
+### Parameter wrapping
+
+When breaking a multiline parameter list, each parameter should be placed on a
+new line.
+
+**Before**
+
+```kt
+fun createUser(
+    name: String, email: String, age: Int
+)
+```
+
+**After**
+
+```kt
+fun createUser(
+    name: String,
+    email: String,
+    age: Int,
+)
+```
+
+### Statement wrapping
+
+Compound statements are not allowed.
+
+**Before**
+
+```kt
+val x = 0; val y = 0
+```
+
+**After**
+
+```kt
+val x = 0
+val y = 0
+```
+
 ## Layout
 
 ### Block tag ordering
@@ -647,6 +694,31 @@ fun createUser(name: String): User
  * @see User
  */
 fun createUser(name: String): User
+```
+
+### Built-in function position
+
+Place Object built-in methods such as `toString()`, `hashCode()` and `equals()`
+at the end of the class.
+
+**Before**
+
+```kt
+class Notification(val message: String) {
+    override fun toString(): String = "$id: $message"
+
+    val id: Int = randomize()
+}
+```
+
+**After**
+
+```kt
+class Notification(val message: String) {
+    val id: Int = randomize()
+
+    override fun toString(): String = "$id: $message"
+}
 ```
 
 ### Class member ordering
@@ -738,31 +810,6 @@ fun sum(a: Int, b: Int, c: Int): Int = a + b + c
 fun times(a: Int, b: Int): Int = a * b
 ```
 
-### Special function position
-
-Place Object built-in methods such as `toString()`, `hashCode()` and `equals()`
-at the end of the class.
-
-**Before**
-
-```kt
-class Notification(val message: String) {
-    override fun toString(): String = "$id: $message"
-
-    val id: Int = randomize()
-}
-```
-
-**After**
-
-```kt
-class Notification(val message: String) {
-    val id: Int = randomize()
-
-    override fun toString(): String = "$id: $message"
-}
-```
-
 ## Name
 
 ### Class name acronym capitalization
@@ -784,6 +831,22 @@ class RestAPI {
 class RestApi {
     val httpUrl = "https://example.com"
 }
+```
+
+### Class naming
+
+Class, interface and object names are written in **PascalCase**.
+
+**Before**
+
+```kt
+class train_station
+```
+
+**After**
+
+```kt
+class TrainStation
 ```
 
 ### Class final name disallowing
@@ -814,7 +877,7 @@ object Spaceships
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_disallowed_class_final_names` | Util, Utility, Helper, Manager, Wrapper
+>     `rulebook_disallow_class_final_names` | Util, Utility, Helper, Manager, Wrapper
 >
 >   - Checkstyle
 >
@@ -832,8 +895,45 @@ object Spaceships
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook-disallowed-class-final-names` | Util, Utility, Helper, Manager, Wrapper
+>     `rulebook-disallow-class-final-names` | Util, Utility, Helper, Manager, Wrapper
 > </details>
+
+### Constant property naming
+
+Constant fields should be written in **SCREAMING_SNAKE_CASE**.
+
+**Before**
+
+```kt
+const val maxValue = 99
+```
+
+**After**
+
+```kt
+const val MAX_VALUE = 99
+```
+
+### File naming
+
+If the file contains a single class, the file name should be the same as the
+root class name.
+
+**Before**
+
+```
+└ com.example
+  └ UserObject.kt
+    └ class User {}
+```
+
+**After**
+
+```
+└ com.example
+  └ User.kt
+    └ class User {}
+```
 
 ### Generics name allowing
 
@@ -863,13 +963,13 @@ class Box<T>(t: T) {
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_allowed_generics_names` | E, K, N, T, V
+>     `rulebook_allow_generics_names` | E, K, N, T, V
 >
 >   - Checkstyle
 >
 >     Key | Default value
 >     --- | ---
->     `GenericsNameAllowing#names` | E, K, N, T, V
+>     `ClassTypeParameterName#format`<br>`InterfaceTypeParameterName#format`<br>`MethodTypeParameterName#format`<br>`RecordTypeParameterName#format` | E, K, N, T, V
 >
 >   - CodeNarc
 >
@@ -881,10 +981,60 @@ class Box<T>(t: T) {
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook-allowed-generics-names` | E, K, N, T, V
+>     `rulebook-allow-generics-names` | E, K, N, T, V
 > </details>
 
-### Identifier name disallowing
+### Identifier naming
+
+Non-constant fields, functions and parameters should be written in
+**camelCase**.
+
+**Before**
+
+```kt
+fun GetUserName(): String
+```
+
+**After**
+
+```kt
+fun getUserName(): String
+```
+
+### Package naming
+
+Package names should be written in lowercase with no separators.
+
+**Before**
+
+```kt
+package com.example.user_management
+```
+
+**After**
+
+```kt
+package com.example.usermanagement
+```
+
+### Property name interoperability
+
+Kotlin field definitions that are Boolean types should be prefixed with `is`.
+Otherwise, the compiler will generate a getter method with `get` prefix.
+
+**Before**
+
+```kt
+val active: Boolean // translates to getActive()
+```
+
+**After**
+
+```kt
+val isActive: Boolean // translates to isActive()
+```
+
+### Variable name disallowing
 
 Prohibits vague names of properties (fields), parameters and local variables.
 The name of the identifier should be descriptive and meaningful.
@@ -912,7 +1062,7 @@ val people: List<Person>
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_disallowed_identifier_names` | any, boolean, byte, char, double, float, int, integer, long, short, string, booleans, bytes, chars, doubles, floats, ints, integers, longs, shorts
+>     `rulebook_disallow_variable_names` | any, boolean, byte, char, double, float, int, integer, long, short, string, booleans, bytes, chars, doubles, floats, ints, integers, longs, shorts
 >
 >   - Checkstyle
 >
@@ -933,21 +1083,61 @@ val people: List<Person>
 >     `bad-names` | object, integer, string, integers, strings
 > </details>
 
-### Kotlin property name interoperability
+## Value
 
-Kotlin field definitions that are Boolean types should be prefixed with `is`.
-Otherwise, the compiler will generate a getter method with `get` prefix.
+### Float literal tagging
+
+Floating point literals should be suffixed with lowercase `f` while hexadecimal
+are tagged with uppercase `F`.
 
 **Before**
 
 ```kt
-val active: Boolean // translates to getActive()
+val pi = 3.14F
+val hex = 0x1Af
 ```
 
 **After**
 
 ```kt
-val isActive: Boolean // translates to isActive()
+val pi = 3.14f
+val hex = 0x1AF
+```
+
+### Long literal tagging
+
+Long integer literals should be suffixed with uppercase `L`.
+
+**Before**
+
+```java
+long max = 9999999999l
+```
+
+**After**
+
+```java
+long max = 9999999999L
+```
+
+### String literal quotation
+
+Use single quotes for string literals and double quotes for character literals.
+
+**Before**
+
+```py
+name = "John Doe"
+
+print('G\'day, ' + name)
+```
+
+**After**
+
+```py
+name = 'John Doe'
+
+print("G'day, " + name)
 ```
 
 ## Whitespace
@@ -960,21 +1150,21 @@ Prohibits consecutive blank lines in block comments.
 
 ```kt
 /**
-  * This is a
-  *
-  *
-  * very long comment
-  */
+ * This is a
+ *
+ *
+ * very long comment
+ */
 ```
 
 **After**
 
 ```kt
 /**
-  * This is a
-  *
-  * very long comment
-  */
+ * This is a
+ *
+ * very long comment
+ */
 ```
 
 ### Block comment line trimming
@@ -1161,17 +1351,17 @@ The first line of a file cannot be a blank line.
 
 ```kt
 
-package com.test
+package com.example
 
-fun test() {}
+fun execute() {}
 ```
 
 **After**
 
 ```kt
-package com.test
+package com.example
 
-fun test() {}
+fun execute() {}
 ```
 
 ### Member line spacing
@@ -1182,8 +1372,8 @@ Class, function and property declarations should be separated by a blank line.
 
 ```kt
 interface Vehicle {
-    fun start() {}
-    fun stop() {}
+    val wheels: Int
+    fun start()
 }
 ```
 
@@ -1191,8 +1381,8 @@ interface Vehicle {
 
 ```kt
 interface Vehicle {
-    fun start() {}
+    val wheels: Int
 
-    fun stop() {}
+    fun start()
 }
 ```
