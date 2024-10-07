@@ -36,8 +36,10 @@
   - [[Block tag ordering|Rules#block-tag-ordering]]
   - [[Built-in function position|Rules#builtin-function-position]]
   - [[Class member ordering|Rules#class-member-ordering]]
+  - [[Import ordering|Rules#import-ordering]]
   - [[Inner class position|Rules#inner-class-position]]
   - [[Overload function position|Rules#overload-function-position]]
+  - [[Static import position|Rules#static-import-position]]
 - **Name**
   - [[Class name acronym capitalization|Rules#class-name-acronym-capitalization]]
   - [[Class naming|Rules#class-naming]]

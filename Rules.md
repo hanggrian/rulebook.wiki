@@ -762,6 +762,28 @@ class Car(brand: String, model: String): Vehicle {
 }
 ```
 
+### Import ordering
+
+Import directives should be ordered alphabetically without any blank lines.
+
+**Before**
+
+```kt
+import java.util.List
+
+import com.example.User
+```
+
+**After**
+
+```kt
+import com.example.User
+import java.util.List
+```
+
+> This preference goes against IDEA's default import order which separates
+  `java.*` and `javax.*` from other imports.
+
 ### Inner class position
 
 Place inner classes at the end of the class.
@@ -808,6 +830,27 @@ fun sum(a: Int, b: Int): Int = a + b
 fun sum(a: Int, b: Int, c: Int): Int = a + b + c
 
 fun times(a: Int, b: Int): Int = a * b
+```
+
+### Static import position
+
+Static import directives are to be placed after normal imports, separated by a
+blank line.
+
+**Before**
+
+```java
+import static java.lang.Math.PI;
+
+import java.util.List;
+```
+
+**After**
+
+```java
+import java.util.List;
+
+import static java.lang.Math.PI;
 ```
 
 ## Name
@@ -1036,8 +1079,9 @@ val isActive: Boolean // translates to isActive()
 
 ### Variable name disallowing
 
-Prohibits vague names of properties (fields), parameters and local variables.
-The name of the identifier should be descriptive and meaningful.
+Prohibits primitive type name, base `Object` type name and their plural forms
+as identifiers of properties, parameters and local variables. The name of the
+identifier should be descriptive and meaningful.
 
 **Before**
 
@@ -1062,25 +1106,25 @@ val people: List<Person>
 >
 >     Key | Default value
 >     --- | ---
->     `rulebook_disallow_variable_names` | any, boolean, byte, char, double, float, int, integer, long, short, string, booleans, bytes, chars, doubles, floats, ints, integers, longs, shorts
+>     `rulebook_disallow_variable_names` | any, boolean, byte, char, double, float, int, long, short, string, many, booleans, bytes, chars, doubles, floats, ints, longs, shorts
 >
 >   - Checkstyle
 >
 >     Key | Default value
 >     --- | ---
->     `IllegalIdentifierName#format` | object, integer, string, integers, strings
+>     `IllegalIdentifierName#format` | object, integer, string, objects, integers, strings
 >
 >   - CodeNarc
 >
 >     Key | Default value
 >     --- | ---
->     `IdentifierNameDisallowing#names` | object, integer, string, integers, strings
+>     `IdentifierNameDisallowing#names` | object, integer, string, object, integers, strings
 >
 >   - Pylint
 >
 >     Key | Default value
 >     --- | ---
->     `bad-names` | object, integer, string, integers, strings
+>     `bad-names` | objs, ints, strs
 > </details>
 
 ## Value
@@ -1111,13 +1155,13 @@ Long integer literals should be suffixed with uppercase `L`.
 **Before**
 
 ```java
-long max = 9999999999l
+long max = 9999999999l;
 ```
 
 **After**
 
 ```java
-long max = 9999999999L
+long max = 9999999999L;
 ```
 
 ### String literal quotation
@@ -1259,6 +1303,9 @@ when {
     else -> throw IllegalStateException()
 }
 ```
+
+> This rule goes against IDEA's default behavior which separates multiline
+  switch-case entries with a blank line.
 
 ### Code block line trimming
 

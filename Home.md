@@ -8,7 +8,6 @@ Welcome to Rulebook wiki, third-party extended lint rules for JVM and Python.
 > - &uarr;: Functionality is included in other rules
 > - &ndash;: Not currently implemented or conflicting with another rule
 > - &cross;: Not supported by the linter
-> - &quest;: Incubating
 > - Empty: Not applicable for this language
 
 Rule | <img height="24" src="logos/kotlin.svg"/> | <img height="24" src="logos/java.svg"/> | <img height="24" src="logos/groovy.svg"/> | <img height="24" src="logos/python.svg"/> | Rationale
@@ -39,15 +38,17 @@ Elvis wrapping | &check; | | | | [![Rationale](https://img.shields.io/badge/Comm
 Empty code block unwrapping | &check; | &check; | &cross; | | [![Rationale](https://img.shields.io/badge/Google-Empty_blocks-4285f4)](https://google.github.io/styleguide/javaguide.html#s4.1.3-braces-empty-blocks)
 Infix call wrapping | &check; | | | | [![Rationale](https://img.shields.io/badge/Android-Where_to_break-34a853)](https://developer.android.com/kotlin/style-guide#where_to_break)
 Lambda wrapping | | &check; | &cross; | &cross; | ![Rationale](https://img.shields.io/badge/Where_to_break-4285f4)
-Operator wrapping | [&check;](https://pinterest.github.io/ktlint/1.3.1/rules/standard/#condition-wrapping) | [&check;](https://checkstyle.sourceforge.io/checks/whitespace/operatorwrap.html) | &check; | | ![Rationale](https://img.shields.io/badge/Where_to_break-34a853)
+Operator wrapping | [&check;](https://pinterest.github.io/ktlint/1.3.1/rules/standard/#condition-wrapping) | [&check;](https://checkstyle.sourceforge.io/checks/whitespace/operatorwrap.html) | &check; | &cross; | ![Rationale](https://img.shields.io/badge/Where_to_break-34a853)
 Parameter wrapping | [&check;](https://pinterest.github.io/ktlint/1.3.1/rules/standard/#argument-list-wrapping)[&check;](https://pinterest.github.io/ktlint/1.3.1/rules/standard/#parameter-list-wrapping) | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Kotlin-Class_headers-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#class-headers)
 Statement wrapping | [&check;](https://pinterest.github.io/ktlint/1.3.1/rules/standard/#statement-wrapping) | [&check;](https://checkstyle.sourceforge.io/checks/coding/onestatementperline.html) | &check; | [&check;](https://peps.python.org/pep-0008/#other-recommendations) | [![Rationale](https://img.shields.io/badge/Oracle-Simple_statements-f80000)](https://google.github.io/styleguide/javaguide.html#s4.3-one-statement-per-line)
 <sub>**Layout**</sub>
 Block tag ordering | &check; | &check; | &ndash; | | [![Rationale](https://img.shields.io/badge/Android-Block_tags-34a853)](https://developer.android.com/kotlin/style-guide#block_tags)
 Built-in function position | &check; | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Common-Distracting_method-fff)](Rationales#distracting-method)
 Class member ordering | &check; | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Kotlin-Class_layout-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#class-layout)
+Import ordering | [&check;](https://pinterest.github.io/ktlint/1.3.1/rules/standard/#import-ordering) | [&check;](https://checkstyle.sourceforge.io/checks/imports/customimportorder.html) | &check; | [&check;](https://pylint.readthedocs.io/en/latest/user_guide/messages/convention/wrong-import-order.html) | [![Rationale](https://img.shields.io/badge/Google-Ordering_and_spacing-4285f4)](https://checkstyle.sourceforge.io/styleguides/google-java-style-20220203/javaguide.html#s3.3.3-import-ordering-and-spacing)
 Inner class position | &check; | [&check;](https://checkstyle.org/checks/design/innertypelast.html) | &check; | &check; | ![Rationale](https://img.shields.io/badge/Class_layout-7f52ff)
 Overload function position | &check; | [&check;](https://checkstyle.sourceforge.io/checks/coding/overloadmethodsdeclarationorder.html) | &check; | | [![Rationale](https://img.shields.io/badge/Kotlin-Overload_layout-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#overload-layout)
+Static import position | | &uarr; | [&check;](https://codenarc.org/codenarc-rules-imports.html#misorderedstaticimports-rule) | | ![Rationale](https://img.shields.io/badge/Ordering_and_spacing-4285f4)
 <sub>**Name**</sub>
 Class name acronym capitalization | &check; | [&check;](https://checkstyle.sourceforge.io/checks/naming/abbreviationaswordinname.html) | &check; | &check; | [![Rationale](https://img.shields.io/badge/Kotlin-Choose_good_names-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#choose-good-names)
 Class naming | [&check;](https://pinterest.github.io/ktlint/1.3.1/rules/standard/#class-naming) | [&check;](https://checkstyle.sourceforge.io/checks/naming/typename.html) | [&check;](https://codenarc.org/codenarc-rules-naming.html#classname-rule)[&check;](https://codenarc.org/codenarc-rules-naming.html#interfacename-rule) | [&check;](https://pylint.readthedocs.io/en/stable/user_guide/messages/convention/invalid-name.html) | [![Rationale](https://img.shields.io/badge/Oracle-Naming_conventions-f80000)](https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html)
