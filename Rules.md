@@ -1254,6 +1254,31 @@ fun report()
 fun report()
 ```
 
+### Block tag indentation
+
+Multi-line block tag descriptions should be indented by four spaces, or five
+spaces from the leading asterisk.
+
+**Before**
+
+```kt
+/**
+ * @param num the number to return
+ * the absolute value for.
+ */
+fun abs(num: Int): Int
+```
+
+**After**
+
+```kt
+/**
+ * @param num the number to return
+ *     the absolute value for.
+ */
+fun abs(num: Int): Int
+```
+
 ### Block tag initial line spacing
 
 Separate block tag group from the summary with a blank line.
