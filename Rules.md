@@ -35,7 +35,7 @@ fun add(num: Int): Int
 >
 >     Key | Default value
 >     --- | ---
->     `BlockTagPunctuation#blockTags` | @param, @return
+>     `BlockTagPunctuation#tags` | @param, @return
 > </details>
 
 ### Built-in type priority
@@ -1118,7 +1118,7 @@ val people: List<Person>
 >
 >     Key | Default value
 >     --- | ---
->     `IdentifierNameDisallowing#names` | object, integer, string, object, integers, strings
+>     `VariableNameDisallowing#names` | object, integer, string, object, integers, strings
 >
 >   - Pylint
 >
@@ -1252,6 +1252,31 @@ fun report()
 ```kt
 /** Pass on user behavior. */
 fun report()
+```
+
+### Block tag indentation
+
+Multi-line block tag descriptions should be indented by four spaces, or five
+spaces from the leading asterisk.
+
+**Before**
+
+```kt
+/**
+ * @param num the number to return
+ * the absolute value for.
+ */
+fun abs(num: Int): Int
+```
+
+**After**
+
+```kt
+/**
+ * @param num the number to return
+ *     the absolute value for.
+ */
+fun abs(num: Int): Int
 ```
 
 ### Block tag initial line spacing
