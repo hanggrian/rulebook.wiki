@@ -25,6 +25,7 @@
   - [[Switch-case branching|Rules#switch-case-branching]]
 - **Fold**
   - [[Assignment wrapping|Rules#assignment-wrapping]]
+  - [[Block comment unwrapping|Rules#block-comment-unwrapping]]
   - [[Elvis wrapping|Rules#elvis-wrapping]]
   - [[Empty code block unwrapping|Rules#empty-code-block-unwrapping]]
   - [[Infix call wrapping|Rules#infix-call-wrapping]]

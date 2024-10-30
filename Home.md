@@ -34,6 +34,7 @@ If-else flattening | &check; | &check; | &check; | &check; | [![Rationale](https
 Switch-case branching | &check; | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Common-Unnecessary_branches-fff)](Rationales#unnecessary-branches)
 <sub>**Fold**</sub>
 Assignment wrapping | [&check;](https://pinterest.github.io/ktlint/1.3.1/rules/standard/#multiline-expression-wrapping) | &check; | &check; | &cross; | [![Rationale](https://img.shields.io/badge/Google-Where_to_break-4285f4)](https://google.github.io/styleguide/javaguide.html#s4.5.1-line-wrapping-where-to-break)
+Block comment unwrapping | &check; | &check; | &check; | &check; | [![Rationale](https://img.shields.io/badge/Kotlin-Documentation_comments-7f52ff)](https://kotlinlang.org/docs/coding-conventions.html#documentation-comments)
 Elvis wrapping | &check; | | | | [![Rationale](https://img.shields.io/badge/Common-Trailing_elvis-fff)](Rationales#trailing-elvis)
 Empty code block unwrapping | &check; | &check; | &cross; | | [![Rationale](https://img.shields.io/badge/Google-Empty_blocks-4285f4)](https://google.github.io/styleguide/javaguide.html#s4.1.3-braces-empty-blocks)
 Infix call wrapping | &check; | | | | [![Rationale](https://img.shields.io/badge/Android-Where_to_break-34a853)](https://developer.android.com/kotlin/style-guide#where_to_break)

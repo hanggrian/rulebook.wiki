@@ -510,6 +510,25 @@ val message =
     }
 ```
 
+### Block comment unwrapping
+
+Short block comments should be written in a single line.
+
+**Before**
+
+```kt
+/**
+ * This is a
+ * short comment
+ */
+```
+
+**After**
+
+```kt
+/** This is a short comment */
+```
+
 ### Elvis wrapping
 
 In a multiline statement, the elvis operator should be separated into a new line
