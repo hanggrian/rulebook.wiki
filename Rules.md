@@ -510,6 +510,25 @@ val message =
     }
 ```
 
+### Block comment wrapping
+
+Short block comments should be written in a single line.
+
+**Before**
+
+```kt
+/** The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. */
+```
+
+**After**
+
+```kt
+/**
+ * The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The
+ * quick brown fox jumps over the lazy dog.
+ */
+```
+
 ### Elvis wrapping
 
 In a multiline statement, the elvis operator should be separated into a new line
