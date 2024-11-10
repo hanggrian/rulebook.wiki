@@ -62,7 +62,7 @@
   - [[Block comment spacing|Rules#block-comment-spacing]]
   - [[Block tag indentation|Rules#block-tag-indentation]]
   - [[Block tag initial line spacing|Rules#block-tag-initial-line-spacing]]
-  - [[Case line joining|Rules#case-line-joining]]
+  - [[Case line spacing|Rules#case-line-spacing]]
   - [[Code block line trimming|Rules#code-block-line-trimming]]
   - [[Comment line joining|Rules#comment-line-joining]]
   - [[Comment line trimming|Rules#comment-line-trimming]]

@@ -49,42 +49,6 @@ when {
 }
 ```
 
-### Trailing elvis
-
-In a multiline statement, the elvis operator should align with chained method
-calls instead of the same column.
-
-```kt
-val bananas =
-    fruits
-        .filter { it.type == BANANA }
-        .takeUnless { it.isEmpty() } ?: return
-```
-
-## Blank line
-
-### Separated branches
-
-Blank lines are encouraged by the official [Kotlin coding convention](https://kotlinlang.org/docs/coding-conventions.html#control-flow-statements)
-when a branch is multiline. However, they can be overwhelming when there are
-too many branches.
-
-```kt
-when (token) {
-    is Token.ValueToken ->
-        callback(token)
-
-    Token.LBRACE ->
-        continue
-
-    Token.RBRACE ->
-        return
-
-    else ->
-        throw IllegalStateException("Unexpected token: $token")
-}
-```
-
 ### Unnecessary comment lines
 
 Comment and block comment bodies should not have leading or trailing blank
@@ -104,4 +68,16 @@ fun main() {
     val logger = Logger()
     logger.info("Starting the application")
 }
+```
+
+### Trailing elvis
+
+In a multiline statement, the elvis operator should align with chained method
+calls instead of the same column.
+
+```kt
+val bananas =
+    fruits
+        .filter { it.type == BANANA }
+        .takeUnless { it.isEmpty() } ?: return
 ```
