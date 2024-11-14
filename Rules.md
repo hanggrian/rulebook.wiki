@@ -510,7 +510,7 @@ val message =
     }
 ```
 
-### Block comment unwrapping
+### Block comment signature
 
 Short block comments should be written in a single line.
 
@@ -527,6 +527,29 @@ Short block comments should be written in a single line.
 
 ```kt
 /** This is a short comment */
+```
+
+### Chain call wrapping
+
+Each method call in a chain should be aligned with the dot operator.
+
+**Before**
+
+```kt
+val senderId =
+    notification.getSender()
+        .id
+        .takeIf { it.isNotBlank() }
+```
+
+**After**
+
+```kt
+val senderId =
+    notification
+        .getSender()
+        .id
+        .takeIf { it.isNotBlank() }
 ```
 
 ### Elvis wrapping

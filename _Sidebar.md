@@ -26,6 +26,7 @@
 - **Fold**
   - [[Assignment wrapping|Rules#assignment-wrapping]]
   - [[Block comment unwrapping|Rules#block-comment-unwrapping]]
+  - [[Chain call continuation|Rules#chain-call-continuation]]
   - [[Elvis wrapping|Rules#elvis-wrapping]]
   - [[Empty code block unwrapping|Rules#empty-code-block-unwrapping]]
   - [[Infix call wrapping|Rules#infix-call-wrapping]]
