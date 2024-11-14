@@ -35,7 +35,7 @@ fun add(num: Int): Int
 >
 >     Key | Default value
 >     --- | ---
->     `BlockTagPunctuation#blockTags` | @param, @return
+>     `BlockTagPunctuation#tags` | @param, @return
 > </details>
 
 ### Built-in type priority
@@ -233,27 +233,19 @@ single line declaration.
 **Before**
 
 ```kt
-fun checkInventory(
+fun createInventory(
     item: String,
     quantity: Int
-) {
-    // ...
-}
-
-checkInventory("apple", 10,)
+) = Inventory(item, quantity,)
 ```
 
 **After**
 
 ```kt
-fun checkInventory(
+fun createInventory(
     item: String,
     quantity: Int,
-) {
-    // ...
-}
-
-checkInventory("apple", 10)
+) = Inventory(item, quantity)
 ```
 
 ### Utility class instance hiding
@@ -432,8 +424,8 @@ fun park(car: Car) {
 
 ### If-else flattening
 
-If a block ends with single if statement and the content is at least 2
-statements, it should be inverted to avoid nesting and unnecessary indentation.
+If a block ends with an if statement without else and the body is at least 2
+lines, it should be inverted to avoid nesting and unnecessary indentation.
 
 **Before**
 
@@ -517,19 +509,19 @@ Short block comments should be written in a single line.
 **Before**
 
 ```kt
-/**
- * This is a
- * short comment
- */
+/** The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. */
 ```
 
 **After**
 
 ```kt
-/** This is a short comment */
+/**
+ * The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The
+ * quick brown fox jumps over the lazy dog.
+ */
 ```
 
-### Chain call wrapping
+### Chain call continuation
 
 Each method call in a chain should be aligned with the dot operator.
 
@@ -538,8 +530,7 @@ Each method call in a chain should be aligned with the dot operator.
 ```kt
 val senderId =
     notification.getSender()
-        .id
-        .takeIf { it.isNotBlank() }
+        .id.takeIf { it.isNotBlank() }
 ```
 
 **After**
@@ -1160,7 +1151,7 @@ val people: List<Person>
 >
 >     Key | Default value
 >     --- | ---
->     `IdentifierNameDisallowing#names` | object, integer, string, object, integers, strings
+>     `VariableNameDisallowing#names` | object, integer, string, object, integers, strings
 >
 >   - Pylint
 >
@@ -1348,17 +1339,20 @@ fun abs(number: Int): Int
 fun abs(number: Int): Int
 ```
 
-### Case line joining
+### Case line spacing
 
-Prohibits empty line between switch-case entries.
+Multiline switch-case entries are separated by a blank line while short entries
+are joined.
 
 **Before**
 
 ```kt
 when {
-    event.date > now -> createEvent(event)
+    event.isCancelled() -> return
 
-    else -> throw IllegalStateException()
+    event.date < now ->
+        throw IllegalStateException()
+    else -> createEvent(event)
 }
 ```
 
@@ -1366,13 +1360,13 @@ when {
 
 ```kt
 when {
-    event.date > now -> createEvent(event)
-    else -> throw IllegalStateException()
+    event.isCancelled() -> return
+    event.date < now ->
+        throw IllegalStateException()
+
+    else -> createEvent(event)
 }
 ```
-
-> This rule goes against IDEA's default behavior which separates multiline
-  switch-case entries with a blank line.
 
 ### Code block line trimming
 
@@ -1481,6 +1475,7 @@ fun execute() {}
 ### Member line spacing
 
 Class, function and property declarations should be separated by a blank line.
+There is an exception for single-line properties.
 
 **Before**
 

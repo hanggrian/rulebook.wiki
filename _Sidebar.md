@@ -25,7 +25,7 @@
   - [[Switch-case branching|Rules#switch-case-branching]]
 - **Fold**
   - [[Assignment wrapping|Rules#assignment-wrapping]]
-  - [[Block comment unwrapping|Rules#block-comment-unwrapping]]
+  - [[Block comment signature|Rules#block-comment-signature]]
   - [[Chain call continuation|Rules#chain-call-continuation]]
   - [[Elvis wrapping|Rules#elvis-wrapping]]
   - [[Empty code block unwrapping|Rules#empty-code-block-unwrapping]]
@@ -63,7 +63,7 @@
   - [[Block comment spacing|Rules#block-comment-spacing]]
   - [[Block tag indentation|Rules#block-tag-indentation]]
   - [[Block tag initial line spacing|Rules#block-tag-initial-line-spacing]]
-  - [[Case line joining|Rules#case-line-joining]]
+  - [[Case line spacing|Rules#case-line-spacing]]
   - [[Code block line trimming|Rules#code-block-line-trimming]]
   - [[Comment line joining|Rules#comment-line-joining]]
   - [[Comment line trimming|Rules#comment-line-trimming]]
