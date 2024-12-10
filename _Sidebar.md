@@ -1,4 +1,5 @@
-- [[Compatibility Table|Home]]
+- [[Home|Home]]
+- [[Compatibility Table|Compatibility-Table]]
 - [[EditorConfig Settings|EditorConfig-Settings]]
 
 **Rules**
@@ -9,6 +10,7 @@
 - [[File size limitation|Rules#file-size-limitation]]
 - [[Import explicity|Rules#import-explicity]]
 - [[Null structural equality|Rules#null-structural-equality]]
+- [[Predicate call positivity|Rules#predicate-call-positivity]]
 - [[Qualifier consistency|Rules#qualifier-consistency]]
 - [[TODO comment formatting|Rules#todo-comment-formatting]]
 - [[Trailing comma arrangement|Rules#trailing-comma-arrangement]]

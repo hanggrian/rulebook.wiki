@@ -179,6 +179,23 @@ person.takeUnless { it.name === null }
 person.takeUnless { it.name == null }
 ```
 
+### Predicate call positivity
+
+Use the positive form in a predicate call when it is a single expression and
+the calling function can be inverted.
+
+**Before**
+
+```kt
+person.takeIf { it.name != null }
+```
+
+**After**
+
+```kt
+person.takeUnless { it.name == null }
+```
+
 ### Qualifier consistency
 
 Prohibits redundant qualifier, that is, a reference to a class or method that is
