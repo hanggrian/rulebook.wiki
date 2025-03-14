@@ -37,6 +37,19 @@ class User(val firstName: String, val lastName: String) {
 }
 ```
 
+### Unnecessary abstract
+
+Abstract modifier in a class is unnecessary if the class has no abstract
+methods.
+
+```kt
+abstract class Message {
+    fun send() {
+        // implementation
+    }
+}
+```
+
 ### Unnecessary branches
 
 `when` statement are useful to replace `if-else` statements when there are

@@ -14,18 +14,33 @@
 - [[Qualifier consistency|Rules#qualifier-consistency]]
 - [[TODO comment formatting|Rules#todo-comment-formatting]]
 - [[Trailing comma arrangement|Rules#trailing-comma-arrangement]]
-- [[Utility class instance hiding|Rules#utility-class-instance-hiding]]
-- **Error**
-  - [[Exception catching|Rules#exception-catching]]
-  - [[Exception extending|Rules#exception-extending]]
-  - [[Exception throwing|Rules#exception-throwing]]
-- **Flow**
+- **Class design**
+  - [[Abstract class function abstraction|Rules#abstract-class-function-abstraction]]
+  - [[Class exception extending|Rules#class-exception-extending]]
+  - [[Utility class instance hiding|Rules#utility-class-instance-hiding]]
+- **Control flow**
   - [[Control flow bracing|Rules#control-flow-bracing]]
   - [[Default flattening|Rules#default-flattening]]
   - [[Else flattening|Rules#else-flattening]]
+  - [[Exception subclass catching|Rules#exception-subclass-catching]]
+  - [[Exception subclass throwing|Rules#exception-subclass-throwing]]
   - [[If-else flattening|Rules#if-else-flattening]]
   - [[Switch-case branching|Rules#switch-case-branching]]
-- **Fold**
+- **Layout**
+  - [[Block tag ordering|Rules#block-tag-ordering]]
+  - [[Built-in function position|Rules#builtin-function-position]]
+  - [[Class member ordering|Rules#class-member-ordering]]
+  - [[Import ordering|Rules#import-ordering]]
+  - [[Inner class position|Rules#inner-class-position]]
+  - [[Overload function position|Rules#overload-function-position]]
+  - [[Static import position|Rules#static-import-position]]
+- **Literal**
+  - [[Double suffix lowercasing|Rules#double-suffix-lowercasing]]
+  - [[Float suffix lowercasing|Rules#float-suffix-lowercasing]]
+  - [[Integer suffix lowercasing|Rules#integer-suffix-lowercasing]]
+  - [[Long suffix uppercasing|Rules#long-suffix-uppercasing]]
+  - [[String quotation|Rules#string-quotation]]
+- **Line break**
   - [[Assignment wrapping|Rules#assignment-wrapping]]
   - [[Block comment signature|Rules#block-comment-signature]]
   - [[Chain call continuation|Rules#chain-call-continuation]]
@@ -36,14 +51,6 @@
   - [[Operator wrapping|Rules#operator-wrapping]]
   - [[Parameter wrapping|Rules#parameter-wrapping]]
   - [[Statement wrapping|Rules#statement-wrapping]]
-- **Layout**
-  - [[Block tag ordering|Rules#block-tag-ordering]]
-  - [[Built-in function position|Rules#builtin-function-position]]
-  - [[Class member ordering|Rules#class-member-ordering]]
-  - [[Import ordering|Rules#import-ordering]]
-  - [[Inner class position|Rules#inner-class-position]]
-  - [[Overload function position|Rules#overload-function-position]]
-  - [[Static import position|Rules#static-import-position]]
 - **Name**
   - [[Class name acronym capitalization|Rules#class-name-acronym-capitalization]]
   - [[Class naming|Rules#class-naming]]
@@ -55,10 +62,6 @@
   - [[Package naming|Rules#package-naming]]
   - [[Property name interoperability|Rules#property-name-interoperability]]
   - [[Variable name disallowing|Rules#variable-name-disallowing]]
-- **Value**
-  - [[Float literal tagging|Rules#float-literal-tagging]]
-  - [[Long literal tagging|Rules#long-literal-tagging]]
-  - [[String literal quotation|Rules#string-literal-quotation]]
 - **Whitespace**
   - [[Block comment line joining|Rules#block-comment-line-joining]]
   - [[Block comment line trimming|Rules#block-comment-line-trimming]]
@@ -77,8 +80,7 @@
 
 - [[Confusing identifier|Rationales#confusing-identifier]]
 - [[Distracting method|Rationales#distracting-method]]
+- [[Unnecessary abstract|Rationales#unnecessary-abstract]]
 - [[Unnecessary branches|Rationales#unnecessary-branches]]
+- [[Unnecessary comment lines|Rationales#unnecessary-comment-lines]]
 - [[Trailing elvis|Rationales#trailing-elvis]]
-- **Blank line**
-  - [[Separated branches|Rationales#separated-branches]]
-  - [[Unnecessary comment lines|Rationales#unnecessary-comment-lines]]

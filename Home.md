@@ -11,3 +11,8 @@ The ruleset should not cover hints recommended by the IDE, this includes:
 
 > Ideally, most modern IDEs should ideally mark these warnings. But the ruleset
   is only tested on *IntelliJ IDEA* and *PyCharm*.
+
+When possible, merge rules of the same target that achieve the same goal. For
+example, `if-bracing` and `for-bracing` can be merged into
+`control-flow-bracing`. Ignore this guideline if one of the rules is natively
+supported by the linter tool or inapplicable to other languages.

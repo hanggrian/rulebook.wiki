@@ -265,6 +265,45 @@ fun createInventory(
 ) = Inventory(item, quantity)
 ```
 
+## Class design
+
+### Abstract class function abstraction
+
+Abstract classes need at least one abstract function.
+
+**Before**
+
+```kt
+abstract class Vehicle {
+    fun start() {}
+}
+```
+
+**After**
+
+```kt
+abstract class Vehicle {
+    abstract fun start()
+}
+```
+
+### Class exception extending
+
+Use `Exception` as superclass of custom exceptions. Most applications should not
+extend `Error` or `Throwable`.
+
+**Before**
+
+```kt
+class ConfigurationException : Throwable()
+```
+
+**After**
+
+```kt
+class ConfigurationException : Exception()
+```
+
 ### Utility class instance hiding
 
 Utility classes should have a final modifier and a private constructor to
@@ -292,67 +331,7 @@ public final class Lists {
 }
 ```
 
-## Error
-
-### Exception catching
-
-Catch specific exception subclass instead of the generic `Throwable`,
-`Exception` or `Error`.
-
-**Before**
-
-```java
-try {
-    unsafeOperation();
-} catch (Throwable e) {
-    e.printStackTrace();
-}
-```
-
-**After**
-
-```java
-try {
-    unsafeOperation();
-} catch (IOException | SQLException e) {
-    e.printStackTrace();
-}
-```
-
-### Exception extending
-
-Use `Exception` as superclass of custom exceptions. Most applications should not
-extend `Error` or `Throwable`.
-
-**Before**
-
-```kt
-class ConfigurationException : Throwable()
-```
-
-**After**
-
-```kt
-class ConfigurationException : Exception()
-```
-
-### Exception throwing
-
-Throw a narrower exception type instead of `Exception`, `Error` or `Throwable`.
-
-**Before**
-
-```kt
-throw Exception()
-```
-
-**After**
-
-```kt
-throw IllegalStateException()
-```
-
-## Flow
+## Control flow
 
 ### Control flow bracing
 
@@ -439,6 +418,47 @@ fun park(car: Car) {
 }
 ```
 
+### Exception subclass catching
+
+Catch specific exception subclass instead of the generic `Throwable`,
+`Exception` or `Error`.
+
+**Before**
+
+```java
+try {
+    unsafeOperation();
+} catch (Throwable e) {
+    e.printStackTrace();
+}
+```
+
+**After**
+
+```java
+try {
+    unsafeOperation();
+} catch (IOException | SQLException e) {
+    e.printStackTrace();
+}
+```
+
+### Exception subclass throwing
+
+Throw a narrower exception type instead of `Exception`, `Error` or `Throwable`.
+
+**Before**
+
+```kt
+throw Exception()
+```
+
+**After**
+
+```kt
+throw IllegalStateException()
+```
+
 ### If-else flattening
 
 If a block ends with an if statement without else and the body is at least 2
@@ -491,230 +511,6 @@ when (token) {
 if (token is Token.ValueToken) {
     callback(token)
 }
-```
-
-## Fold
-
-### Assignment wrapping
-
-Assignee and the value of assignment spanning multiple lines should be separated
-by a newline.
-
-**Before**
-
-```kt
-val message = buildString {
-    append("Hello, ")
-    append("World!")
-}
-```
-
-**After**
-
-```kt
-val message =
-    buildString {
-        append("Hello, ")
-        append("World!")
-    }
-```
-
-### Block comment signature
-
-Short block comments should be written in a single line.
-
-**Before**
-
-```kt
-/** The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. */
-```
-
-**After**
-
-```kt
-/**
- * The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The
- * quick brown fox jumps over the lazy dog.
- */
-```
-
-### Chain call continuation
-
-Each method call in a chain should be aligned with the dot operator.
-
-**Before**
-
-```kt
-val senderId =
-    notification.getSender()
-        .id.takeIf { it.isNotBlank() }
-```
-
-**After**
-
-```kt
-val senderId =
-    notification
-        .getSender()
-        .id
-        .takeIf { it.isNotBlank() }
-```
-
-### Elvis wrapping
-
-In a multiline statement, the elvis operator should be separated into a new line
-instead of trailing the statement.
-
-**Before**
-
-```kt
-user.name
-    .takeIf { it.isNotBlank() } ?: "Unknown"
-```
-
-**After**
-
-```kt
-user.name
-    .takeIf { it.isNotBlank() }
-    ?: "Unknown"
-```
-
-### Empty code block unwrapping
-
-Empty code blocks should not contain any other characters in between the braces.
-
-**Before**
-
-```kt
-fun main() {
-}
-```
-
-**After**
-
-```kt
-fun main() {}
-```
-
-### Infix call wrapping
-
-When breaking an infix function call, the operator should be placed at the end
-of the line.
-
-**Before**
-
-```kt
-val ages =
-    mapOf(
-        "Alice"
-            to 25,
-        "Bob"
-            to 30,
-    )
-```
-
-**After**
-
-```kt
-val ages =
-    mapOf(
-        "Alice" to
-            25,
-        "Bob" to
-            30,
-    )
-```
-
-### Lambda wrapping
-
-When breaking a multiline lambda expression, the body should be placed on a new
-line.
-
-**Before**
-
-```java
-int sum =
-    IntStream
-        .range(0, 10)
-        .map(
-          i -> i
-            * 2
-        ).sum();
-```
-
-**After**
-
-```java
-int sum =
-    IntStream
-        .range(0, 10)
-        .map(
-            i ->
-              i * 2
-        ).sum();
-```
-
-### Operator wrapping
-
-A line break should be placed after the operator in a binary expression.
-
-**Before**
-
-```kt
-val total =
-    subtotal
-    + tax
-    - discount
-```
-
-**After**
-
-```kt
-val total =
-    subtotal +
-    tax -
-    discount
-```
-
-### Parameter wrapping
-
-When breaking a multiline parameter list, each parameter should be placed on a
-new line.
-
-**Before**
-
-```kt
-fun createUser(
-    name: String, email: String, age: Int
-)
-```
-
-**After**
-
-```kt
-fun createUser(
-    name: String,
-    email: String,
-    age: Int,
-)
-```
-
-### Statement wrapping
-
-Compound statements are not allowed.
-
-**Before**
-
-```kt
-val x = 0; val y = 0
-```
-
-**After**
-
-```kt
-val x = 0
-val y = 0
 ```
 
 ## Layout
@@ -901,6 +697,318 @@ import java.util.List;
 import java.util.List;
 
 import static java.lang.Math.PI;
+```
+
+## Literal
+
+### Double suffix lowercasing
+
+Double floating point literals should be suffixed with lowercase `d`.
+
+**Before**
+
+```kt
+val pi = 3.14D
+```
+
+**After**
+
+```kt
+val pi = 3.14d
+```
+
+### Float suffix lowercasing
+
+Floating point literals should be suffixed with lowercase `f` while hexadecimal
+are tagged with uppercase `F`.
+
+**Before**
+
+```kt
+val pi = 3.14F
+val hex = 0x1Af
+```
+
+**After**
+
+```kt
+val pi = 3.14f
+val hex = 0x1AF
+```
+
+### Integer suffix lowercasing
+
+Integer literals should be suffixed with lowercase `i`.
+
+**Before**
+
+```groovy
+var ten = 10I
+```
+
+**After**
+
+```groovy
+var ten = 10i
+```
+
+### Long suffix uppercasing
+
+Long integer literals should be suffixed with uppercase `L`.
+
+**Before**
+
+```java
+long max = 9999999999l;
+```
+
+**After**
+
+```java
+long max = 9999999999L;
+```
+
+### String quotation
+
+Use single quotes for string literals and double quotes for character literals.
+
+**Before**
+
+```py
+name = "John Doe"
+
+print('G\'day, ' + name)
+```
+
+**After**
+
+```py
+name = 'John Doe'
+
+print("G'day, " + name)
+```
+
+## Line break
+
+### Assignment wrapping
+
+Assignee and the value of assignment spanning multiple lines should be separated
+by a newline.
+
+**Before**
+
+```kt
+val message = buildString {
+    append("Hello, ")
+    append("World!")
+}
+```
+
+**After**
+
+```kt
+val message =
+    buildString {
+        append("Hello, ")
+        append("World!")
+    }
+```
+
+### Block comment signature
+
+Short block comments should be written in a single line.
+
+**Before**
+
+```kt
+/**
+ * The quick brown fox jumps over the lazy dog.
+ */
+```
+
+**After**
+
+```kt
+/** The quick brown fox jumps over the lazy dog. */
+```
+
+### Chain call continuation
+
+Each method call in a chain should be aligned with the dot operator.
+
+**Before**
+
+```kt
+val senderId =
+    notification.getSender()
+        .id.takeIf { it.isNotBlank() }
+```
+
+**After**
+
+```kt
+val senderId =
+    notification
+        .getSender()
+        .id
+        .takeIf { it.isNotBlank() }
+```
+
+### Elvis wrapping
+
+In a multiline statement, the elvis operator should be separated into a new line
+instead of trailing the statement.
+
+**Before**
+
+```kt
+user.name
+    .takeIf { it.isNotBlank() } ?: "Unknown"
+```
+
+**After**
+
+```kt
+user.name
+    .takeIf { it.isNotBlank() }
+    ?: "Unknown"
+```
+
+### Empty code block unwrapping
+
+Empty code blocks should not contain any other characters in between the braces.
+
+**Before**
+
+```kt
+fun main() {
+}
+```
+
+**After**
+
+```kt
+fun main() {}
+```
+
+### Infix call wrapping
+
+When breaking an infix function call, the operator should be placed at the end
+of the line.
+
+**Before**
+
+```kt
+val ages =
+    mapOf(
+        "Alice"
+            to 25,
+        "Bob"
+            to 30,
+    )
+```
+
+**After**
+
+```kt
+val ages =
+    mapOf(
+        "Alice" to
+            25,
+        "Bob" to
+            30,
+    )
+```
+
+### Lambda wrapping
+
+When breaking a multiline lambda expression, the body should be placed on a new
+line.
+
+**Before**
+
+```java
+int sum =
+    IntStream
+        .range(0, 10)
+        .map(
+          i -> i
+            * 2
+        ).sum();
+```
+
+**After**
+
+```java
+int sum =
+    IntStream
+        .range(0, 10)
+        .map(
+            i ->
+              i * 2
+        ).sum();
+```
+
+### Operator wrapping
+
+A line break should be placed after the operator in a binary expression.
+
+**Before**
+
+```kt
+val total =
+    subtotal
+    + tax
+    - discount
+```
+
+**After**
+
+```kt
+val total =
+    subtotal +
+    tax -
+    discount
+```
+
+### Parameter wrapping
+
+When breaking a multiline parameter list, each parameter should be placed on a
+new line.
+
+**Before**
+
+```kt
+fun createUser(
+    name: String, email: String, age: Int
+)
+```
+
+**After**
+
+```kt
+fun createUser(
+    name: String,
+    email: String,
+    age: Int,
+)
+```
+
+### Statement wrapping
+
+Compound statements are not allowed.
+
+**Before**
+
+```kt
+val x = 0; val y = 0
+```
+
+**After**
+
+```kt
+val x = 0
+val y = 0
 ```
 
 ## Name
@@ -1177,63 +1285,6 @@ val people: List<Person>
 >     `bad-names` | objs, ints, strs
 > </details>
 
-## Value
-
-### Float literal tagging
-
-Floating point literals should be suffixed with lowercase `f` while hexadecimal
-are tagged with uppercase `F`.
-
-**Before**
-
-```kt
-val pi = 3.14F
-val hex = 0x1Af
-```
-
-**After**
-
-```kt
-val pi = 3.14f
-val hex = 0x1AF
-```
-
-### Long literal tagging
-
-Long integer literals should be suffixed with uppercase `L`.
-
-**Before**
-
-```java
-long max = 9999999999l;
-```
-
-**After**
-
-```java
-long max = 9999999999L;
-```
-
-### String literal quotation
-
-Use single quotes for string literals and double quotes for character literals.
-
-**Before**
-
-```py
-name = "John Doe"
-
-print('G\'day, ' + name)
-```
-
-**After**
-
-```py
-name = 'John Doe'
-
-print("G'day, " + name)
-```
-
 ## Whitespace
 
 ### Block comment line joining
@@ -1454,19 +1505,22 @@ Prohibits empty first and last lines in EOL comments.
 
 ### Comment spacing
 
-End-of-file comments should be begin with a whitespace.
+End-of-file comments should be separated by a single whitespace from the
+preceding code, and start with a single whitespace.
 
 **Before**
 
 ```kt
-//This is a comment
+print("This is a code")//This is a comment
 ```
 
 **After**
 
 ```kt
-// This is a comment
+print("This is a code") // This is a comment
 ```
+
+> In Python, the preceding whitespace is 2 spaces.
 
 ### File initial line trimming
 
